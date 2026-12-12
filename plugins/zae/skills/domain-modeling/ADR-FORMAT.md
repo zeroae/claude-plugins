@@ -33,6 +33,8 @@ The code says _what_ the app does, and stays the source of truth for it. An ADR 
 
 `<nnn>` counts within that milestone, three digits: scan `docs/adr/` for the highest `<milestone>-<nnn>` and add one. Two efforts never share a milestone, so ADRs from efforts in flight at the same time never collide, and none is renumbered when they land, in any order. Two unmerged branches can both pick the same `0000` number; the one that rebases second takes the next free one and fixes its links.
 
+`<slug>` is about six words, lowercase and hyphenated, naming the decision: `money-is-decimal`, not the whole decision spelled out. The title is the decision as a short statement, about twelve words, and the slug is not a copy of it; the reasons and the detail go in the body. Keep to both even when the ADRs already in the repo have long, sentence-length names: those names grew one ADR at a time, and copying them makes the next one longer.
+
 ADRs already in a repo under other names (`0001-slug.md`) keep them. Link ADRs by their full file name, so both kinds sit side by side.
 
 ## Status

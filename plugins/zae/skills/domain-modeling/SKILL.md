@@ -71,4 +71,4 @@ Only offer to create an ADR when all three are true:
 2. **Surprising without context**: a future reader will wonder "why did they do it this way?"
 3. **The result of a real trade-off**: there were genuine alternatives and you picked one for specific reasons
 
-If any of the three is missing, skip the ADR. Use the format in [ADR-FORMAT.md](./ADR-FORMAT.md): an ADR is named by its effort's milestone (`<milestone>-<nnn>-<slug>.md`) and carries a `Status:` line, Proposed while the work it is for is unbuilt.
+If any of the three is missing, skip the ADR. Use the format in [ADR-FORMAT.md](./ADR-FORMAT.md): an ADR is named by its effort's milestone (`<milestone>-<nnn>-<slug>.md`, with a slug of about six words and a short title, however long the names around it) and carries a `Status:` line, Proposed while the work it is for is unbuilt.
