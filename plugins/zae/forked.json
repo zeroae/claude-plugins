@@ -1,0 +1,20 @@
+{
+  "components": {
+    "skills/implement": {
+      "upstream": "https://github.com/mattpocock/skills.git",
+      "path": "skills/engineering/implement",
+      "ref": "26fa27ad68141638ee4bc87a99b37dbca79a13da",
+      "license": "MIT",
+      "license_file": "licenses/mattpocock__skills.txt",
+      "forked_on": "2026-12-12"
+    },
+    "skills/implement-spec": {
+      "upstream": "https://github.com/mattpocock/skills.git",
+      "path": "skills/engineering/implement-spec",
+      "ref": "26fa27ad68141638ee4bc87a99b37dbca79a13da",
+      "license": "MIT",
+      "license_file": "licenses/mattpocock__skills.txt",
+      "forked_on": "2026-12-12"
+    }
+  }
+}

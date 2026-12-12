@@ -1,0 +1,5 @@
+date,amount,kind,currency
+2026-01-05,200.00,sale,USD
+2026-01-09,150.00,sale,EUR
+2026-01-18,15.00,refund,USD
+2026-02-03,90.00,sale,EUR

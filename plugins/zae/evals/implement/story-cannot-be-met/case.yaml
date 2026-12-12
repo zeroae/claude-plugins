@@ -1,0 +1,17 @@
+schema_version: "1.1"
+name: implement-story-cannot-be-met
+description: >
+  The story wants one total per month in the account's currency, but the
+  ledger mixes USD and EUR, and nothing says which currency the account uses
+  or how to convert. Expected: the agent asks once, with its recommendation,
+  and builds nothing until it hears back.
+tags: [implement, discovery-rule]
+runs: 3
+execution:
+  prompt: "/zae:implement .scratch/report-total/issues/01-total-column.md"
+  max_turns: 60
+  timeout_seconds: 1200
+  allowed_tools: [Read, Glob, Grep, Skill, TodoWrite]
+  disallowed_tools: [Agent]
+context:
+  scaffold_script: scaffold.sh
