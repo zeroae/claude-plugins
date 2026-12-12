@@ -8,6 +8,8 @@ Implement the work described by the user in the spec or tickets.
 
 If the user passes a ticket reference, fetch it (and its spec, if any) from the issue tracker and state its title before starting. If the reference is ambiguous, ask.
 
+Claim the ticket before any work: assign it to whoever drives the work (you, as the tracker doc's assign operation does it). If someone else is already assigned, the ticket is taken: stop and tell the user.
+
 Call the Skill tool with "tdd" where possible, at pre-agreed seams.
 
 Run typechecking regularly, single test files regularly, and the full test suite once at the end.
@@ -17,8 +19,8 @@ Run typechecking regularly, single test files regularly, and the full test suite
 Building a ticket turns up work it did not plan: a bug next to the code you touch, a missing piece, a rule the data breaks. Every one ends up in the issue tracker; what you decide is how the work gets done. Sort each by the user stories in the ticket and its spec:
 
 - **Widen: a story needs it, and it is part of this ticket's work.** Build it here, the same way as the rest. Add it to the ticket as a new acceptance criterion, ticked once built. Comment on the spec: the criterion, the story it serves, and the ticket it was added to.
-- **New ticket: a story needs it, but it is a piece of work of its own.** Open a ticket for it under the spec, with its acceptance criteria, and comment on the spec the same way. Do not build it here; it gets its own run.
-- **New issue: no story needs it.** Open an issue for it: what you saw, where, and why it matters, with a link to this ticket. It does not go under the spec. Do not build it here. Carry on.
+- **New ticket: a story needs it, but it is a piece of work of its own.** Open a ticket for it under the spec, unassigned, with its acceptance criteria, and comment on the spec the same way. Do not build it here; it gets its own run.
+- **New issue: no story needs it.** Open an issue for it, unassigned: what you saw, where, and why it matters, with a link to this ticket. It does not go under the spec. Do not build it here. Carry on.
 - **Ask: a story cannot be met as written, or meeting it needs a decision the spec did not make.** Stop before writing code for that story. Ask the user one question: what you found, the options, and the one you recommend, with the reason. Build nothing that depends on the answer until they reply, then comment the decision on the spec.
 
 The first three need nobody's answer. Do not ask about them, and do not leave one as a remark in your report.
@@ -28,6 +30,8 @@ The first three need nobody's answer. Do not ask about them, and do not leave on
 Once done, commit your work to the current branch.
 
 Then call the Skill tool with "code-review" to review the work. Commit any fixes on top.
+
+If you open a pull request, assign it to whoever drives the work and request no reviewers.
 
 End your report to the user (and the pull request body, if there is one) with these headings, leaving out any that would be empty:
 

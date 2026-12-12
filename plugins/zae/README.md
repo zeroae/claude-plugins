@@ -31,7 +31,7 @@ Every skill is pinned, unchanged, unless the table says it is a fork.
 
 | Stage | Skill | What it is for | From |
 |-------|-------|----------------|------|
-| Plan | `wayfinder` | Chart a large, foggy effort as a map of decision tickets | [mattpocock/skills](https://github.com/mattpocock/skills) |
+| Plan | `wayfinder` | Chart a large, foggy effort as a map of decision tickets; the map is assigned to whoever drives it | [mattpocock/skills](https://github.com/mattpocock/skills), forked |
 | Plan | `grill-with-docs` | Sharpen an idea by interview, against the glossary and ADRs | [mattpocock/skills](https://github.com/mattpocock/skills) |
 | Plan | `grilling` | The interview itself | [mattpocock/skills](https://github.com/mattpocock/skills) |
 | Plan | `domain-modeling` | The glossary and ADRs | [mattpocock/skills](https://github.com/mattpocock/skills) |
@@ -40,8 +40,8 @@ Every skill is pinned, unchanged, unless the table says it is a fork.
 | Plan | `to-spec` | Turn the conversation into a spec issue | [mattpocock/skills](https://github.com/mattpocock/skills) |
 | Plan | `to-tickets` | Split a spec into tickets with blocking links | [mattpocock/skills](https://github.com/mattpocock/skills) |
 | Plan | `triage` | Sort incoming issues | [mattpocock/skills](https://github.com/mattpocock/skills) |
-| Build | `implement` | One ticket to a pull request; unplanned work is built, ticketed or asked about | [mattpocock/skills](https://github.com/mattpocock/skills), forked |
-| Build | `implement-spec` | A spec's tickets to one pull request; unplanned work is built, ticketed or asked about | [mattpocock/skills](https://github.com/mattpocock/skills), forked |
+| Build | `implement` | One ticket to a pull request; unplanned work is built, ticketed or asked about; claims its tickets by assigning them | [mattpocock/skills](https://github.com/mattpocock/skills), forked |
+| Build | `implement-spec` | A spec's tickets to one pull request; unplanned work is built, ticketed or asked about; claims its tickets by assigning them | [mattpocock/skills](https://github.com/mattpocock/skills), forked |
 | Build | `tdd` | Red, green, one slice at a time | [mattpocock/skills](https://github.com/mattpocock/skills) |
 | Build | `diagnosing-bugs` | A hard bug, with a tight feedback loop first | [mattpocock/skills](https://github.com/mattpocock/skills) |
 | Build | `codebase-design` | The deep-module vocabulary | [mattpocock/skills](https://github.com/mattpocock/skills) |
