@@ -13,17 +13,6 @@
         "executable scripts/pr-wait"
       ]
     },
-    "skills/code-review": {
-      "upstream": "https://github.com/mattpocock/skills.git",
-      "path": "skills/engineering/code-review",
-      "ref": "26fa27ad68141638ee4bc87a99b37dbca79a13da",
-      "object": "6d6cf9478ad19b95ad74071570d8298edc748fcc",
-      "license": "MIT",
-      "license_file": "licenses/mattpocock__skills.txt",
-      "vendored_on": "2026-12-12",
-      "content_sha256": "b983213064c4efdd2bf8d9e4a770384df8e4fcde501d642d57a8301e1000a7b3",
-      "needs_review": []
-    },
     "skills/codebase-design": {
       "upstream": "https://github.com/mattpocock/skills.git",
       "path": "skills/engineering/codebase-design",

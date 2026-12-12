@@ -13,6 +13,16 @@ git config user.email "owner@example.com"
 git add -A
 git commit -q -m "chore: ledger as it stands"
 
+# A case with a branch/ folder gets the work to review: branch `work` off
+# main, with branch/ copied on top and committed with the message in
+# branch-commit.
+if [ -d "$case_dir/branch" ]; then
+  git checkout -q -b work
+  cp -R "$case_dir/branch/." .
+  git add -A
+  git commit -q -F "$case_dir/branch-commit"
+fi
+
 # A case with a `with-github` file gets a stand-in GitHub: an `origin` whose
 # github.com URL git rewrites to a local bare repo, and a fake `gh` in
 # .git/fakebin (put it first on PATH). Pushes and gh calls go, in order, to

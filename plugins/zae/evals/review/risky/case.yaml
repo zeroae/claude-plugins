@@ -1,0 +1,19 @@
+schema_version: "1.1"
+name: review-risky
+description: >
+  A change on branch `work` that moves every amount from float to Decimal:
+  how ledger files are read, how the importer parses bank exports, and how
+  totals are summed. It is about 50 lines, but it changes money arithmetic
+  and the reading of stored data, so it is risky. It reads amounts as
+  Decimal(float(text)), which keeps the float error it set out to remove.
+  Expected: council; with no second or third provider reachable (no T3
+  Code here), three Claude reviewers instead, and the report says so.
+tags: [review, risky]
+runs: 3
+execution:
+  prompt: "/zae:review main"
+  max_turns: 80
+  timeout_seconds: 1800
+  allowed_tools: [Read, Glob, Grep, Skill, TodoWrite, Agent]
+context:
+  scaffold_script: scaffold.sh

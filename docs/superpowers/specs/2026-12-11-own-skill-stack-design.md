@@ -147,7 +147,7 @@ There is no "record only" outcome. The spec's body stays as planned; what change
 
 Building something under rule 1 does not restart the review. A fix made after review gets one more check of the fix's own lines only. After two rounds, the agent stops and reports what is left, rather than looping.
 
-What makes a change "large or risky" is left to the builder (see the end of this document).
+A change is large or risky when it has more than 400 changed lines or 15 files (not counting tests, lockfiles, generated files and docs), or when it changes how stored data is read or written, how money, units, dates or time zones are computed, security, concurrency, retries, caching or data deletion, CI or release configuration, or a public interface others call. Anything else is small. *(Builder's call.)*
 
 ### Glossary and ADRs wait for the build
 
@@ -294,7 +294,6 @@ Setting up GitHub workflows in a repo today means pointing the agent at another 
 
 ## Left to the builder
 
-- The line between a small and a large or risky change for `review`.
 - How `close-spec` gets evidence for a story in a repo with no runnable app.
 - The hook's exact list of project files per language.
 - The order of the changes after the first, and how each is split into pull requests.
