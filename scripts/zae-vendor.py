@@ -16,8 +16,9 @@ plugins/zae/ that neither file lists is our own and this script leaves it alone.
   update --all     the same for every component
   remove <dest>    drop a component and its record
   fork <dest>      turn a pinned component into a fork we may edit
-  status           each component's pin against upstream HEAD (network;
-                   exit 2 = an update is available)
+  status           each component's pin against upstream HEAD, and each fork's
+                   upstream commits not yet merged (network; exit 2 = an
+                   update is available)
   check            the copied files equal what vendored.json records
   install          add the zeroae.com marketplace from GitHub (zeroae/claude-plugins)
                    and install zae@zeroae.com (once per machine)
@@ -88,6 +89,23 @@ def fetch(url: str, ref: str, dest: Path, *, blobs: bool = True) -> str:
     git("init", "-q", str(dest))
     git("fetch", "-q", "--depth", "1", *([] if blobs else ["--filter=blob:none"]), url, ref, cwd=dest)
     return git("rev-parse", "FETCH_HEAD", cwd=dest)
+
+
+def fetch_history(url: str, dest: Path) -> str:
+    """Fetch upstream's HEAD with its whole history (a fork needs the commits since its pin)."""
+    git("init", "-q", str(dest))
+    git("fetch", "-q", url, "HEAD", cwd=dest)
+    return git("rev-parse", "FETCH_HEAD", cwd=dest)
+
+
+def upstream_commits(clone: Path, since: str, path: str) -> list[str]:
+    """'<short sha> <date> <subject>' per commit in since..FETCH_HEAD that touched path, newest first."""
+    out = git("log", "--format=%h %ad %s", "--date=short", f"{since}..FETCH_HEAD", "--", path, cwd=clone)
+    return out.splitlines() if out else []
+
+
+def exists_at(clone: Path, rev: str, path: str) -> bool:
+    return subprocess.run(["git", "cat-file", "-e", f"{rev}:{path}"], cwd=clone, capture_output=True).returncode == 0
 
 
 def object_of(clone: Path, path: str) -> str:
@@ -434,6 +452,27 @@ def status() -> int:
             behind = behind or not current
             state = "up to date" if current else f"update available: {head[:12]}"
             print(f"{dest}: pinned {rec['ref'][:12]} ({rec['vendored_on']}), {state}")
+        histories: dict[str, tuple[str, Path]] = {}
+        for dest, rec in load_forks()["components"].items():
+            url = rec["upstream"]
+            if url not in histories:
+                clone = Path(tmp) / f"h{len(histories)}"
+                histories[url] = (fetch_history(url, clone), clone)
+            head, clone = histories[url]
+            if not exists_at(clone, "FETCH_HEAD", rec["path"]):
+                behind = True
+                print(f"{dest}: {rec['path']} is gone from {url} HEAD: decide whether to keep the fork")
+                continue
+            commits = upstream_commits(clone, rec["ref"], rec["path"])
+            if not commits:
+                print(f"{dest}: fork of {rec['ref'][:12]}, up to date")
+                continue
+            behind = True
+            print(f"{dest}: fork of {rec['ref'][:12]}, {len(commits)} upstream commit(s) not taken; `merge {dest}`")
+            for line in commits:
+                print(f"  {line}")
+            if url.startswith("https://github.com/"):
+                print(f"  {url.removesuffix('.git')}/compare/{rec['ref']}...{head}")
     return 2 if behind else 0
 
 
