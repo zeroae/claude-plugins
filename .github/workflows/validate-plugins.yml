@@ -4,9 +4,17 @@ on:
   push:
     paths:
       - 'plugins/**'
+      - 'scripts/**'
+      - 'tests/**'
+      - 'pyproject.toml'
+      - 'uv.lock'
   pull_request:
     paths:
       - 'plugins/**'
+      - 'scripts/**'
+      - 'tests/**'
+      - 'pyproject.toml'
+      - 'uv.lock'
 
 jobs:
   validate:
@@ -29,6 +37,15 @@ jobs:
         run: ./scripts/validate-plugins.sh plugins/
         env:
           CI: true
+
+      - name: Check zae's pinned components
+        run: python3 scripts/zae-vendor.py check
+
+      - name: Setup uv
+        uses: astral-sh/setup-uv@v6
+
+      - name: Tests
+        run: uv run pytest -v
 
       - name: List Modified Skills
         if: github.event_name == 'pull_request'

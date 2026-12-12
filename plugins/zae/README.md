@@ -1,8 +1,11 @@
 # zae
 
-Hand-picked pieces of other people's plugins, one skill (or agent, command,
-output style) at a time, next to ones we write ourselves. Call them as
-`/zae:<name>`.
+A skill stack from idea to merged pull request. It carries Matt Pocock's
+skills, tstack's pull request shepherding and a few others, each pinned to an
+upstream commit, and changes them one at a time where we work differently.
+The plan is in
+[the design](../../docs/superpowers/specs/2026-12-11-own-skill-stack-design.md).
+Call a skill as `/zae:<name>`.
 
 ## Install
 
@@ -17,11 +20,58 @@ On Claude Code 2.1.275 or later, one step does both:
 /plugin install zae --marketplace zeroae/claude-plugins
 ```
 
+zae carries the same skills as the `mattpocock-skills` plugin. Turn that one
+off (`/plugin`, or `"mattpocock-skills@<marketplace>": false` under
+`enabledPlugins`), so each skill loads once.
+
 ## Skills
 
-| Skill | Description | From |
-|-------|-------------|------|
-| `unslop` | Cut AI tells from any writing | [pstack-claude](https://github.com/michael-denyer/pstack-claude/tree/main/plugins/pstack/skills/unslop) (poteto's pstack), MIT |
+Every skill is pinned, unchanged, unless the table says it is a fork.
+`vendored.json` and `forked.json` record each one's upstream commit.
+
+| Stage | Skill | What it is for | From |
+|-------|-------|----------------|------|
+| Plan | `wayfinder` | Chart a large, foggy effort as a map of decision tickets | [mattpocock/skills](https://github.com/mattpocock/skills) |
+| Plan | `grill-with-docs` | Sharpen an idea by interview, against the glossary and ADRs | [mattpocock/skills](https://github.com/mattpocock/skills) |
+| Plan | `grilling` | The interview itself | [mattpocock/skills](https://github.com/mattpocock/skills) |
+| Plan | `domain-modeling` | The glossary and ADRs | [mattpocock/skills](https://github.com/mattpocock/skills) |
+| Plan | `prototype` | Throwaway code that answers one design question | [mattpocock/skills](https://github.com/mattpocock/skills) |
+| Plan | `research` | Read primary sources into a cited note | [mattpocock/skills](https://github.com/mattpocock/skills) |
+| Plan | `to-spec` | Turn the conversation into a spec issue | [mattpocock/skills](https://github.com/mattpocock/skills) |
+| Plan | `to-tickets` | Split a spec into tickets with blocking links | [mattpocock/skills](https://github.com/mattpocock/skills) |
+| Plan | `triage` | Sort incoming issues | [mattpocock/skills](https://github.com/mattpocock/skills) |
+| Build | `implement` | One ticket to a pull request | [mattpocock/skills](https://github.com/mattpocock/skills) |
+| Build | `implement-spec` | A spec's tickets to one pull request | [mattpocock/skills](https://github.com/mattpocock/skills) |
+| Build | `tdd` | Red, green, one slice at a time | [mattpocock/skills](https://github.com/mattpocock/skills) |
+| Build | `diagnosing-bugs` | A hard bug, with a tight feedback loop first | [mattpocock/skills](https://github.com/mattpocock/skills) |
+| Build | `codebase-design` | The deep-module vocabulary | [mattpocock/skills](https://github.com/mattpocock/skills) |
+| Review | `code-review` | Review a branch against standards and the spec | [mattpocock/skills](https://github.com/mattpocock/skills) |
+| Review | `council` | Reviews from three models of different providers, until they agree | [tstack](https://github.com/t3dotgg/tstack) |
+| Review | `receiving-code-review` | Give each review finding one outcome | [superpowers](https://github.com/obra/superpowers) |
+| Ship | `pr` | A pull request's body | [mattpocock/skills](https://github.com/mattpocock/skills) |
+| Ship | `babysit-pr` | Watch a pull request through CI and review bots, fixing real findings | [tstack](https://github.com/t3dotgg/tstack) |
+| Ship | `leaving-pr-comments` | Format comments posted on your behalf | [tstack](https://github.com/t3dotgg/tstack) |
+| Helper | `wait-what` | Re-pitch a message that did not land | [mattpocock/skills](https://github.com/mattpocock/skills) |
+| Helper | `handoff` | A portable note for another session | [mattpocock/skills](https://github.com/mattpocock/skills) |
+| Helper | `wizard` | A script for steps only a human can take | [mattpocock/skills](https://github.com/mattpocock/skills) |
+| Helper | `writing-for-agents` | Writing skills and agent documents | [mattpocock/skills](https://github.com/mattpocock/skills) |
+| Helper | `unslop` | Cut AI tells from any writing | [pstack-claude](https://github.com/michael-denyer/pstack-claude/tree/main/plugins/pstack/skills/unslop) |
+
+## The SessionStart hook
+
+Matt Pocock's skills expect the issue tracker, the triage labels and the
+domain docs to "have been provided to you"; his `setup-matt-pocock-skills`
+writes them into each repo. zae's hook prints that block at the start of
+every session instead, pointing at [`references/`](references/):
+
+- [`issue-tracker.md`](references/issue-tracker.md): GitHub issues, through `gh`
+- [`triage-labels.md`](references/triage-labels.md): the `triage:` labels
+- [`domain.md`](references/domain.md): `GLOSSARY.md` at the repo root, ADRs in `docs/adr/`
+- [`conventions.md`](references/conventions.md): titles, merging, labels and issue types
+
+So no repo needs setting up. A repo with its own `docs/agents/<file>` gets
+that file instead. In a repo whose settings enable foresight, the hook stays
+quiet.
 
 ## Output styles
 
@@ -41,11 +91,14 @@ A picked component is a copy of an upstream file or folder at a pinned
 commit. [`vendored.json`](vendored.json) records, for each one, the upstream
 repo and path, the commit, the git object id, the license and a hash of the
 copied files. Do not edit a picked component by hand: `check` fails on it.
-To change one, make it our own (below).
+To change one, fork it (below).
+
+A fork is a picked component we edit. `forked.json` (written by the first
+`fork`) records the upstream commit our copy is based on, so upstream's later
+changes can still be merged in.
 
 Anything under `skills/`, `agents/`, `commands/` or `output-styles/` that
-`vendored.json` does not list is our own. Write it here like in any other
-plugin.
+neither file lists is our own. Write it here like in any other plugin.
 
 ## Managing picks
 
@@ -61,9 +114,21 @@ scripts/zae-vendor.py add <owner>/<repo> plugins/x/agents/reviewer.md --as agent
 scripts/zae-vendor.py status                 # which picks are behind upstream HEAD (exit 2 = some are)
 scripts/zae-vendor.py update skills/unslop   # re-copy at upstream HEAD (or --ref <commit>)
 scripts/zae-vendor.py update --all
-scripts/zae-vendor.py check                  # copies match vendored.json
+scripts/zae-vendor.py check                  # copies match vendored.json; forks have their records
 scripts/zae-vendor.py remove skills/unslop
+
+# Change a picked skill: make it a fork, then edit it
+scripts/zae-vendor.py fork skills/tdd        # its record moves to forked.json, with the commit it started from
+scripts/zae-vendor.py status                 # also lists, per fork, the upstream commits it has not taken
+scripts/zae-vendor.py merge skills/tdd       # three-way merge of those commits; conflicts get markers (exit 1)
 ```
+
+`forked.json` records a fork's upstream repo, path, license and the upstream commit our copy is based
+on. `update` refuses a fork, so it never overwrites our edits; `merge`
+brings upstream's changes in file by file, with the recorded commit as the
+common base, and moves the record to upstream's HEAD. It never commits:
+settle any conflict markers (the lint fails on them) and read the diff
+first.
 
 `add` and `update` refuse upstreams with no LICENSE near the component, and
 symlinks. They copy that license to `licenses/`. They print a REVIEW block
@@ -71,9 +136,10 @@ when what the component can run or widen changes: frontmatter `hooks`,
 `allowed-tools`, `tools`, `mcpServers`, `permissionMode` or `model`, and
 executable files. Read the diff before you commit, like any third-party code.
 
-To make a picked component our own, so you can edit it: copy it aside,
-`remove` it, put the copy back and edit away. Keep its license file in
-`licenses/` and say where it came from in the table above.
+To change a picked component, `fork` it and edit it. Only make one fully our
+own (copy it aside, `remove` it, put the copy back) when we will never take
+upstream's changes again; it then loses its link to upstream. Keep its
+license file in `licenses/` and say where it came from in the table above.
 
 ## License
 

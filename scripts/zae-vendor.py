@@ -4,8 +4,9 @@
 A component is one skill folder, or one agent, command or output-style file,
 copied into plugins/zae/ from an upstream git repository at a pinned commit.
 plugins/zae/vendored.json records where each came from and a hash of what was copied.
-Anything under plugins/zae/ that vendored.json does not list is our own and
-this script leaves it alone.
+A pinned component we change becomes a fork: plugins/zae/forked.json records
+the upstream commit it started from, and we edit it freely. Anything under
+plugins/zae/ that neither file lists is our own and this script leaves it alone.
 
   add <upstream> [<path>] [--as <dest>] [--ref <commit>]
                    pick a component. <upstream> is owner/repo, a git URL, or a
@@ -14,8 +15,13 @@ this script leaves it alone.
                    re-copy a component at <commit> (default: upstream HEAD)
   update --all     the same for every component
   remove <dest>    drop a component and its record
-  status           each component's pin against upstream HEAD (network;
-                   exit 2 = an update is available)
+  fork <dest>      turn a pinned component into a fork we may edit
+  merge <dest>     bring upstream's changes into a fork: a three-way merge
+                   per file, base = the fork's recorded commit; conflicts are
+                   written with markers (exit 1). Never commits
+  status           each component's pin against upstream HEAD, and each fork's
+                   upstream commits not yet merged (network; exit 2 = an
+                   update is available)
   check            the copied files equal what vendored.json records
   install          add the zeroae.com marketplace from GitHub (zeroae/claude-plugins)
                    and install zae@zeroae.com (once per machine)
@@ -40,6 +46,7 @@ ROOT = Path(__file__).resolve().parent.parent
 PLUGIN = ROOT / "plugins" / "zae"
 LICENSES = PLUGIN / "licenses"
 LOCK = PLUGIN / "vendored.json"
+FORKS = PLUGIN / "forked.json"
 CATALOGUE = ROOT / ".claude-plugin" / "marketplace.json"
 GITHUB_REPO = "zeroae/claude-plugins"
 # Where each kind lives in a plugin, and whether it is a folder or one .md file.
@@ -65,6 +72,15 @@ def save_lock(lock: dict) -> None:
     LOCK.write_text(json.dumps(lock, indent=2) + "\n")
 
 
+def load_forks() -> dict:
+    return json.loads(FORKS.read_text()) if FORKS.is_file() else {"components": {}}
+
+
+def save_forks(forks: dict) -> None:
+    forks["components"] = dict(sorted(forks["components"].items()))
+    FORKS.write_text(json.dumps(forks, indent=2) + "\n")
+
+
 def git(*args: str, cwd: Path | None = None) -> str:
     run = subprocess.run(["git", *args], cwd=cwd, capture_output=True, text=True)
     if run.returncode != 0:
@@ -76,6 +92,23 @@ def fetch(url: str, ref: str, dest: Path, *, blobs: bool = True) -> str:
     git("init", "-q", str(dest))
     git("fetch", "-q", "--depth", "1", *([] if blobs else ["--filter=blob:none"]), url, ref, cwd=dest)
     return git("rev-parse", "FETCH_HEAD", cwd=dest)
+
+
+def fetch_history(url: str, dest: Path) -> str:
+    """Fetch upstream's HEAD with its whole history (a fork needs the commits since its pin)."""
+    git("init", "-q", str(dest))
+    git("fetch", "-q", url, "HEAD", cwd=dest)
+    return git("rev-parse", "FETCH_HEAD", cwd=dest)
+
+
+def upstream_commits(clone: Path, since: str, path: str) -> list[str]:
+    """'<short sha> <date> <subject>' per commit in since..FETCH_HEAD that touched path, newest first."""
+    out = git("log", "--format=%h %ad %s", "--date=short", f"{since}..FETCH_HEAD", "--", path, cwd=clone)
+    return out.splitlines() if out else []
+
+
+def exists_at(clone: Path, rev: str, path: str) -> bool:
+    return subprocess.run(["git", "cat-file", "-e", f"{rev}:{path}"], cwd=clone, capture_output=True).returncode == 0
 
 
 def object_of(clone: Path, path: str) -> str:
@@ -297,8 +330,9 @@ def add(upstream: str, path: str | None, dest: str | None, ref: str | None, allo
 
 
 def drop_unused_license(lock: dict, license_file: str) -> None:
-    """Delete licenses/<file> once no component in the lock names it."""
-    if license_file and license_file not in {r.get("license_file") for r in lock["components"].values()}:
+    """Delete licenses/<file> once no pinned component or fork names it."""
+    used = {r.get("license_file") for r in (*lock["components"].values(), *load_forks()["components"].values())}
+    if license_file and license_file not in used:
         (PLUGIN / license_file).unlink(missing_ok=True)
 
 
@@ -308,6 +342,8 @@ def update(dest: str | None, ref: str | None, every: bool) -> int:
     if every and ref:
         die("--ref applies to one component, not --all")
     for d in targets:
+        if d in load_forks()["components"]:
+            die(f"{d} is a fork; bring upstream in with `merge {d}`")
         if d not in lock["components"]:
             die(f"{d} is not vendored; `add` it first")
         rec = lock["components"][d]
@@ -317,6 +353,99 @@ def update(dest: str | None, ref: str | None, every: bool) -> int:
             drop_unused_license(lock, old_license)
         save_lock(lock)
     return 0
+
+
+def fork(dest: str) -> int:
+    """Move a pinned component's record to forked.json, so we may edit it."""
+    forks = load_forks()
+    if dest in forks["components"]:
+        die(f"{dest} is already a fork")
+    lock = load_lock()
+    rec = lock["components"].pop(dest, None)
+    if rec is None:
+        die(f"{dest} is not vendored; `add` it first")
+    forks["components"][dest] = {
+        "upstream": rec["upstream"],
+        "path": rec["path"],
+        "ref": rec["ref"],
+        "license": rec.get("license", ""),
+        "license_file": rec.get("license_file", ""),
+        "forked_on": datetime.date.today().isoformat(),
+    }
+    save_forks(forks)
+    save_lock(lock)
+    print(f"{dest}: forked from {rec['ref'][:12]}; edit it freely, and bring upstream in with `merge {dest}`")
+    return 0
+
+
+def merge_file(ours: Path, base: str | None, theirs: str | None) -> str:
+    """Merge one file into ours; None means absent on that side. Returns what happened."""
+    if theirs is None:
+        if not ours.exists():
+            return "deleted"
+        if base is not None and ours.read_text() == base:
+            ours.unlink()
+            return "deleted"
+        return "conflict"
+    if not ours.exists():
+        if base is None:
+            ours.parent.mkdir(parents=True, exist_ok=True)
+            ours.write_text(theirs)
+            return "added"
+        return "kept"
+    with tempfile.TemporaryDirectory() as tmp:
+        b, t = Path(tmp) / "base", Path(tmp) / "theirs"
+        b.write_text(base or "")
+        t.write_text(theirs)
+        run = subprocess.run(
+            ["git", "merge-file", "-p", "-L", "ours", "-L", "base", "-L", "upstream", str(ours), str(b), str(t)],
+            capture_output=True, text=True,
+        )
+    if run.returncode < 0 or run.returncode > 127:
+        die(f"git merge-file failed on {ours}: {run.stderr.strip()}")
+    ours.write_text(run.stdout)
+    return "conflict" if run.returncode > 0 else "merged"
+
+
+def show(clone: Path, rev: str, path: str) -> str | None:
+    """A file's exact text at rev, or None when it does not exist there."""
+    run = subprocess.run(["git", "show", f"{rev}:{path}"], cwd=clone, capture_output=True)
+    return run.stdout.decode() if run.returncode == 0 else None
+
+
+def merge(dest: str) -> int:
+    forks = load_forks()
+    rec = forks["components"].get(dest)
+    if rec is None:
+        if dest in load_lock()["components"]:
+            die(f"{dest} is pinned, not a fork; use `update {dest}`, or `fork {dest}` first")
+        die(f"{dest} is not a fork")
+    with tempfile.TemporaryDirectory() as tmp:
+        clone = Path(tmp) / "src"
+        head = fetch_history(rec["upstream"], clone)
+        commits = upstream_commits(clone, rec["ref"], rec["path"])
+        if not commits:
+            print(f"{dest}: nothing new upstream since {rec['ref'][:12]}")
+            return 0
+        print(f"{dest}: taking {len(commits)} upstream commit(s):")
+        for line in commits:
+            print(f"  {line}")
+        # --no-renames: a rename is a deletion plus an addition, so an edited file upstream moved is a conflict.
+        changed = git("diff", "--name-only", "--no-renames", rec["ref"], "FETCH_HEAD", "--", rec["path"], cwd=clone).splitlines()
+        conflicts = 0
+        for upath in changed:
+            rel = Path(upath).relative_to(rec["path"]) if upath != rec["path"] else Path()
+            ours = PLUGIN / dest / rel
+            outcome = merge_file(ours, show(clone, rec["ref"], upath), show(clone, "FETCH_HEAD", upath))
+            if outcome in ("added", "merged") and git("ls-tree", "FETCH_HEAD", upath, cwd=clone).startswith("100755"):
+                ours.chmod(ours.stat().st_mode | 0o111)
+            conflicts += outcome == "conflict"
+            print(f"  {outcome:8} {dest}/{rel.as_posix()}" if rel.parts else f"  {outcome:8} {dest}")
+    rec.update(ref=head, merged_on=datetime.date.today().isoformat())
+    save_forks(forks)
+    print(f"{dest}: now at {head[:12]}." + (f" {conflicts} file(s) conflict: settle the markers." if conflicts else ""))
+    print("Read the diff before committing.")
+    return 1 if conflicts else 0
 
 
 def remove(dest: str) -> int:
@@ -352,6 +481,12 @@ def check() -> int:
             )
         if rec.get("license_file") and not (PLUGIN / rec["license_file"]).is_file():
             problems.append(f"{dest}: plugins/zae/{rec['license_file']} is missing")
+    forks = load_forks()["components"]
+    for dest, rec in forks.items():
+        if not (PLUGIN / dest).exists():
+            problems.append(f"{dest}: plugins/zae/{dest} is missing (a fork)")
+        if rec.get("license_file") and not (PLUGIN / rec["license_file"]).is_file():
+            problems.append(f"{dest}: plugins/zae/{rec['license_file']} is missing")
     for kind in KINDS:
         for entry in sorted((PLUGIN / kind).glob("*")) if (PLUGIN / kind).is_dir() else []:
             if entry.is_symlink():
@@ -363,10 +498,10 @@ def check() -> int:
         for k in KINDS
         if (PLUGIN / k).is_dir()
         for e in sorted((PLUGIN / k).iterdir())
-        if f"{k}/{e.name}" not in lock and e.name != ".gitkeep"
+        if f"{k}/{e.name}" not in lock and f"{k}/{e.name}" not in forks and e.name != ".gitkeep"
     ]
     if not problems:
-        print(f"ok: {len(lock)} vendored components match vendored.json; {len(own)} of our own")
+        print(f"ok: {len(lock)} vendored components match vendored.json; {len(forks)} forked; {len(own)} of our own")
     return 1 if problems else 0
 
 
@@ -391,6 +526,27 @@ def status() -> int:
             behind = behind or not current
             state = "up to date" if current else f"update available: {head[:12]}"
             print(f"{dest}: pinned {rec['ref'][:12]} ({rec['vendored_on']}), {state}")
+        histories: dict[str, tuple[str, Path]] = {}
+        for dest, rec in load_forks()["components"].items():
+            url = rec["upstream"]
+            if url not in histories:
+                clone = Path(tmp) / f"h{len(histories)}"
+                histories[url] = (fetch_history(url, clone), clone)
+            head, clone = histories[url]
+            if not exists_at(clone, "FETCH_HEAD", rec["path"]):
+                behind = True
+                print(f"{dest}: {rec['path']} is gone from {url} HEAD: decide whether to keep the fork")
+                continue
+            commits = upstream_commits(clone, rec["ref"], rec["path"])
+            if not commits:
+                print(f"{dest}: fork of {rec['ref'][:12]}, up to date")
+                continue
+            behind = True
+            print(f"{dest}: fork of {rec['ref'][:12]}, {len(commits)} upstream commit(s) not taken; `merge {dest}`")
+            for line in commits:
+                print(f"  {line}")
+            if url.startswith("https://github.com/"):
+                print(f"  {url.removesuffix('.git')}/compare/{rec['ref']}...{head}")
     return 2 if behind else 0
 
 
@@ -421,6 +577,10 @@ def main() -> int:
     u.add_argument("--all", action="store_true")
     r = sub.add_parser("remove")
     r.add_argument("dest")
+    f = sub.add_parser("fork")
+    f.add_argument("dest")
+    m = sub.add_parser("merge")
+    m.add_argument("dest")
     sub.add_parser("status")
     sub.add_parser("check")
     sub.add_parser("install")
@@ -433,6 +593,10 @@ def main() -> int:
         return update(args.dest, args.ref, args.all)
     if args.cmd == "remove":
         return remove(args.dest)
+    if args.cmd == "fork":
+        return fork(args.dest)
+    if args.cmd == "merge":
+        return merge(args.dest)
     if args.cmd == "status":
         return status()
     if args.cmd == "check":

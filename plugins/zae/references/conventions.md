@@ -1,0 +1,71 @@
+# Conventions
+
+How work is named, merged and labelled in repos that use zae. A repo's own
+`CLAUDE.md` wins where it says otherwise.
+
+## Commit and pull request titles
+
+```text
+type(area): Plain sentence
+```
+
+- `type` is one of `feat`, `fix`, `docs`, `test`, `refactor`, `perf`, `chore`.
+- `area` names the part of the repo the change is about. When the repo has `area:` labels, use one of their names.
+- The sentence says what is true after the merge. It starts with a capital and has no full stop: `The hook exits 0 when gh fails`, not `fix hook`.
+- Put `!` after the area (`feat(api)!:`) when a reader must act on the change: a break for whoever uses what it changes, or something hard to undo.
+- No emoji. A leading emoji makes changelog and release tools (git-cliff, release-please, semantic-release, commitlint) skip or reject the commit.
+
+## Merging
+
+Every pull request is squash-merged. Its title becomes the commit subject
+and its body the commit body, so write both for someone reading `git log`
+a year from now.
+
+## Pull request body
+
+1. **Summary.** The first paragraph is one or two plain sentences on what
+   the change gives its users. It is the changelog entry. After it, what a
+   reviewer needs: the smallest diagram, diff or tree that shows the change.
+2. **Evidence.** What proves it works: the tests, each shown failing once
+   before the change, and any other run, with counts. Say what did not run,
+   and why.
+3. **Tracking.** One line each: `Milestone:`, `Spec:`, `Ticket:`, naming the
+   issue by number and title, or `none`.
+
+Start the body with `Closes #<ticket>` when it closes an issue.
+
+## Changelog
+
+No changelog file is committed. Release notes come from git history: the
+titles above, grouped by type, with each Summary's first paragraph.
+
+## Labels
+
+Labels are `family:value`.
+
+| Family | Values | Use |
+|---|---|---|
+| `area:` | per repo | The part of the repo an issue is about. Each repo names its own. |
+| `triage:` | `needs-triage`, `needs-info`, `ready-for-agent`, `ready-for-human`, `wontfix`, `parked` | Where an issue stands. See `triage-labels.md`. |
+| `wayfinder:` | `map`, `research`, `grilling`, `prototype`, `task` | A wayfinder map and its tickets. |
+| `origin:` | `review`, `retro` | An issue opened from a review finding or a retro. |
+
+Create a missing label with `gh label create <name>` before using it.
+
+## Issue types and milestones
+
+Use GitHub's native issue types:
+
+| Type | For |
+|---|---|
+| Epic | A milestone's overview issue |
+| Feature | A spec |
+| Task | A ticket: one piece of work |
+| Bug | Something broken |
+| Chore | Upkeep with no change in behavior |
+
+Set the type after creating the issue:
+`gh api -X PATCH repos/<owner>/<repo>/issues/<n> -f type=<Type>`.
+
+A milestone groups an epic's work and is named `E<n> Title`, numbered in
+order across the repo.

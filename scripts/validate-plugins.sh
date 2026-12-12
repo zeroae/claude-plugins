@@ -104,7 +104,7 @@ for plugin_dir in "$PLUGINS_DIR"/*/; do
                 log_error "Skill '$skill_name': Missing 'description' in frontmatter"
             else
                 # Check description quality (length)
-                desc=$(echo "$frontmatter" | grep "^description:" | cut -d: -f2- | xargs)
+                desc=$(echo "$frontmatter" | grep "^description:" | cut -d: -f2- | sed -e 's/^[[:space:]]*//' -e 's/[[:space:]]*$//')
                 if [[ ${#desc} -lt 20 ]]; then
                     log_warn "Skill '$skill_name': Description too short (<20 chars)"
                 fi
@@ -130,6 +130,15 @@ for plugin_dir in "$PLUGINS_DIR"/*/; do
 
     echo ""
 done
+
+# Lint: install paths, conflict markers, missing skills, long skills
+echo "--- Lint ---"
+if python3 "$(dirname "$0")/lint-skills.py" "$PLUGINS_DIR"; then
+    log_ok "Lint passed"
+else
+    log_error "Lint found errors"
+fi
+echo ""
 
 # Summary
 echo "=== Summary ==="
