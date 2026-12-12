@@ -16,6 +16,9 @@ plugins/zae/ that neither file lists is our own and this script leaves it alone.
   update --all     the same for every component
   remove <dest>    drop a component and its record
   fork <dest>      turn a pinned component into a fork we may edit
+  merge <dest>     bring upstream's changes into a fork: a three-way merge
+                   per file, base = the fork's recorded commit; conflicts are
+                   written with markers (exit 1). Never commits
   status           each component's pin against upstream HEAD, and each fork's
                    upstream commits not yet merged (network; exit 2 = an
                    update is available)
@@ -374,6 +377,75 @@ def fork(dest: str) -> int:
     return 0
 
 
+def merge_file(ours: Path, base: str | None, theirs: str | None) -> str:
+    """Merge one file into ours; None means absent on that side. Returns what happened."""
+    if theirs is None:
+        if not ours.exists():
+            return "deleted"
+        if base is not None and ours.read_text() == base:
+            ours.unlink()
+            return "deleted"
+        return "conflict"
+    if not ours.exists():
+        if base is None:
+            ours.parent.mkdir(parents=True, exist_ok=True)
+            ours.write_text(theirs)
+            return "added"
+        return "kept"
+    with tempfile.TemporaryDirectory() as tmp:
+        b, t = Path(tmp) / "base", Path(tmp) / "theirs"
+        b.write_text(base or "")
+        t.write_text(theirs)
+        run = subprocess.run(
+            ["git", "merge-file", "-p", "-L", "ours", "-L", "base", "-L", "upstream", str(ours), str(b), str(t)],
+            capture_output=True, text=True,
+        )
+    if run.returncode < 0 or run.returncode > 127:
+        die(f"git merge-file failed on {ours}: {run.stderr.strip()}")
+    ours.write_text(run.stdout)
+    return "conflict" if run.returncode > 0 else "merged"
+
+
+def show(clone: Path, rev: str, path: str) -> str | None:
+    """A file's exact text at rev, or None when it does not exist there."""
+    run = subprocess.run(["git", "show", f"{rev}:{path}"], cwd=clone, capture_output=True)
+    return run.stdout.decode() if run.returncode == 0 else None
+
+
+def merge(dest: str) -> int:
+    forks = load_forks()
+    rec = forks["components"].get(dest)
+    if rec is None:
+        if dest in load_lock()["components"]:
+            die(f"{dest} is pinned, not a fork; use `update {dest}`, or `fork {dest}` first")
+        die(f"{dest} is not a fork")
+    with tempfile.TemporaryDirectory() as tmp:
+        clone = Path(tmp) / "src"
+        head = fetch_history(rec["upstream"], clone)
+        commits = upstream_commits(clone, rec["ref"], rec["path"])
+        if not commits:
+            print(f"{dest}: nothing new upstream since {rec['ref'][:12]}")
+            return 0
+        print(f"{dest}: taking {len(commits)} upstream commit(s):")
+        for line in commits:
+            print(f"  {line}")
+        changed = git("diff", "--name-only", rec["ref"], "FETCH_HEAD", "--", rec["path"], cwd=clone).splitlines()
+        conflicts = 0
+        for upath in changed:
+            rel = Path(upath).relative_to(rec["path"]) if upath != rec["path"] else Path()
+            ours = PLUGIN / dest / rel
+            outcome = merge_file(ours, show(clone, rec["ref"], upath), show(clone, "FETCH_HEAD", upath))
+            if outcome in ("added", "merged") and git("ls-tree", "FETCH_HEAD", upath, cwd=clone).startswith("100755"):
+                ours.chmod(ours.stat().st_mode | 0o111)
+            conflicts += outcome == "conflict"
+            print(f"  {outcome:8} {dest}/{rel.as_posix()}" if rel.parts else f"  {outcome:8} {dest}")
+    rec.update(ref=head, merged_on=datetime.date.today().isoformat())
+    save_forks(forks)
+    print(f"{dest}: now at {head[:12]}." + (f" {conflicts} file(s) conflict: settle the markers." if conflicts else ""))
+    print("Read the diff before committing.")
+    return 1 if conflicts else 0
+
+
 def remove(dest: str) -> int:
     lock = load_lock()
     rec = lock["components"].pop(dest, None)
@@ -505,6 +577,8 @@ def main() -> int:
     r.add_argument("dest")
     f = sub.add_parser("fork")
     f.add_argument("dest")
+    m = sub.add_parser("merge")
+    m.add_argument("dest")
     sub.add_parser("status")
     sub.add_parser("check")
     sub.add_parser("install")
@@ -519,6 +593,8 @@ def main() -> int:
         return remove(args.dest)
     if args.cmd == "fork":
         return fork(args.dest)
+    if args.cmd == "merge":
+        return merge(args.dest)
     if args.cmd == "status":
         return status()
     if args.cmd == "check":

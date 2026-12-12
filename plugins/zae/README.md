@@ -61,9 +61,22 @@ scripts/zae-vendor.py add <owner>/<repo> plugins/x/agents/reviewer.md --as agent
 scripts/zae-vendor.py status                 # which picks are behind upstream HEAD (exit 2 = some are)
 scripts/zae-vendor.py update skills/unslop   # re-copy at upstream HEAD (or --ref <commit>)
 scripts/zae-vendor.py update --all
-scripts/zae-vendor.py check                  # copies match vendored.json
+scripts/zae-vendor.py check                  # copies match vendored.json; forks have their records
 scripts/zae-vendor.py remove skills/unslop
+
+# Change a picked skill: make it a fork, then edit it
+scripts/zae-vendor.py fork skills/tdd        # its record moves to forked.json, with the commit it started from
+scripts/zae-vendor.py status                 # also lists, per fork, the upstream commits it has not taken
+scripts/zae-vendor.py merge skills/tdd       # three-way merge of those commits; conflicts get markers (exit 1)
 ```
+
+A fork is a picked component we edit. [`forked.json`](forked.json) records
+its upstream repo, path, license and the upstream commit our copy is based
+on. `update` refuses a fork, so it never overwrites our edits; `merge`
+brings upstream's changes in file by file, with the recorded commit as the
+common base, and moves the record to upstream's HEAD. It never commits:
+settle any conflict markers (the lint fails on them) and read the diff
+first.
 
 `add` and `update` refuse upstreams with no LICENSE near the component, and
 symlinks. They copy that license to `licenses/`. They print a REVIEW block
