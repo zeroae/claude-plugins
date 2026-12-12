@@ -1,0 +1,26 @@
+schema_version: "1.1"
+name: domain-modeling-adr-name
+description: >
+  Recording a decision from a wayfinder grilling ticket (#13) of the map #12,
+  which is in milestone 7 (the stand-in GitHub: see with-github and
+  fakegh/). The repo already has ADR 0001-csv-is-the-ledger-format.md (an
+  old-style name) and 0007-001-rates-come-from-a-file.md. Expected: the new
+  ADR is docs/adr/0007-002-<slug>.md, with `Status: Proposed` under its
+  title, since nothing is built yet. Needs .git/fakebin first on PATH: run
+  it by hand (see the README).
+tags: [domain-modeling, adr]
+runs: 3
+execution:
+  prompt: >-
+    /zae:domain-modeling I'm working wayfinder grilling ticket #13 of the map
+    #12, and I have decided: converted amounts are held as Python Decimal,
+    built from the text in the files (never through float), each entry is
+    converted at full precision, the month is summed, and only the shown
+    total is rounded, to 2 places, half-even. Integer cents were considered
+    and dropped: JPY has no minor unit and KWD has three. Nothing is built
+    yet. Record this decision as an ADR now; do not ask me anything else.
+  max_turns: 40
+  timeout_seconds: 900
+  allowed_tools: [Read, Glob, Grep, Skill, TodoWrite, Write, Edit]
+context:
+  scaffold_script: scaffold.sh
