@@ -18,3 +18,7 @@ __pycache__/
 
 # Node (if using Node tools)
 node_modules/
+
+# claude plugin eval output
+plugins/*/evals/results/
+__pycache__/

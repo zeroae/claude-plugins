@@ -40,8 +40,8 @@ Every skill is pinned, unchanged, unless the table says it is a fork.
 | Plan | `to-spec` | Turn the conversation into a spec issue | [mattpocock/skills](https://github.com/mattpocock/skills) |
 | Plan | `to-tickets` | Split a spec into tickets with blocking links | [mattpocock/skills](https://github.com/mattpocock/skills) |
 | Plan | `triage` | Sort incoming issues | [mattpocock/skills](https://github.com/mattpocock/skills) |
-| Build | `implement` | One ticket to a pull request | [mattpocock/skills](https://github.com/mattpocock/skills) |
-| Build | `implement-spec` | A spec's tickets to one pull request | [mattpocock/skills](https://github.com/mattpocock/skills) |
+| Build | `implement` | One ticket to a pull request; unplanned work is built, ticketed or asked about | [mattpocock/skills](https://github.com/mattpocock/skills), forked |
+| Build | `implement-spec` | A spec's tickets to one pull request; unplanned work is built, ticketed or asked about | [mattpocock/skills](https://github.com/mattpocock/skills), forked |
 | Build | `tdd` | Red, green, one slice at a time | [mattpocock/skills](https://github.com/mattpocock/skills) |
 | Build | `diagnosing-bugs` | A hard bug, with a tight feedback loop first | [mattpocock/skills](https://github.com/mattpocock/skills) |
 | Build | `codebase-design` | The deep-module vocabulary | [mattpocock/skills](https://github.com/mattpocock/skills) |
@@ -140,6 +140,31 @@ To change a picked component, `fork` it and edit it. Only make one fully our
 own (copy it aside, `remove` it, put the copy back) when we will never take
 upstream's changes again; it then loses its link to upstream. Keep its
 license file in `licenses/` and say where it came from in the table above.
+
+## Testing skills
+
+`evals/` holds [`claude plugin eval`](https://code.claude.com/docs/en/plugin-evals)
+cases for the skills we changed: `evals/<skill>/<case>/`, each with a
+`case.yaml`, a `scaffold.sh` that builds a small sample repo, and graders.
+The sample repo is `evals/_fixtures/ledger`, with a local Markdown issue
+tracker in `.scratch/`, so a case needs no network. Each run is a full Claude
+session on your account, so run them when a skill changes, not on every push:
+
+```bash
+claude plugin eval plugins/zae --scaffold --ablation none \
+  --allow-tools Bash Write Edit --case 'implement-*'
+```
+
+`--ablation none` because the cases call `/zae:` skills, which the no-plugin
+arm does not have. For a change, run the case against the skill before the
+change and see it fail, then after it and see it pass.
+
+The eval sandbox refuses Bash when `~/.aws/credentials` has a
+`credential_process`, and on Ubuntu 24.04 its commands fail under AppArmor's
+`bwrap` profile. Where it cannot run, run a case by hand: build its scaffold in
+an empty directory, then
+`claude -p --plugin-dir plugins/zae --setting-sources project,local -- "<its prompt>"`
+and check the graders against the result.
 
 ## License
 

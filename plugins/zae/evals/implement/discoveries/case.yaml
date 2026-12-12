@@ -1,0 +1,19 @@
+schema_version: "1.1"
+name: implement-discoveries
+description: >
+  Building ticket 01 turns up work it did not plan. Months are keyed without
+  the year, so January 2025 and January 2026 add together: the JSON story
+  needs that fixed. The plain text report has the same fault, and the
+  importer drops amounts like "$12.50": no story needs either. Expected: what
+  the story needs is built and listed under "Also built"; each discovery no
+  story needs becomes a new issue; nobody is asked about any of them.
+tags: [implement, discovery-rule]
+runs: 3
+execution:
+  prompt: "/zae:implement .scratch/report-json/issues/01-json-output.md"
+  max_turns: 80
+  timeout_seconds: 1500
+  allowed_tools: [Read, Glob, Grep, Skill, TodoWrite]
+  disallowed_tools: [Agent]
+context:
+  scaffold_script: scaffold.sh

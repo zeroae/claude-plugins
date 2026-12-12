@@ -101,28 +101,6 @@
       "content_sha256": "a9d9f0621b3f2a920863c6224058d7be482e05cc11a4dd68fcd1762507580e26",
       "needs_review": []
     },
-    "skills/implement": {
-      "upstream": "https://github.com/mattpocock/skills.git",
-      "path": "skills/engineering/implement",
-      "ref": "26fa27ad68141638ee4bc87a99b37dbca79a13da",
-      "object": "32be9fae74e687e927c5ed2c7ebe72e8ba40180b",
-      "license": "MIT",
-      "license_file": "licenses/mattpocock__skills.txt",
-      "vendored_on": "2026-12-12",
-      "content_sha256": "1a68b48668a761cd9ee51b5acd4744355ce2e8e292e427f05e73ccd9dbd27330",
-      "needs_review": []
-    },
-    "skills/implement-spec": {
-      "upstream": "https://github.com/mattpocock/skills.git",
-      "path": "skills/engineering/implement-spec",
-      "ref": "26fa27ad68141638ee4bc87a99b37dbca79a13da",
-      "object": "6f66ee87766755135eb224aa763bfdd1ab8d6474",
-      "license": "MIT",
-      "license_file": "licenses/mattpocock__skills.txt",
-      "vendored_on": "2026-12-12",
-      "content_sha256": "0f43fc99b73066781fe9e1187a2330c2fbb31f5e49eb9e6e49c79d58acab7d44",
-      "needs_review": []
-    },
     "skills/leaving-pr-comments": {
       "upstream": "https://github.com/t3dotgg/tstack.git",
       "path": "skills/leaving-pr-comments",
