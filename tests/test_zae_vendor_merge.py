@@ -1,4 +1,5 @@
 import json
+import subprocess
 
 import pytest
 
@@ -91,3 +92,20 @@ def test_merge_keeps_files_byte_for_byte(forked):
     upstream.write({"skills/s/odd.md": None}, "drop odd")
     assert vendor.merge("skills/s") == 0
     assert not (vendor.PLUGIN / "skills/s/odd.md").exists()
+
+
+def test_merge_upstream_renames_edited_file(forked, capsys):
+    vendor, upstream, _ = forked
+    body = "".join(f"reference line {i}\n" for i in range(20))
+    upstream.write({"skills/s/a.md": body}, "add a")
+    vendor.merge("skills/s")
+    a = vendor.PLUGIN / "skills/s/a.md"
+    a.write_text(a.read_text() + "our edit\n")
+    subprocess.run(["git", "mv", "skills/s/a.md", "skills/s/b.md"], cwd=upstream.root, check=True)
+    upstream.write({}, "rename a to b")
+    capsys.readouterr()
+    assert vendor.merge("skills/s") == 1
+    out = capsys.readouterr().out
+    assert "conflict" in out and "a.md" in out
+    assert "our edit" in a.read_text()
+    assert (vendor.PLUGIN / "skills/s/b.md").is_file()

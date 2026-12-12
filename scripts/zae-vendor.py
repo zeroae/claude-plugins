@@ -330,8 +330,9 @@ def add(upstream: str, path: str | None, dest: str | None, ref: str | None, allo
 
 
 def drop_unused_license(lock: dict, license_file: str) -> None:
-    """Delete licenses/<file> once no component in the lock names it."""
-    if license_file and license_file not in {r.get("license_file") for r in lock["components"].values()}:
+    """Delete licenses/<file> once no pinned component or fork names it."""
+    used = {r.get("license_file") for r in (*lock["components"].values(), *load_forks()["components"].values())}
+    if license_file and license_file not in used:
         (PLUGIN / license_file).unlink(missing_ok=True)
 
 
@@ -429,7 +430,8 @@ def merge(dest: str) -> int:
         print(f"{dest}: taking {len(commits)} upstream commit(s):")
         for line in commits:
             print(f"  {line}")
-        changed = git("diff", "--name-only", rec["ref"], "FETCH_HEAD", "--", rec["path"], cwd=clone).splitlines()
+        # --no-renames: a rename is a deletion plus an addition, so an edited file upstream moved is a conflict.
+        changed = git("diff", "--name-only", "--no-renames", rec["ref"], "FETCH_HEAD", "--", rec["path"], cwd=clone).splitlines()
         conflicts = 0
         for upath in changed:
             rel = Path(upath).relative_to(rec["path"]) if upath != rec["path"] else Path()

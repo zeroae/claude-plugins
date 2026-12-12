@@ -91,11 +91,14 @@ A picked component is a copy of an upstream file or folder at a pinned
 commit. [`vendored.json`](vendored.json) records, for each one, the upstream
 repo and path, the commit, the git object id, the license and a hash of the
 copied files. Do not edit a picked component by hand: `check` fails on it.
-To change one, make it our own (below).
+To change one, fork it (below).
+
+A fork is a picked component we edit. `forked.json` (written by the first
+`fork`) records the upstream commit our copy is based on, so upstream's later
+changes can still be merged in.
 
 Anything under `skills/`, `agents/`, `commands/` or `output-styles/` that
-`vendored.json` does not list is our own. Write it here like in any other
-plugin.
+neither file lists is our own. Write it here like in any other plugin.
 
 ## Managing picks
 
@@ -120,8 +123,7 @@ scripts/zae-vendor.py status                 # also lists, per fork, the upstrea
 scripts/zae-vendor.py merge skills/tdd       # three-way merge of those commits; conflicts get markers (exit 1)
 ```
 
-A fork is a picked component we edit. [`forked.json`](forked.json) records
-its upstream repo, path, license and the upstream commit our copy is based
+`forked.json` records a fork's upstream repo, path, license and the upstream commit our copy is based
 on. `update` refuses a fork, so it never overwrites our edits; `merge`
 brings upstream's changes in file by file, with the recorded commit as the
 common base, and moves the record to upstream's HEAD. It never commits:
@@ -134,9 +136,10 @@ when what the component can run or widen changes: frontmatter `hooks`,
 `allowed-tools`, `tools`, `mcpServers`, `permissionMode` or `model`, and
 executable files. Read the diff before you commit, like any third-party code.
 
-To make a picked component our own, so you can edit it: copy it aside,
-`remove` it, put the copy back and edit away. Keep its license file in
-`licenses/` and say where it came from in the table above.
+To change a picked component, `fork` it and edit it. Only make one fully our
+own (copy it aside, `remove` it, put the copy back) when we will never take
+upstream's changes again; it then loses its link to upstream. Keep its
+license file in `licenses/` and say where it came from in the table above.
 
 ## License
 

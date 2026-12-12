@@ -65,3 +65,14 @@ def test_check_fails_on_fork_missing_license(pinned):
     rec = json.loads(vendor.FORKS.read_text())["components"]["skills/s"]
     (vendor.PLUGIN / rec["license_file"]).unlink()
     assert vendor.check() == 1
+
+
+def test_remove_keeps_a_license_a_fork_uses(vendor, upstream):
+    upstream.write({"skills/s/SKILL.md": SKILL, "skills/t/SKILL.md": SKILL.replace("name: s", "name: t")}, "add s, t")
+    vendor.add(upstream.url, "skills/s", None, None, False)
+    vendor.add(upstream.url, "skills/t", None, None, False)
+    vendor.fork("skills/s")
+    vendor.remove("skills/t")
+    rec = json.loads(vendor.FORKS.read_text())["components"]["skills/s"]
+    assert (vendor.PLUGIN / rec["license_file"]).is_file()
+    assert vendor.check() == 0
