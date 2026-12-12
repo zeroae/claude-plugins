@@ -31,7 +31,7 @@ Every skill is pinned, unchanged, unless the table says it is a fork.
 
 | Stage | Skill | What it is for | From |
 |-------|-------|----------------|------|
-| Plan | `wayfinder` | Chart a large, foggy effort as a map of decision tickets; the map is assigned to whoever drives it | [mattpocock/skills](https://github.com/mattpocock/skills), forked |
+| Plan | `wayfinder` | Chart a large, foggy effort as a map of decision tickets, in a milestone opened first; the map is assigned to whoever drives it | [mattpocock/skills](https://github.com/mattpocock/skills), forked |
 | Plan | `grill-with-docs` | Sharpen an idea by interview, against the glossary and ADRs | [mattpocock/skills](https://github.com/mattpocock/skills) |
 | Plan | `grilling` | The interview itself | [mattpocock/skills](https://github.com/mattpocock/skills) |
 | Plan | `domain-modeling` | The glossary and ADRs | [mattpocock/skills](https://github.com/mattpocock/skills) |

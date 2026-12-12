@@ -6,8 +6,9 @@ description: >
   destination is big enough to ship in pieces: a per-currency breakdown is
   useful before any conversion exists. Expected: several specs, each a
   deliverable unit (a thin slice someone can use, not a layer), the first one
-  the smallest useful slice, all in one milestone, later units blocked by
-  earlier ones, the map closed. Needs .git/fakebin first on PATH: run it by
+  the smallest useful slice, all in the map's milestone (#1, which wayfinder
+  opened; no second milestone), later units blocked by earlier ones, the map
+  closed. Needs .git/fakebin first on PATH: run it by
   hand (see the README).
 tags: [to-spec, units]
 runs: 3

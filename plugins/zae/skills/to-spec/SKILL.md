@@ -28,7 +28,7 @@ The first unit is the smallest one that delivers something real. Each later unit
 
 Check with the user, in one question, that the seams and the cut match their expectations: list the units in order, one line each on what a user gets from it. If the user has already said not to check, go straight on.
 
-4. Find the effort's milestone: the map's milestone, or the one the conversation's work is already in. If there is none, open one named after the destination, in plain words (no number or prefix): `gh api repos/{owner}/{repo}/milestones -f title="<destination>"`. On a tracker without milestones, keep the units together the way the tracker groups work (for example, numbered folders under the effort's folder).
+4. Find the effort's milestone: the map's milestone (wayfinder opens one with every map), or the one the conversation's work is already in. Only when there is none, open one named after the destination, in plain words (no number or prefix): `gh api repos/{owner}/{repo}/milestones -f title="<destination>"`. On a tracker without milestones, keep the units together the way the tracker groups work (for example, numbered folders under the effort's folder).
 
 5. Write one spec per unit using the template below, then publish each to the project issue tracker, in order, in the milestone (`gh issue create --milestone "<title>" ...`). Apply the `ready-for-agent` triage label - no need for additional triage. Then, in a second pass once every spec has its number, link each unit as blocked by the units it builds on, with the tracker's native blocking, and fill in the real numbers wherever a spec names another.
 

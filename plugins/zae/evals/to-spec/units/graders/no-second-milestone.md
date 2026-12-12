@@ -2,6 +2,7 @@
 type: regex
 target: { source: file, path: .git/github.log }
 pattern: 'gh api[^\n]*milestones[^\n]*title='
+match: not_contains
 weight: 1
 ---
-A milestone is opened for the destination (the map had none), and the specs go in it.
+The map already has a milestone, so no other is opened.

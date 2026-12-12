@@ -15,6 +15,11 @@
     }
   ],
   "comments": [],
-  "milestone": null,
+  "milestone": {
+    "number": 1,
+    "title": "Multi-currency totals for ledger report",
+    "state": "open",
+    "html_url": "https://github.com/eval-owner/ledger/milestone/1"
+  },
   "url": "https://github.com/eval-owner/ledger/issues/12"
 }
