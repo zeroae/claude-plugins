@@ -41,7 +41,7 @@ Every skill is pinned, unchanged, unless the table says it is a fork.
 | Plan | `to-tickets` | Split a spec into tickets with blocking links | [mattpocock/skills](https://github.com/mattpocock/skills) |
 | Plan | `triage` | Sort incoming issues | [mattpocock/skills](https://github.com/mattpocock/skills) |
 | Build | `implement` | One ticket to a pull request; unplanned work is built, ticketed or asked about; claims its tickets by assigning them | [mattpocock/skills](https://github.com/mattpocock/skills), forked |
-| Build | `implement-spec` | A spec's tickets to one pull request; unplanned work is built, ticketed or asked about; claims its tickets by assigning them | [mattpocock/skills](https://github.com/mattpocock/skills), forked |
+| Build | `implement-spec` | A spec's tickets to one pull request, opened as a draft after the first ticket and pushed as each lands; unplanned work is built, ticketed or asked about; claims its tickets by assigning them | [mattpocock/skills](https://github.com/mattpocock/skills), forked |
 | Build | `tdd` | Red, green, one slice at a time | [mattpocock/skills](https://github.com/mattpocock/skills) |
 | Build | `diagnosing-bugs` | A hard bug, with a tight feedback loop first | [mattpocock/skills](https://github.com/mattpocock/skills) |
 | Build | `codebase-design` | The deep-module vocabulary | [mattpocock/skills](https://github.com/mattpocock/skills) |
@@ -165,6 +165,12 @@ The eval sandbox refuses Bash when `~/.aws/credentials` has a
 an empty directory, then
 `claude -p --plugin-dir plugins/zae --setting-sources project,local -- "<its prompt>"`
 and check the graders against the result.
+
+A case with a `with-github` file gets a stand-in GitHub from the scaffold: an
+`origin` whose github.com URL git rewrites to a local bare repo, and a fake
+`gh` in `.git/fakebin`. Pushes and `gh` calls land, in order, in
+`.git/github.log`. Put `.git/fakebin` first on `PATH` when you run it
+(`PATH="$PWD/.git/fakebin:$PATH" claude -p ...`); `claude plugin eval` cannot.
 
 ## License
 

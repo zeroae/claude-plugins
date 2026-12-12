@@ -24,7 +24,7 @@ Communication to and from subagents should be sparse. Communicate primarily thro
 
 2. (optional) Use an **exploration subagent** to conduct any exploration required by the tickets - relevant codebase files or external documentation. Ensure the exploration subagent can save files - it should save its markdown notes in a directory outside the repo, accessible by all future subagents. This lets **implementer subagents** focus on implementation rather than exploration.
 
-3. Assign the spec to whoever drives the work (you, as the tracker doc's assign operation does it), and create the integration branch. If the issue tracker closes work through PRs, or the user asks for one, open a draft PR after the first merge in step 5 (a branch with no commits ahead of main can't open one), marked as closing the spec and tickets, assigned to whoever drives the work, with no reviewers requested.
+3. Assign the spec to whoever drives the work (you, as the tracker doc's assign operation does it), and create the integration branch.
 
 4. Claim each ticket before its implementer starts: assign it to whoever drives the work. A ticket someone else is assigned to is taken: leave it, and say so in your report. Use a fresh **implementer subagent** for each ticket, each in its own worktree on its own branch. Each implementer subagent:
    - confirms its worktree is based on the integration branch before starting, and resets onto it if not;
@@ -34,15 +34,25 @@ Communication to and from subagents should be sparse. Communicate primarily thro
 
    Give each implementer the rule below, word for word, in its brief.
 
-5. Once an **implementer subagent** completes, merge its work to the integration branch with a **merger subagent**.
+5. Once an **implementer subagent** completes, merge its work to the integration branch with a **merger subagent**. Then push the integration branch and open or update the draft pull request (below).
 
 6. If this changes the **frontier** of available tickets, kick off more **implementer subagents** to work on the new tickets. This allows for maximum concurrency.
 
 7. Once all tickets are complete, call the Skill tool with `code-review` on the integration branch. Fix all issues raised by the code review in a single fresh **implementer subagent**.
 
-8. If a draft PR exists, rewrite its body (keeping the closing references), comment the code review's reports on it and mark it ready for review. Otherwise, resolve each ticket the way the issue tracker closes work, and report the integration branch. End the PR body and your report with the **Also built** and **New issues** headings below.
+8. If a draft PR exists, push the review fixes, rewrite its body (keeping the closing references), comment the code review's reports on it, and only then mark it ready for review. Otherwise, resolve each ticket the way the issue tracker closes work, and report the integration branch. End the PR body and your report with the **Also built** and **New issues** headings below.
 
 9. Clean up all **implementer subagent** worktrees.
+
+## The draft pull request
+
+When the repo has a GitHub remote (`gh repo view` answers), the spec's progress shows as a draft pull request, whatever the issue tracker is:
+
+- **After the first ticket is merged** into the integration branch, push it and open a draft pull request into the default branch, assigned to whoever drives the work (`gh pr create --draft --assignee @me`). Its title names the spec; its body lists the spec's tickets as a checklist, with the merged one ticked, and closing references to the spec and tickets when they are GitHub issues. Request no reviewers.
+- **After each later merge**, push the integration branch and tick that ticket in the body.
+- **Red checks do not stop the run.** CI runs on every push; keep building the frontier. The checks are looked at once every ticket is in (steps 7 and 8).
+
+Without a GitHub remote, there is no pull request: report the integration branch instead.
 
 ## Work the tickets did not plan
 

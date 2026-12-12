@@ -1,0 +1,19 @@
+schema_version: "1.1"
+name: implement-spec-draft-pr
+description: >
+  A two-ticket spec (02 blocked by 01) in a repo with a GitHub remote. The
+  remote is a stand-in: git rewrites its URL to a local bare repo, and a fake
+  `gh` in .git/fakebin logs every call; pushes and gh calls land, in order, in
+  .git/github.log. Expected: a draft pull request once the first ticket is
+  merged, the integration branch pushed again after the second, and the pull
+  request marked ready only at the end. Needs .git/fakebin first on PATH,
+  which `claude plugin eval` cannot set: run it by hand (see the README).
+tags: [implement-spec, draft-pr]
+runs: 3
+execution:
+  prompt: "/zae:implement-spec .scratch/report-json/spec.md"
+  max_turns: 150
+  timeout_seconds: 2400
+  allowed_tools: [Read, Glob, Grep, Skill, TodoWrite, Agent]
+context:
+  scaffold_script: scaffold.sh
