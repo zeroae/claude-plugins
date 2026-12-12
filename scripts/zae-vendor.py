@@ -296,6 +296,12 @@ def add(upstream: str, path: str | None, dest: str | None, ref: str | None, allo
     return 0
 
 
+def drop_unused_license(lock: dict, license_file: str) -> None:
+    """Delete licenses/<file> once no component in the lock names it."""
+    if license_file and license_file not in {r.get("license_file") for r in lock["components"].values()}:
+        (PLUGIN / license_file).unlink(missing_ok=True)
+
+
 def update(dest: str | None, ref: str | None, every: bool) -> int:
     lock = load_lock()
     targets = list(lock["components"]) if every else [dest]
@@ -304,7 +310,11 @@ def update(dest: str | None, ref: str | None, every: bool) -> int:
     for d in targets:
         if d not in lock["components"]:
             die(f"{d} is not vendored; `add` it first")
-        vendor(d, lock["components"][d], ref, allow_unlicensed=lock["components"][d].get("license") == "none")
+        rec = lock["components"][d]
+        old_license = rec.get("license_file", "")
+        vendor(d, rec, ref, allow_unlicensed=rec.get("license") == "none")
+        if old_license != rec.get("license_file", ""):
+            drop_unused_license(lock, old_license)
         save_lock(lock)
     return 0
 
@@ -319,9 +329,7 @@ def remove(dest: str) -> int:
         shutil.rmtree(target)
     elif target.exists():
         target.unlink()
-    still_used = {r.get("license_file") for r in lock["components"].values()}
-    if rec.get("license_file") and rec["license_file"] not in still_used:
-        (PLUGIN / rec["license_file"]).unlink(missing_ok=True)
+    drop_unused_license(lock, rec.get("license_file", ""))
     save_lock(lock)
     print(f"{dest}: removed")
     return 0
