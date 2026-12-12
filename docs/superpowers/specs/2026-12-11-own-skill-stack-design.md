@@ -129,13 +129,14 @@ Every skill is written to `zae:unslop`'s rules, and tells the model to write its
 
 ### The discovery rule
 
-When building a ticket turns up work it did not plan:
+When building a ticket turns up work it did not plan, the work always ends up in the tracker; the agent decides only how it gets done:
 
-1. **A user story in the ticket or its spec needs it.** The agent builds it, and the pull request lists it under "Also built", with the story it serves. Nobody is asked.
-2. **No story needs it.** The agent opens a new issue for it, linked to the ticket, and carries on. Nobody is asked.
-3. **It changes what the milestone delivers**: a story cannot be met as written, or meeting it needs a decision the spec did not make. The agent asks the owner (or the proxy) once, with its recommendation, and waits.
+1. **Widen.** A user story in the ticket or its spec needs it, and it is part of this ticket's work. The agent builds it, adds it to the ticket as a new acceptance criterion (ticked once built), and comments on the spec with the criterion, the story it serves and the ticket. The pull request lists it under "Also built". Nobody is asked.
+2. **New ticket.** A story needs it, but it is a piece of work of its own. The agent opens a ticket under the spec, with its criteria, and comments on the spec the same way. `implement-spec` builds it in the same run; `implement` leaves it for the next. Nobody is asked.
+3. **New issue.** No story needs it. The agent opens an issue outside the spec, linked to the ticket, and carries on. Nobody is asked.
+4. **Ask.** It changes what the milestone delivers: a story cannot be met as written, or meeting it needs a decision the spec did not make. The agent asks the owner (or the proxy) once, with its recommendation, and waits; the answer is commented on the spec.
 
-There is no "record only" outcome. A discovery is built, ticketed or asked about.
+There is no "record only" outcome. The spec's body stays as planned; what changed while building is in its comments, so `close-spec` reads both.
 
 ### Sized review
 
@@ -185,7 +186,7 @@ Merges use the repo's own method and go through branch protection, never `--admi
 
 Run after a spec's tickets are merged. It:
 
-1. Reads the spec's user stories.
+1. Reads the spec's user stories, and its comments for criteria and decisions added while building.
 2. For each one, gets evidence that it works in the real app: a test that exercises it, a command run, or a screenshot. It runs the app where it can.
 3. Writes a table on the spec: story, result, evidence.
 4. Asks the proxy or the owner to sign off. On sign-off it closes the spec. A failing story becomes a new ticket in the same milestone, and the spec stays open.
@@ -205,7 +206,7 @@ The owner can talk to a second model in broad terms and let it drive wayfinder. 
 2. **Make each question stand alone.** It names the ticket, the options, and the recommendation, because the proxy may not have seen the rest of the session.
 3. **Keep the owner's decisions for the owner.** The map's Notes list anything only the owner may decide. The proxy brings those to the owner; the skill marks such a question "for the owner" so the proxy knows.
 
-Wayfinder's rule that "the agent never answers for the human" becomes: the human or the proxy answers, never the agent working the ticket. The same rules apply to discovery rule 3 in `implement` and `implement-spec`, and to the sign-off in `close-spec`.
+Wayfinder's rule that "the agent never answers for the human" becomes: the human or the proxy answers, never the agent working the ticket. The same rules apply to the discovery rule's "ask" in `implement` and `implement-spec`, and to the sign-off in `close-spec`.
 
 ### Conventions
 

@@ -14,13 +14,14 @@ Run typechecking regularly, single test files regularly, and the full test suite
 
 ## Work the ticket did not plan
 
-Building a ticket turns up work it did not plan: a bug next to the code you touch, a missing piece, a rule the data breaks. Sort each one by the user stories in the ticket and its spec:
+Building a ticket turns up work it did not plan: a bug next to the code you touch, a missing piece, a rule the data breaks. Every one ends up in the issue tracker; what you decide is how the work gets done. Sort each by the user stories in the ticket and its spec:
 
-- **A story needs it.** Build it in this ticket, the same way as the rest.
-- **No story needs it.** Open a new issue for it in the issue tracker: what you saw, where, and why it matters, with a link to this ticket. Do not build it here. Carry on.
-- **A story cannot be met as written, or meeting it needs a decision the spec did not make.** Stop before writing code for that story. Ask the user one question: what you found, the options, and the one you recommend, with the reason. Build nothing that depends on the answer until they reply.
+- **Widen: a story needs it, and it is part of this ticket's work.** Build it here, the same way as the rest. Add it to the ticket as a new acceptance criterion, ticked once built. Comment on the spec: the criterion, the story it serves, and the ticket it was added to.
+- **New ticket: a story needs it, but it is a piece of work of its own.** Open a ticket for it under the spec, with its acceptance criteria, and comment on the spec the same way. Do not build it here; it gets its own run.
+- **New issue: no story needs it.** Open an issue for it: what you saw, where, and why it matters, with a link to this ticket. It does not go under the spec. Do not build it here. Carry on.
+- **Ask: a story cannot be met as written, or meeting it needs a decision the spec did not make.** Stop before writing code for that story. Ask the user one question: what you found, the options, and the one you recommend, with the reason. Build nothing that depends on the answer until they reply, then comment the decision on the spec.
 
-The first two need nobody's answer. Do not ask about them, and do not leave one as a remark in your report: each is built or becomes an issue.
+The first three need nobody's answer. Do not ask about them, and do not leave one as a remark in your report.
 
 ## Finish
 
@@ -30,5 +31,5 @@ Then call the Skill tool with "code-review" to review the work. Commit any fixes
 
 End your report to the user (and the pull request body, if there is one) with these headings, leaving out any that would be empty:
 
-- **Also built**: each piece of unplanned work you built, and the story it serves.
-- **New issues**: each issue you opened, with its link or path.
+- **Also built**: each piece of unplanned work you built, the story it serves, and the ticket that now lists it.
+- **New issues**: each ticket and issue you opened, with its link or path, and whether it is under the spec.

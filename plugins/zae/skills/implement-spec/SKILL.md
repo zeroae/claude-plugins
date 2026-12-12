@@ -46,15 +46,16 @@ Communication to and from subagents should be sparse. Communicate primarily thro
 
 ## Work the tickets did not plan
 
-Building a ticket turns up work it did not plan: a bug next to the code being touched, a missing piece, a rule the data breaks. Sort each one by the user stories in the spec and its tickets:
+Building a ticket turns up work it did not plan: a bug next to the code being touched, a missing piece, a rule the data breaks. Every one ends up in the issue tracker; what is decided is how the work gets done. Sort each by the user stories in the spec and its tickets:
 
-- **A story needs it.** Build it in this ticket, the same way as the rest.
-- **No story needs it.** Open a new issue for it in the issue tracker: what you saw, where, and why it matters, with a link to the ticket. Do not build it here. Carry on.
-- **A story cannot be met as written, or meeting it needs a decision the spec did not make.** Stop before writing code for that story. An implementer reports it to you instead of asking the user. You ask the user one question: what was found, the options, and the one you recommend, with the reason. Hold the tickets that depend on the answer, and keep building the rest.
+- **Widen: a story needs it, and it is part of this ticket's work.** Build it in this ticket, the same way as the rest. Add it to the ticket as a new acceptance criterion, ticked once built. Comment on the spec: the criterion, the story it serves, and the ticket it was added to.
+- **New ticket: a story needs it, but it is a piece of work of its own.** Open a ticket for it under the spec, with its acceptance criteria and blocking links, and comment on the spec the same way. It joins the task graph: build it in this run once it is on the frontier.
+- **New issue: no story needs it.** Open an issue for it: what was seen, where, and why it matters, with a link to the ticket. It does not go under the spec. Do not build it here. Carry on.
+- **Ask: a story cannot be met as written, or meeting it needs a decision the spec did not make.** Stop before writing code for that story. An implementer reports it to you instead of asking the user. You ask the user one question: what was found, the options, and the one you recommend, with the reason. Hold the tickets that depend on the answer, keep building the rest, and comment the decision on the spec once the user replies.
 
-The first two need nobody's answer. Do not ask about them, and do not leave one as a remark in a report: each is built or becomes an issue.
+The first three need nobody's answer. Do not ask about them, and do not leave one as a remark in a report.
 
 End your report to the user (and the pull request body, if there is one) with these headings, leaving out any that would be empty:
 
-- **Also built**: each piece of unplanned work built, and the story it serves.
-- **New issues**: each issue opened, with its link or path.
+- **Also built**: each piece of unplanned work built, the story it serves, and the ticket that now lists it.
+- **New issues**: each ticket and issue opened, with its link or path, and whether it is under the spec.
