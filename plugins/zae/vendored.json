@@ -156,17 +156,6 @@
       "content_sha256": "24e482a6a7e065284272d8f5f73c7c6c80f303e26cdd47626e53af6b6b4f0808",
       "needs_review": []
     },
-    "skills/to-spec": {
-      "upstream": "https://github.com/mattpocock/skills.git",
-      "path": "skills/engineering/to-spec",
-      "ref": "26fa27ad68141638ee4bc87a99b37dbca79a13da",
-      "object": "136b9651747cfccbfbb7c50a6b0dfb757e7547d2",
-      "license": "MIT",
-      "license_file": "licenses/mattpocock__skills.txt",
-      "vendored_on": "2026-12-12",
-      "content_sha256": "b689d7611b63fb6f1bf45c97c849d65d6b0af00777a409886c5d6182adee1c84",
-      "needs_review": []
-    },
     "skills/to-tickets": {
       "upstream": "https://github.com/mattpocock/skills.git",
       "path": "skills/engineering/to-tickets",

@@ -97,7 +97,7 @@ Every skill starts as a pinned copy of its upstream, and becomes a fork when it 
 | Plan | `domain-modeling` | Matt | Proposes changes instead of writing them | |
 | Plan | `prototype` | Matt | none planned | |
 | Plan | `research` | Matt | none planned | |
-| Plan | `to-spec` | Matt | may write several specs from one map | foresight |
+| Plan | `to-spec` | Matt | One spec per deliverable unit, in the effort's milestone | foresight |
 | Plan | `to-tickets` | Matt | none planned (the hook provides the tracker) | foresight |
 | Plan | `triage` | Matt | sorts new issues, including those the discovery rule opens, into the right milestone and spec | foresight |
 | Build | `implement` | Matt | The discovery rule; sized review; writes the proposed glossary and ADR changes | foresight |
@@ -151,22 +151,29 @@ A change is large or risky when it has more than 400 changed lines or 15 files (
 
 ### Glossary and ADRs wait for the build
 
-Today `grill-with-docs` and wayfinder's grilling tickets write `GLOSSARY.md` and ADRs while the idea is still being discussed, before anyone has decided to build it. A dropped idea leaves terms and decisions in the repo for something that does not exist.
+Today `grill-with-docs` and wayfinder's grilling tickets write `GLOSSARY.md` and ADRs straight onto the main branch while the idea is still being discussed, before anyone has decided to build it. A dropped idea leaves terms and decisions in the repo for something that does not exist. Keeping proposals as text in issues instead does not work either: an ADR is a file, and a glossary change reads best as a diff.
 
-In `zae`, planning only **proposes** doc changes:
+In `zae`, proposals live on a branch, and only reach the main branch with the code that uses them:
 
-- `grill-with-docs` and wayfinder's grilling tickets write their glossary terms and ADRs into the issue they work on (the spec, or the ticket's answer), under a "Glossary and ADR changes" heading. They never edit `GLOSSARY.md` or `docs/adr/` themselves.
-- `to-spec` gathers the map's proposed changes into each spec it writes.
-- `implement` and `implement-spec` write them into `GLOSSARY.md` and `docs/adr/` in the pull request that builds the feature, so the docs and the code land together.
-- An idea that is dropped never touches the repo's docs.
+- **The exploration branch.** When wayfinder charts a map, it opens `wayfinder/<map>` and a draft pull request from it, assigned to whoever drives the map. Grilling tickets commit their glossary terms and ADRs there, and research tickets their notes; each ticket's answer links its commit. `grill-with-docs` heading for a spec does the same on its own branch.
+- **Status.** Every ADR carries `Status: Proposed`, `Accepted` or `Rejected`. Planning writes them Proposed.
+- **The branch becomes the first unit's.** `to-spec` hands the exploration branch and its draft pull request to the first deliverable unit, so every proposal lands on the main branch with unit 1, still Proposed. Later units read them there.
+- **Each unit accepts its own.** A unit's spec lists the ADRs it puts into practice, and its pull request flips them to Accepted before it is marked ready. `close-spec` checks that they were.
+- **A dropped unit** gets one small pull request: its ADRs become Rejected (kept, so nobody proposes the idea again blind), and its glossary terms are removed. A map dropped before `to-spec` closes its exploration pull request unmerged, and nothing reaches the main branch.
 
-`domain-modeling` keeps its rules for what a good term or ADR is; only where and when it writes changes.
+ADRs are named by effort, so two efforts writing ADRs at once never collide: `docs/adr/<milestone>-<nnn>-<slug>.md`, ADR-0007-001 in prose, where `<milestone>` is the GitHub milestone's number, four digits, and `<nnn>` counts within it. A decision made outside any milestone uses `0000`; two unmerged branches that both pick the same `0000` number settle it when the second rebases. ADRs already in a repo keep their names. *(Owner's call.)*
+
+`domain-modeling` keeps its rules for what a good term or ADR is; it takes the naming and the status line.
 
 ### Milestones and specs
 
-A milestone groups the work. Inside it, the map stays what it is in foresight: an issue labelled `wayfinder:map`, whose decision tickets are its sub-issues. `to-spec` closes the map issue. *(Builder's call: GitHub milestones cannot hold sub-issues, so the milestone cannot be the map itself.)* When the destination is too big for one `implement-spec` batch, it writes several spec issues in the milestone. Each spec can be built and checked without the others; where one needs another, a native blocked-by link says so. This replaces lanes.
+A milestone groups one effort, and is opened first: wayfinder opens it before the map, and `grill-with-docs` before its first proposal, so the milestone's number exists for the first ADR. It is titled in plain words, with no number or prefix. *(Owner's call: foresight's `E<n>` titles are not copied.)* Inside it, the map stays what it is in foresight: an issue labelled `wayfinder:map`, whose decision tickets are its sub-issues. *(Builder's call: GitHub milestones cannot hold sub-issues, so the milestone cannot be the map itself.)*
 
-Because `implement-spec` builds a whole spec in one pull request, CI runs once per spec rather than once per ticket, and two milestones in progress meet on `main` one spec at a time. **Epic branches** (tickets merging into an `epic/<name>` branch, with the milestone closed by one merge into `main`) were considered for the same two problems and rejected: several specs per map solves them without long-lived branches, and long-lived branches move every conflict to one large merge at the end.
+`to-spec` cuts the destination into **deliverable units**, one spec each, and closes the map. A unit stands alone on the main branch (merged by itself, the program still works), delivers something a user can run, use or see (a thin slice, never a layer on its own), and fits one pull request that can be reviewed in one sitting. The first unit is the smallest that delivers something real; later units build on it, with native blocked-by links between specs. Each spec lists only its own user stories, and its Out of Scope names the later units. *(Owner's call: specs describe what can ship, not only the final goal.)* This replaces lanes.
+
+**A ticket lands where its spec lands.** A spec has one branch and one pull request into the main branch. `implement-spec` builds every ticket on it; `implement`, run on one ticket of a spec, makes a short-lived branch from the spec's branch, merges it back, pushes, and ticks the ticket in the spec's draft pull request, rather than opening a pull request of its own. Whoever lands a spec's last ticket runs `review` on the whole branch and marks the pull request ready. A ticket with no spec (a triaged bug, say) gets its own branch and pull request.
+
+Because a whole spec is one pull request, CI runs once per spec rather than once per ticket, and two milestones in progress meet on the main branch one spec at a time. **Epic branches** (tickets merging into an `epic/<name>` branch, with the milestone closed by one merge into `main`) were considered for the same two problems and rejected: several specs per map solves them without long-lived branches, and long-lived branches move every conflict to one large merge at the end.
 
 ### How far the build goes
 

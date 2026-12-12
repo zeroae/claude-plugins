@@ -24,6 +24,14 @@
       "license_file": "licenses/mattpocock__skills.txt",
       "forked_on": "2026-12-12"
     },
+    "skills/to-spec": {
+      "upstream": "https://github.com/mattpocock/skills.git",
+      "path": "skills/engineering/to-spec",
+      "ref": "26fa27ad68141638ee4bc87a99b37dbca79a13da",
+      "license": "MIT",
+      "license_file": "licenses/mattpocock__skills.txt",
+      "forked_on": "2026-12-12"
+    },
     "skills/wayfinder": {
       "upstream": "https://github.com/mattpocock/skills.git",
       "path": "skills/engineering/wayfinder",
