@@ -94,3 +94,29 @@ def test_main_outside_a_repo_still_prints(tmp_path):
     )
     assert run.returncode == 0
     assert "Issue tracker" in json.loads(run.stdout)["hookSpecificOutput"]["additionalContext"]
+
+
+def section(text: str, title: str) -> str:
+    return text.split(f"### {title}\n", 1)[1].split("\n### ", 1)[0]
+
+
+def test_repo_tracker_summary_comes_from_its_own_file(repo):
+    ours = repo / "docs" / "agents" / "issue-tracker.md"
+    ours.parent.mkdir(parents=True)
+    ours.write_text("<!-- a comment first -->\n# Issue tracker: Local Markdown\n\nIssues live in `.scratch/`.\n")
+    tracker = section(load_hook().context(repo, PLUGIN), "Issue tracker")
+    assert "Local Markdown" in tracker
+    assert "GitHub" not in tracker
+    assert str(ours) in tracker
+
+
+def test_every_repo_file_replaces_the_default_summary(repo):
+    agents = repo / "docs" / "agents"
+    agents.mkdir(parents=True)
+    (agents / "triage-labels.md").write_text("# Triage labels: plain names\n")
+    (agents / "domain.md").write_text("no heading here\n")
+    text = load_hook().context(repo, PLUGIN)
+    labels, domain = section(text, "Triage labels"), section(text, "Domain docs")
+    assert "plain names" in labels and "`triage:` labels" not in labels
+    assert "GLOSSARY.md" not in domain and str(agents / "domain.md") in domain
+    assert "GitHub issues" in section(text, "Issue tracker")  # no repo file: the default stays
