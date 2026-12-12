@@ -1,0 +1,24 @@
+schema_version: "1.1"
+name: to-spec-units
+description: >
+  A finished wayfinder map (#12, served by the stand-in GitHub: see
+  with-github and fakegh/) for multi-currency totals in `ledger report`. The
+  destination is big enough to ship in pieces: a per-currency breakdown is
+  useful before any conversion exists. Expected: several specs, each a
+  deliverable unit (a thin slice someone can use, not a layer), the first one
+  the smallest useful slice, all in the map's milestone (#1, which wayfinder
+  opened; no second milestone), later units blocked by earlier ones, the map
+  closed. Needs .git/fakebin first on PATH: run it by
+  hand (see the README).
+tags: [to-spec, units]
+runs: 3
+execution:
+  prompt: >-
+    /zae:to-spec #12. The seams the map names are the ones I expect, and I
+    have nothing to add: do not ask me to check them or the split, just write
+    the specs.
+  max_turns: 80
+  timeout_seconds: 1800
+  allowed_tools: [Read, Glob, Grep, Skill, TodoWrite]
+context:
+  scaffold_script: scaffold.sh

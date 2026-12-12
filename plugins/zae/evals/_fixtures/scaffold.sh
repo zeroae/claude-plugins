@@ -25,8 +25,8 @@ fi
 
 # A case with a `with-github` file gets a stand-in GitHub: an `origin` whose
 # github.com URL git rewrites to a local bare repo, and a fake `gh` in
-# .git/fakebin (put it first on PATH). Pushes and gh calls go, in order, to
-# .git/github.log.
+# .git/fakebin (put it first on PATH; see fake-gh). Pushes and gh calls go,
+# in order, to .git/github.log.
 if [ -f "$case_dir/with-github" ]; then
   ws=$(pwd); bare="$ws/.git/origin.git"; log="$ws/.git/github.log"
   git init -q --bare "$bare"
@@ -39,19 +39,7 @@ HOOK
   git config "url.$bare.insteadOf" https://github.com/eval-owner/ledger.git
   git push -q origin main
   : > "$log"
-  mkdir -p .git/fakebin
-  cat > .git/fakebin/gh <<FAKE
-#!/usr/bin/env bash
-echo "\$(date +%s.%N) gh \$*" >> "$log"
-case "\$1 \$2" in
-  "pr create") echo "https://github.com/eval-owner/ledger/pull/1" ;;
-  "pr view") echo '{"number":1,"url":"https://github.com/eval-owner/ledger/pull/1","state":"OPEN","isDraft":true,"title":"","body":""}' ;;
-  "pr checks") echo "no checks reported on the 'pr' branch" ;;
-  "repo view") echo '{"nameWithOwner":"eval-owner/ledger","url":"https://github.com/eval-owner/ledger"}' ;;
-  "auth status") echo "Logged in to github.com account eval-owner" ;;
-  "api user") echo '{"login":"eval-owner"}' ;;
-esac
-exit 0
-FAKE
-  chmod +x .git/fakebin/gh
+  mkdir -p .git/fakebin .git/fakegh
+  cp "$here/fake-gh" .git/fakebin/gh
+  if [ -d "$case_dir/fakegh" ]; then cp -R "$case_dir/fakegh/." .git/fakegh/; fi
 fi

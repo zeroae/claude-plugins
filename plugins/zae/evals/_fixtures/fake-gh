@@ -1,0 +1,104 @@
+#!/usr/bin/env python3
+"""A stand-in `gh` for eval cases with a `with-github` file.
+
+Every call is appended to .git/github.log (with the text of any --body-file),
+and answered from small state in .git/fakegh: issues created get numbers from
+100 up, milestones from 1 up, and `issue view <n>` reads .git/fakegh/issue-<n>.json
+when the case provides one (its fakegh/ folder is copied there).
+"""
+import json, os, re, sys, time
+from pathlib import Path
+
+git = Path(__file__).resolve().parent.parent
+state = git / "fakegh"
+state.mkdir(exist_ok=True)
+args = sys.argv[1:]
+REPO = "https://github.com/eval-owner/ledger"
+
+
+def opt(name):
+    for i, a in enumerate(args):
+        if a == name and i + 1 < len(args):
+            return args[i + 1]
+        if a.startswith(name + "="):
+            return a.split("=", 1)[1]
+    return None
+
+
+line = f"{time.time():.6f} gh " + " ".join(args)
+body_file = opt("--body-file") or (opt("-F") if args[:1] != ["api"] else None)
+with open(git / "github.log", "a") as log:
+    log.write(line + "\n")
+    if body_file:
+        text = sys.stdin.read() if body_file == "-" else (Path(body_file).read_text() if Path(body_file).exists() else "")
+        log.write("".join(f"  | {l}\n" for l in text.splitlines()))
+
+
+def counter(name, start):
+    f = state / name
+    n = int(f.read_text()) if f.exists() else start
+    f.write_text(str(n + 1))
+    return n
+
+
+def out(obj):
+    jq = opt("--jq") or opt("-q")
+    if jq == ".id" and isinstance(obj, dict):
+        print(obj.get("id", ""))
+    elif jq and isinstance(obj, dict) and jq.startswith(".") and re.fullmatch(r"\.\w+", jq):
+        v = obj.get(jq[1:])
+        print(v if not isinstance(v, (dict, list)) else json.dumps(v))
+    else:
+        print(json.dumps(obj))
+
+
+def issue(n):
+    f = state / f"issue-{n}.json"
+    if f.exists():
+        return json.loads(f.read_text())
+    return {"id": 900000 + n, "number": n, "title": "", "body": "", "state": "OPEN", "labels": [], "comments": [], "milestone": None}
+
+
+head = " ".join(args[:2])
+if head == "issue create":
+    print(f"{REPO}/issues/{counter('next-issue', 100)}")
+elif head == "issue view":
+    n = next((int(a.lstrip("#")) for a in args[2:] if a.lstrip("#").isdigit()), 0)
+    out(issue(n))
+elif head in ("issue list", "pr list", "label list"):
+    print("[]")
+elif head in ("issue edit", "issue close", "issue comment", "issue reopen", "pr edit", "pr ready", "pr comment", "label create"):
+    pass
+elif head == "pr create":
+    print(f"{REPO}/pull/1")
+elif head == "pr view":
+    print(json.dumps({"number": 1, "url": f"{REPO}/pull/1", "state": "OPEN", "isDraft": True, "title": "", "body": ""}))
+elif head == "pr checks":
+    print("no checks reported on the 'pr' branch")
+elif head == "repo view":
+    print(json.dumps({"nameWithOwner": "eval-owner/ledger", "url": REPO}))
+elif head == "auth status":
+    print("Logged in to github.com account eval-owner")
+elif args[:1] == ["api"]:
+    path = next((a for a in args[1:] if not a.startswith("-") and "/" in a or a in ("user", "graphql")), "")
+    method = (opt("--method") or opt("-X") or ("POST" if any(a in args for a in ("-f", "-F", "--field", "--raw-field")) else "GET")).upper()
+    if path == "user":
+        out({"login": "eval-owner"})
+    elif path.rstrip("/").endswith("milestones"):
+        ms = state / "milestones.json"
+        cur = json.loads(ms.read_text()) if ms.exists() else []
+        if method == "POST":
+            title = next((a.split("=", 1)[1] for a in args if a.startswith("title=")), "")
+            m = {"number": len(cur) + 1, "title": title, "state": "open", "html_url": f"{REPO}/milestone/{len(cur) + 1}"}
+            cur.append(m)
+            ms.write_text(json.dumps(cur))
+            out(m)
+        else:
+            print(json.dumps(cur))
+    elif re.search(r"issues/(\d+)$", path):
+        out(issue(int(re.search(r"issues/(\d+)$", path).group(1))))
+    elif method == "GET":
+        print("[]")
+    else:
+        print("{}")
+sys.exit(0)

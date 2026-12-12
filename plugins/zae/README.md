@@ -31,13 +31,13 @@ Every skill is pinned, unchanged, unless the table says it is a fork.
 
 | Stage | Skill | What it is for | From |
 |-------|-------|----------------|------|
-| Plan | `wayfinder` | Chart a large, foggy effort as a map of decision tickets; the map is assigned to whoever drives it | [mattpocock/skills](https://github.com/mattpocock/skills), forked |
+| Plan | `wayfinder` | Chart a large, foggy effort as a map of decision tickets, in a milestone opened first; the map is assigned to whoever drives it | [mattpocock/skills](https://github.com/mattpocock/skills), forked |
 | Plan | `grill-with-docs` | Sharpen an idea by interview, against the glossary and ADRs | [mattpocock/skills](https://github.com/mattpocock/skills) |
 | Plan | `grilling` | The interview itself | [mattpocock/skills](https://github.com/mattpocock/skills) |
 | Plan | `domain-modeling` | The glossary and ADRs | [mattpocock/skills](https://github.com/mattpocock/skills) |
 | Plan | `prototype` | Throwaway code that answers one design question | [mattpocock/skills](https://github.com/mattpocock/skills) |
 | Plan | `research` | Read primary sources into a cited note | [mattpocock/skills](https://github.com/mattpocock/skills) |
-| Plan | `to-spec` | Turn the conversation into a spec issue | [mattpocock/skills](https://github.com/mattpocock/skills) |
+| Plan | `to-spec` | Turn the conversation or a finished map into specs, one per deliverable unit (a thin slice that merges on its own), in the effort's milestone | [mattpocock/skills](https://github.com/mattpocock/skills), forked |
 | Plan | `to-tickets` | Split a spec into tickets with blocking links | [mattpocock/skills](https://github.com/mattpocock/skills) |
 | Plan | `triage` | Sort incoming issues | [mattpocock/skills](https://github.com/mattpocock/skills) |
 | Build | `implement` | One ticket to a pull request; unplanned work is built, ticketed or asked about; claims its tickets by assigning them | [mattpocock/skills](https://github.com/mattpocock/skills), forked |
@@ -168,8 +168,12 @@ and check the graders against the result.
 
 A case with a `with-github` file gets a stand-in GitHub from the scaffold: an
 `origin` whose github.com URL git rewrites to a local bare repo, and a fake
-`gh` in `.git/fakebin`. Pushes and `gh` calls land, in order, in
-`.git/github.log`. Put `.git/fakebin` first on `PATH` when you run it
+`gh` in `.git/fakebin` (`evals/_fixtures/fake-gh`). Pushes and `gh` calls
+land, in order, in `.git/github.log`, with the text of any `--body-file`. The
+fake numbers new issues from 100 and milestones from 1, and serves
+`gh issue view <n>` from the case's `fakegh/issue-<n>.json`. A case with a
+`branch/` folder also gets branch `work`, with that folder committed on top
+(message in `branch-commit`). Put `.git/fakebin` first on `PATH` when you run it
 (`PATH="$PWD/.git/fakebin:$PATH" claude -p ...`); `claude plugin eval` cannot.
 
 ## License
