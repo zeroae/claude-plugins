@@ -1,0 +1,5 @@
+fix: read, import and sum amounts as Decimal
+
+Float totals drifted (0.1 + 0.2 = 0.30000000000000004).
+
+Closes .scratch/decimal-amounts/issues/01-decimal-amounts.md

@@ -145,9 +145,9 @@ There is no "record only" outcome. The spec's body stays as planned; what change
 - **Small change**: one reviewer on the same model. It checks correctness, and that the change meets the ticket's acceptance criteria. Tickets keep their criteria, and the pull request ticks them. When the repo has written coding standards, the same reviewer checks those too. *(Builder's call, made in place of foresight's separate Correctness, Standards and Spec reviewers.)*
 - **Large or risky change**: `council`, three reviewers from three model providers, each giving a score. When three providers cannot be reached (outside T3 Code, say), it runs three Claude reviewers instead, one each for correctness, the ticket and standards, and the pull request says so. *(Builder's call.)* Council members default to the latest flagship model from each provider; naming them in `CLAUDE.md` is optional, not a setup step.
 
-Building something under rule 1 does not restart the review. A fix made after review gets one more check of the fix's own lines only. After two rounds, the agent stops and reports what is left, rather than looping.
+`review` fixes what must be fixed (bugs, unmet criteria, breaches of written standards; not smells or nits) and reviews only the fix's lines again, round after round, without asking the owner. It stops when a round is clean, when a finding an earlier fix aimed at comes back, or after round 5; what is left becomes issues. Building something under rule 1 does not restart the review. *(The owner's call: a fixed two-round cap would have them approving each round.)*
 
-What makes a change "large or risky" is left to the builder (see the end of this document).
+A change is large or risky when it has more than 400 changed lines or 15 files (not counting tests, lockfiles, generated files and docs), or when it changes how stored data is read or written, how money, units, dates or time zones are computed, security, concurrency, retries, caching or data deletion, CI or release configuration, or a public interface others call. Anything else is small. *(Builder's call.)*
 
 ### Glossary and ADRs wait for the build
 
@@ -294,7 +294,6 @@ Setting up GitHub workflows in a repo today means pointing the agent at another 
 
 ## Left to the builder
 
-- The line between a small and a large or risky change for `review`.
 - How `close-spec` gets evidence for a story in a repo with no runnable app.
 - The hook's exact list of project files per language.
 - The order of the changes after the first, and how each is split into pull requests.

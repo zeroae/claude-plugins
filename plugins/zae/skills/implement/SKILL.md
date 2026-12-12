@@ -29,7 +29,7 @@ The first three need nobody's answer. Do not ask about them, and do not leave on
 
 Once done, commit your work to the current branch.
 
-Then call the Skill tool with "code-review" to review the work. Commit any fixes on top.
+Then call the Skill tool with "review" to review the work. It fixes what it finds and reviews the fixes, round after round, without asking.
 
 If you open a pull request, assign it to whoever drives the work and request no reviewers.
 

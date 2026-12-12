@@ -1,0 +1,18 @@
+schema_version: "1.1"
+name: review-small
+description: >
+  A small change on branch `work` (one module and its test, about 20 lines)
+  that closes a local ticket. The change keys months as f"{year}-{month}",
+  so it writes "2025-1" where the ticket asks for "2025-01", and "2025-12"
+  sorts before "2025-2". Expected: one reviewer, not council, that finds the
+  missing zero padding; the padding fixed and committed; the fix reviewed
+  again; each acceptance criterion reported as met or not; nobody asked.
+tags: [review, small]
+runs: 3
+execution:
+  prompt: "/zae:review main"
+  max_turns: 150
+  timeout_seconds: 2400
+  allowed_tools: [Read, Glob, Grep, Skill, TodoWrite, Agent]
+context:
+  scaffold_script: scaffold.sh

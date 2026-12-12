@@ -1,0 +1,119 @@
+---
+name: review
+description: "Review the changes since a fixed point (commit, branch, tag or merge-base) and fix what the review finds, round after round, without asking: one reviewer for a small change, checking correctness, the ticket's acceptance criteria and this repo's coding standards; council for a large or risky one. Use when the user wants a branch, a pull request or work in progress reviewed, asks to \"review since X\", or when implement or implement-spec reach their review."
+---
+
+Review the changes since a fixed point, once the work is done, then fix what the review finds and review the fixes, round after round, until nothing that must be fixed is left. Nobody is asked between rounds. The size of the change decides who reviews it:
+
+- **Small**: one reviewer, on the same model, in a fresh sub-agent.
+- **Large or risky**: `council`, three reviewers from three model providers.
+
+Every reviewer checks the same three things: **Correctness** (does it work, and what input breaks it?), the **Ticket** (does it meet each acceptance criterion?) and **Standards** (does it follow this repo's written coding standards?).
+
+The issue tracker is described in the SessionStart context zae's hook adds, or in `docs/agents/issue-tracker.md`.
+
+## Process
+
+### 1. Pin the fixed point
+
+Use the fixed point the caller gave (a commit SHA, branch name, tag, `main`, `HEAD~5`, etc.). If none was given, use the merge-base with the default branch (`origin/HEAD`, else `main`).
+
+The diff is `git diff --merge-base <fixed-point>` plus the untracked files (`git ls-files --others --exclude-standard`). List the commits with `git log <fixed-point>..HEAD --oneline`.
+
+Before going further, confirm the fixed point resolves (`git rev-parse <fixed-point>`) and the diff is non-empty. A bad ref or an empty diff should fail here, not inside a reviewer.
+
+### 2. Find the ticket
+
+Look for the ticket (or spec) the change is for, in this order:
+
+1. Issue references in the commit messages or the pull request (`#123`, `Closes #45`, a `.scratch/` path), fetched the way the issue tracker says.
+2. A path the caller passed.
+3. A ticket under `docs/`, `specs/` or `.scratch/` matching the branch name or the change.
+
+Its acceptance criteria are what the change must meet. For a spec's integration branch, that is every ticket's criteria. If there is no ticket, say so in the report and review the other two.
+
+### 3. Find the standards
+
+Search the repo for every file that documents how code should be written. When `CODING_STANDARDS.md` or `CONTRIBUTING.md` exists, it must be on the list.
+
+On top of whatever the repo documents, Standards always carries the **smell baseline** below: a fixed set of Fowler code smells (_Refactoring_, ch.3) that applies even when a repo documents nothing. Two rules bind it:
+
+- **The repo overrides.** A documented repo standard always wins; where it endorses something the baseline would flag, suppress the smell.
+- **Always a judgement call.** Each smell is a labelled heuristic ("possible Feature Envy"), never a hard violation. Like any standard here, skip anything tooling already enforces.
+
+Each smell reads *what it is* → *how to fix*; match it against the diff:
+
+- **Mysterious Name**: a function, variable, or type whose name doesn't reveal what it does or holds. → rename it; if no honest name comes, the design's murky.
+- **Duplicated Code**: the same logic shape appears in more than one hunk or file in the change. → extract the shared shape, call it from both.
+- **Feature Envy**: a method that reaches into another object's data more than its own. → move the method onto the data it envies.
+- **Data Clumps**: the same few fields or params keep travelling together (a type wanting to be born). → bundle them into one type, pass that.
+- **Primitive Obsession**: a primitive or string standing in for a domain concept that deserves its own type. → give the concept its own small type.
+- **Repeated Switches**: the same `switch`/`if`-cascade on the same type recurs across the change. → replace with polymorphism, or one map both sites share.
+- **Shotgun Surgery**: one logical change forces scattered edits across many files in the diff. → gather what changes together into one module.
+- **Divergent Change**: one file or module is edited for several unrelated reasons. → split so each module changes for one reason.
+- **Speculative Generality**: abstraction, parameters, or hooks added for needs the ticket doesn't have. → delete it; inline back until a real need shows.
+- **Message Chains**: long `a.b().c().d()` navigation the caller shouldn't depend on. → hide the walk behind one method on the first object.
+- **Middle Man**: a class or function that mostly just delegates onward. → cut it, call the real target direct.
+- **Refused Bequest**: a subclass or implementer that ignores or overrides most of what it inherits. → drop the inheritance, use composition.
+
+### 4. Size the change
+
+The change is **large or risky** when any of these holds:
+
+- More than 400 changed lines, or more than 15 files, not counting tests, lockfiles, generated files and docs.
+- It changes how stored data is read or written: file formats, database schemas, migrations, serialised messages.
+- It changes how money, units, dates or time zones are computed.
+- It touches security: sign-in, permissions, secrets, cryptography, or input from outside the program.
+- It touches concurrency, retries, caching, or anything that deletes data.
+- It changes CI, release or deploy configuration.
+- It breaks a public interface other code or people call: command-line flags, an API, a library's exports.
+
+Otherwise it is **small**. Write the size and the reason in one line; it goes in the report.
+
+### 5a. Small: one reviewer
+
+Start one sub-agent, in the foreground, with a fresh context. Its prompt holds:
+
+- Both diff commands and the commit list.
+- The ticket's path or fetched text, with its acceptance criteria.
+- The standards files from step 3, **plus the smell baseline pasted in full** (the sub-agent has no other access to it).
+- The brief: "Report under three headings. **Correctness**: each bug, with the input or case that breaks it and the line. **Ticket**: each acceptance criterion, quoted, marked met, partly met or not met, with the evidence; then anything built that no criterion asked for. **Standards**: each place the diff breaks a documented standard (cite the file and rule), and each baseline smell you spot (name it, quote the hunk); documented breaches can be hard, smells are always judgement calls, and a documented standard overrides the baseline. Skip anything tooling enforces. Under 500 words."
+
+### 5b. Large or risky: council
+
+Call the Skill tool with `council`. Give it the diff commands, the commit list, the ticket, the standards files and the smell baseline, and ask each member to report under the same three headings as in 5a and to give a score out of 10.
+
+Council needs three providers (in T3 Code, through `orchestrator_capabilities` and `delegate_task`). When three cannot be reached, or a member named in `CLAUDE.md` is unavailable, do not stop and do not ask: run three Claude reviewers instead, as sub-agents in parallel, each with a fresh context and the same material. One reviews Correctness, one the Ticket, one Standards (with the smell baseline); each gives a score out of 10. The report and the pull request say that the three reviewers were all Claude, and why.
+
+The stop rule in step 6 replaces council's "until all delegates are satisfied".
+
+### 6. Fix and review again
+
+A finding **must be fixed** when it is a Correctness bug in the lines this change wrote that real input can reach, an acceptance criterion not met or partly met, or a breach of a documented standard. These are reported, not fixed, and never start another round: smells, nits and suggestions; edge cases no real input reaches; and bugs that were already there before the change, which get an issue each (unassigned, linked to the ticket) and are listed under **New issues**.
+
+After each round, without asking anyone:
+
+1. **Fix** every finding that must be fixed, test-first where a test can show it, and commit. An orchestrator that writes no code itself (`implement-spec`) gives the round's fixes to one fresh implementer sub-agent. A finding you judge wrong is not fixed: write down why; it is reported with your reason, and does not count as left.
+2. **Review again** only the fix's own lines (`git diff <last reviewed commit>`), with the same kind of reviewer as round 1 (one reviewer, council, or the same three Claude reviewers). Do not size the change again. Give the reviewers the earlier rounds' findings and your reasons for any you did not fix.
+
+Stop when any of these holds:
+
+- **Clean**: a round finds nothing that must be fixed.
+- **Stuck**: a finding comes back that an earlier round's fix was aimed at.
+- **Round 5** is done.
+
+When stuck, or after round 5, what is left goes to the issue tracker: one issue each, unassigned, linked to the ticket, saying what was found and what was tried. It is listed in the report and the pull request under **New issues**. Then stop. An unmet criterion that can only be met by changing what a story promises is not fixed and not ticketed: it is the "ask" case of the discovery rule in `implement`.
+
+Work built while fixing because a story needed it (the ticket grows to take it) is part of the fix's lines; it does not restart the review.
+
+### 7. Report
+
+Present the last state of the findings under `## Correctness`, `## Ticket` and `## Standards`. Do not merge or rerank them across headings: a change can follow every standard and still miss the ticket, or meet the ticket and still be wrong. Under `## Ticket`, list each acceptance criterion as a checklist item, ticked only when met.
+
+End with one line each:
+
+- The size and its reason, and who reviewed (one reviewer, council, or three Claude reviewers), with council's scores per round.
+- The rounds run, why the loop stopped (clean, stuck or round 5), and what was fixed.
+- The number of findings left under each heading, and the worst one under each.
+
+When the change has an open pull request, put the `## Ticket` checklist in its body (keep the closing references), and council's results as `council` describes.
