@@ -1,0 +1,15 @@
+[project]
+name = "claude-plugins-tools"
+version = "0"
+description = "Tests for this repo's plugin scripts and hooks"
+requires-python = ">=3.11"
+dependencies = []
+
+[dependency-groups]
+dev = ["pytest>=8"]
+
+[tool.pytest.ini_options]
+testpaths = ["tests"]
+
+[tool.uv]
+package = false

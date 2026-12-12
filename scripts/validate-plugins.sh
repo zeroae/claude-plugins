@@ -131,6 +131,15 @@ for plugin_dir in "$PLUGINS_DIR"/*/; do
     echo ""
 done
 
+# Lint: install paths, conflict markers, missing skills, long skills
+echo "--- Lint ---"
+if python3 "$(dirname "$0")/lint-skills.py" "$PLUGINS_DIR"; then
+    log_ok "Lint passed"
+else
+    log_error "Lint found errors"
+fi
+echo ""
+
 # Summary
 echo "=== Summary ==="
 if [[ $ERRORS -eq 0 ]] && [[ $WARNINGS -eq 0 ]]; then
