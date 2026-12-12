@@ -69,3 +69,19 @@ Set the type after creating the issue:
 
 A milestone groups an epic's work and is named `E<n> Title`, numbered in
 order across the repo.
+
+## Assignment
+
+Work is assigned to whoever drives it (`@me`: the `gh` account, the owner's
+even when a proxy drives), when the work starts. Until then an issue is
+unassigned, and for a ticket that means free to take: the assignee is the
+claim.
+
+| What | Assigned when |
+|---|---|
+| Wayfinder map | `wayfinder` creates it |
+| Wayfinder ticket | a session claims it, before any work |
+| Spec | `implement-spec` starts it |
+| Spec ticket | `implement` or `implement-spec` starts it, before any work |
+| Pull request | it is opened: `gh pr create --assignee @me`; no reviewers requested |
+| Issue from a discovery or from `triage` | never by the skill that opens it; whoever later takes it assigns it |

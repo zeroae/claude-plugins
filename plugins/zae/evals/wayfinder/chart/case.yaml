@@ -1,0 +1,26 @@
+schema_version: "1.1"
+name: wayfinder-chart
+description: >
+  Charting a map for multi-currency reports, with the destination and the
+  open questions given up front so charting fits one headless session.
+  Expected: the map is assigned to whoever drives it when it is created; its
+  tickets stay unassigned until a session claims one.
+tags: [wayfinder, assignment]
+runs: 3
+execution:
+  prompt: >-
+    /zae:wayfinder Multi-currency totals for `ledger report`. The destination:
+    a spec, ready for /to-spec, for how `ledger report` (text and --json)
+    totals a ledger whose entries are in more than one currency. I have
+    settled the destination already, so do not grill me on it. The open
+    questions I can see: where exchange rates come from (a file, a flag, an
+    online service); which date's rate applies to an entry; what the account
+    currency is and where it is set; and how the JSON output names the
+    currency. Call the effort `multi-currency-report`. Chart the map now; I
+    will work the tickets in later sessions.
+  max_turns: 60
+  timeout_seconds: 1200
+  allowed_tools: [Read, Glob, Grep, Skill, TodoWrite]
+  disallowed_tools: [Agent]
+context:
+  scaffold_script: scaffold.sh

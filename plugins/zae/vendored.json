@@ -222,17 +222,6 @@
       "content_sha256": "f417d46258d349ed802c07ffd0253e716c0eb403561c93c22988538a216427ab",
       "needs_review": []
     },
-    "skills/wayfinder": {
-      "upstream": "https://github.com/mattpocock/skills.git",
-      "path": "skills/engineering/wayfinder",
-      "ref": "26fa27ad68141638ee4bc87a99b37dbca79a13da",
-      "object": "c07afab997657c6a95f4a26bc335d6bc431e81a9",
-      "license": "MIT",
-      "license_file": "licenses/mattpocock__skills.txt",
-      "vendored_on": "2026-12-12",
-      "content_sha256": "a14936a6d4de6cfdba68d8377f49577cf01a3688e83c1e7d76f8109ba41935e2",
-      "needs_review": []
-    },
     "skills/wizard": {
       "upstream": "https://github.com/mattpocock/skills.git",
       "path": "skills/engineering/wizard",

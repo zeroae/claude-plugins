@@ -24,9 +24,9 @@ Communication to and from subagents should be sparse. Communicate primarily thro
 
 2. (optional) Use an **exploration subagent** to conduct any exploration required by the tickets - relevant codebase files or external documentation. Ensure the exploration subagent can save files - it should save its markdown notes in a directory outside the repo, accessible by all future subagents. This lets **implementer subagents** focus on implementation rather than exploration.
 
-3. Create the integration branch. If the issue tracker closes work through PRs, or the user asks for one, open a draft PR after the first merge in step 5 (a branch with no commits ahead of main can't open one), marked as closing the spec and tickets.
+3. Assign the spec to whoever drives the work (you, as the tracker doc's assign operation does it), and create the integration branch. If the issue tracker closes work through PRs, or the user asks for one, open a draft PR after the first merge in step 5 (a branch with no commits ahead of main can't open one), marked as closing the spec and tickets, assigned to whoever drives the work, with no reviewers requested.
 
-4. Use a fresh **implementer subagent** for each ticket, each in its own worktree on its own branch. Each implementer subagent:
+4. Claim each ticket before its implementer starts: assign it to whoever drives the work. A ticket someone else is assigned to is taken: leave it, and say so in your report. Use a fresh **implementer subagent** for each ticket, each in its own worktree on its own branch. Each implementer subagent:
    - confirms its worktree is based on the integration branch before starting, and resets onto it if not;
    - calls the Skill tool with `tdd` to build the ticket;
    - sorts any work the ticket did not plan by the rule below, and reports what it built and what issues it opened;
@@ -49,8 +49,8 @@ Communication to and from subagents should be sparse. Communicate primarily thro
 Building a ticket turns up work it did not plan: a bug next to the code being touched, a missing piece, a rule the data breaks. Every one ends up in the issue tracker; what is decided is how the work gets done. Sort each by the user stories in the spec and its tickets:
 
 - **Widen: a story needs it, and it is part of this ticket's work.** Build it in this ticket, the same way as the rest. Add it to the ticket as a new acceptance criterion, ticked once built. Comment on the spec: the criterion, the story it serves, and the ticket it was added to.
-- **New ticket: a story needs it, but it is a piece of work of its own.** Open a ticket for it under the spec, with its acceptance criteria and blocking links, and comment on the spec the same way. It joins the task graph: build it in this run once it is on the frontier.
-- **New issue: no story needs it.** Open an issue for it: what was seen, where, and why it matters, with a link to the ticket. It does not go under the spec. Do not build it here. Carry on.
+- **New ticket: a story needs it, but it is a piece of work of its own.** Open a ticket for it under the spec, unassigned, with its acceptance criteria and blocking links, and comment on the spec the same way. It joins the task graph: build it in this run once it is on the frontier.
+- **New issue: no story needs it.** Open an issue for it, unassigned: what was seen, where, and why it matters, with a link to the ticket. It does not go under the spec. Do not build it here. Carry on.
 - **Ask: a story cannot be met as written, or meeting it needs a decision the spec did not make.** Stop before writing code for that story. An implementer reports it to you instead of asking the user. You ask the user one question: what was found, the options, and the one you recommend, with the reason. Hold the tickets that depend on the answer, keep building the rest, and comment the decision on the spec once the user replies.
 
 The first three need nobody's answer. Do not ask about them, and do not leave one as a remark in a report.
