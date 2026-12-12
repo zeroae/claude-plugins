@@ -4,8 +4,9 @@
 A component is one skill folder, or one agent, command or output-style file,
 copied into plugins/zae/ from an upstream git repository at a pinned commit.
 plugins/zae/vendored.json records where each came from and a hash of what was copied.
-Anything under plugins/zae/ that vendored.json does not list is our own and
-this script leaves it alone.
+A pinned component we change becomes a fork: plugins/zae/forked.json records
+the upstream commit it started from, and we edit it freely. Anything under
+plugins/zae/ that neither file lists is our own and this script leaves it alone.
 
   add <upstream> [<path>] [--as <dest>] [--ref <commit>]
                    pick a component. <upstream> is owner/repo, a git URL, or a
@@ -14,6 +15,7 @@ this script leaves it alone.
                    re-copy a component at <commit> (default: upstream HEAD)
   update --all     the same for every component
   remove <dest>    drop a component and its record
+  fork <dest>      turn a pinned component into a fork we may edit
   status           each component's pin against upstream HEAD (network;
                    exit 2 = an update is available)
   check            the copied files equal what vendored.json records
@@ -40,6 +42,7 @@ ROOT = Path(__file__).resolve().parent.parent
 PLUGIN = ROOT / "plugins" / "zae"
 LICENSES = PLUGIN / "licenses"
 LOCK = PLUGIN / "vendored.json"
+FORKS = PLUGIN / "forked.json"
 CATALOGUE = ROOT / ".claude-plugin" / "marketplace.json"
 GITHUB_REPO = "zeroae/claude-plugins"
 # Where each kind lives in a plugin, and whether it is a folder or one .md file.
@@ -63,6 +66,15 @@ def load_lock() -> dict:
 def save_lock(lock: dict) -> None:
     lock["components"] = dict(sorted(lock["components"].items()))
     LOCK.write_text(json.dumps(lock, indent=2) + "\n")
+
+
+def load_forks() -> dict:
+    return json.loads(FORKS.read_text()) if FORKS.is_file() else {"components": {}}
+
+
+def save_forks(forks: dict) -> None:
+    forks["components"] = dict(sorted(forks["components"].items()))
+    FORKS.write_text(json.dumps(forks, indent=2) + "\n")
 
 
 def git(*args: str, cwd: Path | None = None) -> str:
@@ -308,6 +320,8 @@ def update(dest: str | None, ref: str | None, every: bool) -> int:
     if every and ref:
         die("--ref applies to one component, not --all")
     for d in targets:
+        if d in load_forks()["components"]:
+            die(f"{d} is a fork; bring upstream in with `merge {d}`")
         if d not in lock["components"]:
             die(f"{d} is not vendored; `add` it first")
         rec = lock["components"][d]
@@ -316,6 +330,29 @@ def update(dest: str | None, ref: str | None, every: bool) -> int:
         if old_license != rec.get("license_file", ""):
             drop_unused_license(lock, old_license)
         save_lock(lock)
+    return 0
+
+
+def fork(dest: str) -> int:
+    """Move a pinned component's record to forked.json, so we may edit it."""
+    forks = load_forks()
+    if dest in forks["components"]:
+        die(f"{dest} is already a fork")
+    lock = load_lock()
+    rec = lock["components"].pop(dest, None)
+    if rec is None:
+        die(f"{dest} is not vendored; `add` it first")
+    forks["components"][dest] = {
+        "upstream": rec["upstream"],
+        "path": rec["path"],
+        "ref": rec["ref"],
+        "license": rec.get("license", ""),
+        "license_file": rec.get("license_file", ""),
+        "forked_on": datetime.date.today().isoformat(),
+    }
+    save_forks(forks)
+    save_lock(lock)
+    print(f"{dest}: forked from {rec['ref'][:12]}; edit it freely, and bring upstream in with `merge {dest}`")
     return 0
 
 
@@ -352,6 +389,12 @@ def check() -> int:
             )
         if rec.get("license_file") and not (PLUGIN / rec["license_file"]).is_file():
             problems.append(f"{dest}: plugins/zae/{rec['license_file']} is missing")
+    forks = load_forks()["components"]
+    for dest, rec in forks.items():
+        if not (PLUGIN / dest).exists():
+            problems.append(f"{dest}: plugins/zae/{dest} is missing (a fork)")
+        if rec.get("license_file") and not (PLUGIN / rec["license_file"]).is_file():
+            problems.append(f"{dest}: plugins/zae/{rec['license_file']} is missing")
     for kind in KINDS:
         for entry in sorted((PLUGIN / kind).glob("*")) if (PLUGIN / kind).is_dir() else []:
             if entry.is_symlink():
@@ -363,10 +406,10 @@ def check() -> int:
         for k in KINDS
         if (PLUGIN / k).is_dir()
         for e in sorted((PLUGIN / k).iterdir())
-        if f"{k}/{e.name}" not in lock and e.name != ".gitkeep"
+        if f"{k}/{e.name}" not in lock and f"{k}/{e.name}" not in forks and e.name != ".gitkeep"
     ]
     if not problems:
-        print(f"ok: {len(lock)} vendored components match vendored.json; {len(own)} of our own")
+        print(f"ok: {len(lock)} vendored components match vendored.json; {len(forks)} forked; {len(own)} of our own")
     return 1 if problems else 0
 
 
@@ -421,6 +464,8 @@ def main() -> int:
     u.add_argument("--all", action="store_true")
     r = sub.add_parser("remove")
     r.add_argument("dest")
+    f = sub.add_parser("fork")
+    f.add_argument("dest")
     sub.add_parser("status")
     sub.add_parser("check")
     sub.add_parser("install")
@@ -433,6 +478,8 @@ def main() -> int:
         return update(args.dest, args.ref, args.all)
     if args.cmd == "remove":
         return remove(args.dest)
+    if args.cmd == "fork":
+        return fork(args.dest)
     if args.cmd == "status":
         return status()
     if args.cmd == "check":
