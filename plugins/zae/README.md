@@ -1,8 +1,11 @@
 # zae
 
-Hand-picked pieces of other people's plugins, one skill (or agent, command,
-output style) at a time, next to ones we write ourselves. Call them as
-`/zae:<name>`.
+A skill stack from idea to merged pull request. It carries Matt Pocock's
+skills, tstack's pull request shepherding and a few others, each pinned to an
+upstream commit, and changes them one at a time where we work differently.
+The plan is in
+[the design](../../docs/superpowers/specs/2026-12-11-own-skill-stack-design.md).
+Call a skill as `/zae:<name>`.
 
 ## Install
 
@@ -17,11 +20,58 @@ On Claude Code 2.1.275 or later, one step does both:
 /plugin install zae --marketplace zeroae/claude-plugins
 ```
 
+zae carries the same skills as the `mattpocock-skills` plugin. Turn that one
+off (`/plugin`, or `"mattpocock-skills@<marketplace>": false` under
+`enabledPlugins`), so each skill loads once.
+
 ## Skills
 
-| Skill | Description | From |
-|-------|-------------|------|
-| `unslop` | Cut AI tells from any writing | [pstack-claude](https://github.com/michael-denyer/pstack-claude/tree/main/plugins/pstack/skills/unslop) (poteto's pstack), MIT |
+Every skill is pinned, unchanged, unless the table says it is a fork.
+`vendored.json` and `forked.json` record each one's upstream commit.
+
+| Stage | Skill | What it is for | From |
+|-------|-------|----------------|------|
+| Plan | `wayfinder` | Chart a large, foggy effort as a map of decision tickets | [mattpocock/skills](https://github.com/mattpocock/skills) |
+| Plan | `grill-with-docs` | Sharpen an idea by interview, against the glossary and ADRs | [mattpocock/skills](https://github.com/mattpocock/skills) |
+| Plan | `grilling` | The interview itself | [mattpocock/skills](https://github.com/mattpocock/skills) |
+| Plan | `domain-modeling` | The glossary and ADRs | [mattpocock/skills](https://github.com/mattpocock/skills) |
+| Plan | `prototype` | Throwaway code that answers one design question | [mattpocock/skills](https://github.com/mattpocock/skills) |
+| Plan | `research` | Read primary sources into a cited note | [mattpocock/skills](https://github.com/mattpocock/skills) |
+| Plan | `to-spec` | Turn the conversation into a spec issue | [mattpocock/skills](https://github.com/mattpocock/skills) |
+| Plan | `to-tickets` | Split a spec into tickets with blocking links | [mattpocock/skills](https://github.com/mattpocock/skills) |
+| Plan | `triage` | Sort incoming issues | [mattpocock/skills](https://github.com/mattpocock/skills) |
+| Build | `implement` | One ticket to a pull request | [mattpocock/skills](https://github.com/mattpocock/skills) |
+| Build | `implement-spec` | A spec's tickets to one pull request | [mattpocock/skills](https://github.com/mattpocock/skills) |
+| Build | `tdd` | Red, green, one slice at a time | [mattpocock/skills](https://github.com/mattpocock/skills) |
+| Build | `diagnosing-bugs` | A hard bug, with a tight feedback loop first | [mattpocock/skills](https://github.com/mattpocock/skills) |
+| Build | `codebase-design` | The deep-module vocabulary | [mattpocock/skills](https://github.com/mattpocock/skills) |
+| Review | `code-review` | Review a branch against standards and the spec | [mattpocock/skills](https://github.com/mattpocock/skills) |
+| Review | `council` | Reviews from three models of different providers, until they agree | [tstack](https://github.com/t3dotgg/tstack) |
+| Review | `receiving-code-review` | Give each review finding one outcome | [superpowers](https://github.com/obra/superpowers) |
+| Ship | `pr` | A pull request's body | [mattpocock/skills](https://github.com/mattpocock/skills) |
+| Ship | `babysit-pr` | Watch a pull request through CI and review bots, fixing real findings | [tstack](https://github.com/t3dotgg/tstack) |
+| Ship | `leaving-pr-comments` | Format comments posted on your behalf | [tstack](https://github.com/t3dotgg/tstack) |
+| Helper | `wait-what` | Re-pitch a message that did not land | [mattpocock/skills](https://github.com/mattpocock/skills) |
+| Helper | `handoff` | A portable note for another session | [mattpocock/skills](https://github.com/mattpocock/skills) |
+| Helper | `wizard` | A script for steps only a human can take | [mattpocock/skills](https://github.com/mattpocock/skills) |
+| Helper | `writing-for-agents` | Writing skills and agent documents | [mattpocock/skills](https://github.com/mattpocock/skills) |
+| Helper | `unslop` | Cut AI tells from any writing | [pstack-claude](https://github.com/michael-denyer/pstack-claude/tree/main/plugins/pstack/skills/unslop) |
+
+## The SessionStart hook
+
+Matt Pocock's skills expect the issue tracker, the triage labels and the
+domain docs to "have been provided to you"; his `setup-matt-pocock-skills`
+writes them into each repo. zae's hook prints that block at the start of
+every session instead, pointing at [`references/`](references/):
+
+- [`issue-tracker.md`](references/issue-tracker.md): GitHub issues, through `gh`
+- [`triage-labels.md`](references/triage-labels.md): the `triage:` labels
+- [`domain.md`](references/domain.md): `GLOSSARY.md` at the repo root, ADRs in `docs/adr/`
+- [`conventions.md`](references/conventions.md): titles, merging, labels and issue types
+
+So no repo needs setting up. A repo with its own `docs/agents/<file>` gets
+that file instead. In a repo whose settings enable foresight, the hook stays
+quiet.
 
 ## Output styles
 
