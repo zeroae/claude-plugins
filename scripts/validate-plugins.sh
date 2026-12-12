@@ -104,7 +104,7 @@ for plugin_dir in "$PLUGINS_DIR"/*/; do
                 log_error "Skill '$skill_name': Missing 'description' in frontmatter"
             else
                 # Check description quality (length)
-                desc=$(echo "$frontmatter" | grep "^description:" | cut -d: -f2- | xargs)
+                desc=$(echo "$frontmatter" | grep "^description:" | cut -d: -f2- | sed -e 's/^[[:space:]]*//' -e 's/[[:space:]]*$//')
                 if [[ ${#desc} -lt 20 ]]; then
                     log_warn "Skill '$skill_name': Description too short (<20 chars)"
                 fi
