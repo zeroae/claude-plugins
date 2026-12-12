@@ -1,9 +1,9 @@
 ---
 name: review
-description: "Review the changes since a fixed point (commit, branch, tag or merge-base), sized to the change: one reviewer for a small change, checking correctness, the ticket's acceptance criteria and this repo's coding standards; council for a large or risky one. Use when the user wants a branch, a pull request or work in progress reviewed, asks to \"review since X\", or when implement or implement-spec reach their review."
+description: "Review the changes since a fixed point (commit, branch, tag or merge-base) and fix what the review finds, round after round, without asking: one reviewer for a small change, checking correctness, the ticket's acceptance criteria and this repo's coding standards; council for a large or risky one. Use when the user wants a branch, a pull request or work in progress reviewed, asks to \"review since X\", or when implement or implement-spec reach their review."
 ---
 
-Review the changes since a fixed point, once per pull request, after the work is done. The size of the change decides who reviews it:
+Review the changes since a fixed point, once the work is done, then fix what the review finds and review the fixes, round after round, until nothing that must be fixed is left. Nobody is asked between rounds. The size of the change decides who reviews it:
 
 - **Small**: one reviewer, on the same model, in a fresh sub-agent.
 - **Large or risky**: `council`, three reviewers from three model providers.
@@ -85,21 +85,35 @@ Call the Skill tool with `council`. Give it the diff commands, the commit list, 
 
 Council needs three providers (in T3 Code, through `orchestrator_capabilities` and `delegate_task`). When three cannot be reached, or a member named in `CLAUDE.md` is unavailable, do not stop and do not ask: run three Claude reviewers instead, as sub-agents in parallel, each with a fresh context and the same material. One reviews Correctness, one the Ticket, one Standards (with the smell baseline); each gives a score out of 10. The report and the pull request say that the three reviewers were all Claude, and why.
 
-The round limit below replaces council's "until all delegates are satisfied".
+The stop rule in step 6 replaces council's "until all delegates are satisfied".
 
-### 6. Report
+### 6. Fix and review again
 
-Present the findings under `## Correctness`, `## Ticket` and `## Standards`. Do not merge or rerank them across headings: a change can follow every standard and still miss the ticket, or meet the ticket and still be wrong. Under `## Ticket`, list each acceptance criterion as a checklist item, ticked only when met.
+A finding **must be fixed** when it is a Correctness bug in the lines this change wrote that real input can reach, an acceptance criterion not met or partly met, or a breach of a documented standard. These are reported, not fixed, and never start another round: smells, nits and suggestions; edge cases no real input reaches; and bugs that were already there before the change, which get an issue each (unassigned, linked to the ticket) and are listed under **New issues**.
+
+After each round, without asking anyone:
+
+1. **Fix** every finding that must be fixed, test-first where a test can show it, and commit. An orchestrator that writes no code itself (`implement-spec`) gives the round's fixes to one fresh implementer sub-agent. A finding you judge wrong is not fixed: write down why; it is reported with your reason, and does not count as left.
+2. **Review again** only the fix's own lines (`git diff <last reviewed commit>`), with the same kind of reviewer as round 1 (one reviewer, council, or the same three Claude reviewers). Do not size the change again. Give the reviewers the earlier rounds' findings and your reasons for any you did not fix.
+
+Stop when any of these holds:
+
+- **Clean**: a round finds nothing that must be fixed.
+- **Stuck**: a finding comes back that an earlier round's fix was aimed at.
+- **Round 5** is done.
+
+When stuck, or after round 5, what is left goes to the issue tracker: one issue each, unassigned, linked to the ticket, saying what was found and what was tried. It is listed in the report and the pull request under **New issues**. Then stop. An unmet criterion that can only be met by changing what a story promises is not fixed and not ticketed: it is the "ask" case of the discovery rule in `implement`.
+
+Work built while fixing because a story needed it (the ticket grows to take it) is part of the fix's lines; it does not restart the review.
+
+### 7. Report
+
+Present the last state of the findings under `## Correctness`, `## Ticket` and `## Standards`. Do not merge or rerank them across headings: a change can follow every standard and still miss the ticket, or meet the ticket and still be wrong. Under `## Ticket`, list each acceptance criterion as a checklist item, ticked only when met.
 
 End with one line each:
 
-- The size and its reason, and who reviewed (one reviewer, council, or three Claude reviewers), with council's scores.
-- The number of findings under each heading, and the worst one under each.
+- The size and its reason, and who reviewed (one reviewer, council, or three Claude reviewers), with council's scores per round.
+- The rounds run, why the loop stopped (clean, stuck or round 5), and what was fixed.
+- The number of findings left under each heading, and the worst one under each.
 
 When the change has an open pull request, put the `## Ticket` checklist in its body (keep the closing references), and council's results as `council` describes.
-
-## Rounds
-
-Round 1 reviews the whole change. Fixes made after it get **round 2**: call this skill again with the commit round 1 reviewed as the fixed point, and say it is round 2. Round 2 checks only the fix's own lines, with the same kind of reviewer (one reviewer, or the same three), and does not size the change again.
-
-There is no round 3. After round 2, stop and report what is left, in the report and in the pull request. Work built while fixing because a story needed it (a discovery the ticket grows to take) is part of the fix's lines; it does not restart the review.

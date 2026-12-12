@@ -45,7 +45,7 @@ Every skill is pinned, unchanged, unless the table says it is a fork.
 | Build | `tdd` | Red, green, one slice at a time | [mattpocock/skills](https://github.com/mattpocock/skills) |
 | Build | `diagnosing-bugs` | A hard bug, with a tight feedback loop first | [mattpocock/skills](https://github.com/mattpocock/skills) |
 | Build | `codebase-design` | The deep-module vocabulary | [mattpocock/skills](https://github.com/mattpocock/skills) |
-| Review | `review` | Review a branch, sized to the change: one reviewer for a small change, council for a large or risky one; at most two rounds | [mattpocock/skills](https://github.com/mattpocock/skills) `code-review`, forked |
+| Review | `review` | Review a branch, sized to the change: one reviewer for a small change, council for a large or risky one; fixes what it finds and reviews again until clean, stuck or round 5, without asking | [mattpocock/skills](https://github.com/mattpocock/skills) `code-review`, forked |
 | Review | `council` | Reviews from three models of different providers, until they agree | [tstack](https://github.com/t3dotgg/tstack) |
 | Review | `receiving-code-review` | Give each review finding one outcome | [superpowers](https://github.com/obra/superpowers) |
 | Ship | `pr` | A pull request's body | [mattpocock/skills](https://github.com/mattpocock/skills) |
