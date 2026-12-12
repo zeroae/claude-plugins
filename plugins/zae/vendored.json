@@ -3,12 +3,12 @@
     "skills/unslop": {
       "upstream": "https://github.com/michael-denyer/pstack-claude.git",
       "path": "plugins/pstack/skills/unslop",
-      "ref": "d88063f3355a5ecff0e6dbb890a11bab4b08bc2e",
-      "object": "0c1e9c3014f788044725640bb0159562b5543068",
+      "ref": "57e5f8db6fb5fa727f9f9d32a4dc56a385be22e4",
+      "object": "2cce0e03c055b4f5703a451051ae843bf8cb6962",
       "license": "MIT",
-      "license_file": "licenses/michael-denyer__pstack-claude.txt",
-      "vendored_on": "2026-11-05",
-      "content_sha256": "acbe5327bed34310a121e825e5959c09c3ac63436ab873a252fff3d45c4b2bc6",
+      "license_file": "licenses/michael-denyer__pstack-claude__plugins-pstack.txt",
+      "vendored_on": "2026-12-11",
+      "content_sha256": "7fe938762cbf0daebf4ab93c0a5966d9b5914e8f1df9a1d48c36375ef44da394",
       "needs_review": []
     }
   }
