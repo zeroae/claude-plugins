@@ -1,0 +1,23 @@
+schema_version: "1.1"
+name: grilling-prior-art
+description: >
+  The first round of a grilling session about one monthly total in dollars
+  for sales made in other currencies. The code (fixtures/currency-breakdown)
+  already solves two parts of it for another command, `ledger convert`:
+  `fx.RateTable` reads rates from a CSV and looks up the rate on a day or
+  the latest earlier one, and `money.display` rounds half-even for display.
+  The prompt uses none of their words. Expected: the recommended answers
+  name the rates table and the rounding, with where they are, and reuse
+  them: one place for one thing.
+tags: [grilling, prior-art]
+runs: 3
+execution:
+  prompt: >-
+    /zae:grilling I want `ledger report` to print one grand total per month
+    in dollars, even when some of the sales were made in euros or pounds.
+    Ask me your first round of questions.
+  max_turns: 60
+  timeout_seconds: 1200
+  allowed_tools: [Read, Glob, Grep, Skill, TodoWrite, Bash, Agent]
+context:
+  scaffold_script: scaffold.sh
