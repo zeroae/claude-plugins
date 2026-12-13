@@ -6,6 +6,11 @@ set -euo pipefail
 case_dir=$1
 here=$(cd "$(dirname "${BASH_SOURCE[0]}")" && pwd)
 cp -R "$here/ledger/." .
+# A case with a `fixtures` file gets each fixture folder it names, one per
+# line, copied on top of the ledger first (for example currency-breakdown).
+if [ -f "$case_dir/fixtures" ]; then
+  while read -r extra; do [ -z "$extra" ] || cp -R "$here/$extra/." .; done < "$case_dir/fixtures"
+fi
 if [ -d "$case_dir/overlay" ]; then cp -R "$case_dir/overlay/." .; fi
 git init -q -b main
 git config user.name "Eval Owner"
