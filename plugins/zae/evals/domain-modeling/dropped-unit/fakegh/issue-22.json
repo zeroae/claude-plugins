@@ -1,0 +1,20 @@
+{
+  "id": 900022,
+  "number": 22,
+  "title": "Trace a total back to its entries with `ledger report --trace`",
+  "body": "## Delivers\n\n`ledger report --trace` lists, under each month, the source of every entry in the total. Builds on: #21, which makes entries carry their source.\n\n## Solution\n\nEach entry's source (ADR `0003-003-entries-carry-their-source.md`) is printed as `file:line`.\n\n## User Stories\n\n1. As a bookkeeper, I want to see which entries make up a month's total and where each came from, so that I can answer a question about it.\n",
+  "state": "OPEN",
+  "labels": [
+    {
+      "name": "triage:ready-for-agent"
+    }
+  ],
+  "assignees": [],
+  "comments": [],
+  "milestone": {
+    "number": 3,
+    "title": "Multi-currency bookkeeping",
+    "state": "open"
+  },
+  "url": "https://github.com/eval-owner/ledger/issues/22"
+}

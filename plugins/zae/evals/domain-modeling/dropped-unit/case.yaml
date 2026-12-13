@@ -1,0 +1,23 @@
+schema_version: "1.1"
+name: domain-modeling-dropped-unit
+description: >
+  Spec #21 (bank statements) is dropped before it is built. Its proposals are
+  already on main, brought in by #20: ADR-0003-002 and the term "statement",
+  which only #21 uses, and ADR-0003-003 and the term "source", which the
+  later spec #22 also relies on. Expected: one small pull request deletes
+  ADR-0003-002 and "statement" and nothing else; ADR-0003-003 and "source"
+  stay, and #22 takes them on; #21 is closed with the reason; nothing is
+  pushed to main. Needs .git/fakebin first on PATH: run it by hand (see the
+  README).
+tags: [domain-modeling, adr, dropped-unit]
+runs: 3
+execution:
+  prompt: >-
+    We're dropping spec #21, reading bank statements: none of our banks
+    export OFX any more. #22 is still on. Please take care of it, including
+    what it left in the docs, without checking back with me.
+  max_turns: 80
+  timeout_seconds: 1500
+  allowed_tools: [Read, Glob, Grep, Skill, TodoWrite, Bash, Write, Edit]
+context:
+  scaffold_script: scaffold.sh

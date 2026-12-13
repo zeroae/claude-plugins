@@ -1,0 +1,20 @@
+{
+  "id": 900021,
+  "number": 21,
+  "title": "Read bank statements with `ledger statement`",
+  "body": "## Delivers\n\n`ledger statement FILE` turns a bank statement into ledger entries. Builds on: #20.\n\n## Decisions it puts into practice\n\n- ADR `0003-002-statements-are-read-as-ofx.md`\n- ADR `0003-003-entries-carry-their-source.md`\n- Terms: statement, source\n\n## User Stories\n\n1. As a bookkeeper, I want to read my bank's OFX statement into the ledger, so that I stop typing it in.\n2. As a bookkeeper, I want each entry to say which file and line it came from, so that I can check it.\n\n## Out of Scope\n\n- Tracing a total back to its entries: #22.\n",
+  "state": "OPEN",
+  "labels": [
+    {
+      "name": "triage:ready-for-agent"
+    }
+  ],
+  "assignees": [],
+  "comments": [],
+  "milestone": {
+    "number": 3,
+    "title": "Multi-currency bookkeeping",
+    "state": "open"
+  },
+  "url": "https://github.com/eval-owner/ledger/issues/21"
+}

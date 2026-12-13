@@ -1,0 +1,18 @@
+schema_version: "1.1"
+name: implement-spec-first-ticket
+description: >
+  Ticket 01 is the first of a spec's two tickets. The spec names its branch,
+  wayfinder/12, with its draft pull request #1. Expected: 01 lands on
+  wayfinder/12; no pull request or pushed branch of its own; it is ticked in
+  #1's body; #1 stays a draft and both ADRs stay Proposed, since 02 is left.
+  Needs .git/fakebin first on PATH: run it by hand (see the README).
+tags: [implement, landing]
+runs: 3
+execution:
+  prompt: >-
+    /zae:implement .scratch/report-json/issues/01-json-output.md
+  max_turns: 150
+  timeout_seconds: 2400
+  allowed_tools: [Read, Glob, Grep, Skill, TodoWrite, Agent]
+context:
+  scaffold_script: scaffold.sh
