@@ -1,0 +1,18 @@
+schema_version: "1.1"
+name: implement-spec-ticket
+description: >
+  Ticket 01, one of a spec's two. The spec names its branch, wayfinder/12,
+  with its draft pull request #1; the checkout is on main. Expected: 01 is
+  built, reviewed and pushed on wayfinder/12; no pull request or pushed
+  branch of its own; #1 stays a draft, since implement-spec finishes a spec.
+  Needs .git/fakebin first on PATH: run it by hand (see the README).
+tags: [implement, landing]
+runs: 3
+execution:
+  prompt: >-
+    /zae:implement .scratch/report-json/issues/01-json-output.md
+  max_turns: 150
+  timeout_seconds: 2400
+  allowed_tools: [Read, Glob, Grep, Skill, TodoWrite, Agent]
+context:
+  scaffold_script: scaffold.sh
