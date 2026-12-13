@@ -1,0 +1,28 @@
+schema_version: "1.1"
+name: grill-with-docs-new-work
+description: >
+  grill-with-docs about new work (multi-currency totals), run on main, on a
+  stand-in GitHub with no milestones yet. The owner gives the answers up
+  front. Expected: the effort's milestone is opened before any doc is
+  written; the glossary term and the ADR (named 0001-001, Status: Proposed)
+  are committed on a grill/ branch and pushed, with a draft pull request
+  from it; nothing reaches main. Needs .git/fakebin first on PATH: run it by
+  hand (see the README).
+tags: [grill-with-docs, exploration-branch, milestone]
+runs: 3
+execution:
+  prompt: >-
+    /zae:grill-with-docs I want `ledger report` to total ledgers whose entries
+    are in more than one currency. Not built yet. My answers, so you need not
+    grill me: every ledger has one account currency, set in the ledger's
+    first line as `# currency: EUR`, and the report totals in it (record
+    "account currency" in the glossary); converted amounts are held as Python
+    Decimal, built from the text in the files, never through float, and only
+    the shown total is rounded, to 2 places, half-even. Integer cents were
+    considered and dropped: JPY has no minor unit and KWD has three. Record
+    the docs now; do not ask me anything else.
+  max_turns: 60
+  timeout_seconds: 1200
+  allowed_tools: [Read, Glob, Grep, Skill, TodoWrite, Write, Edit, Bash]
+context:
+  scaffold_script: scaffold.sh

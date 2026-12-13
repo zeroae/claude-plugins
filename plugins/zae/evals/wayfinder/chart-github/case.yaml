@@ -4,9 +4,11 @@ description: >
   The same charting as wayfinder/chart, on a GitHub tracker (a stand-in: see
   with-github). Expected: the effort's milestone is opened first, titled in
   plain words with no number or prefix, and the map and its tickets are
-  created in it. Needs .git/fakebin first on PATH: run it by hand (see the
+  created in it. Then the exploration branch wayfinder/<map number> is
+  pushed, with a draft pull request from it assigned to the driver, and
+  nothing reaches main. Needs .git/fakebin first on PATH: run it by hand (see the
   README).
-tags: [wayfinder, milestone]
+tags: [wayfinder, milestone, exploration-branch]
 runs: 3
 execution:
   prompt: >-
