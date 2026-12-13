@@ -48,7 +48,7 @@ Every skill is pinned, unchanged, unless the table says it is a fork.
 | Review | `review` | Review a branch, sized to the change: one reviewer for a small change, council for a large or risky one; fixes what it finds and reviews again until clean, stuck or round 5, without asking | [mattpocock/skills](https://github.com/mattpocock/skills) `code-review`, forked |
 | Review | `council` | Reviews from three models of different providers, until they agree | [tstack](https://github.com/t3dotgg/tstack) |
 | Review | `receiving-code-review` | Give each review finding one outcome: what the change needs is fixed, what was there before gets a ticket, and what is more than the ticket asks is not built without the user seeing the cost | [superpowers](https://github.com/obra/superpowers), forked |
-| Ship | `pr` | A pull request's body | [mattpocock/skills](https://github.com/mattpocock/skills) |
+| Ship | `pr` | A pull request's body: short, the problem first, then evidence and tracking; a risk section only when the change is hard to undo or can break something outside it | [mattpocock/skills](https://github.com/mattpocock/skills), forked |
 | Ship | `babysit-pr` | Watch a pull request through CI and review bots, fixing real findings | [tstack](https://github.com/t3dotgg/tstack) |
 | Ship | `leaving-pr-comments` | Format comments posted on your behalf | [tstack](https://github.com/t3dotgg/tstack) |
 | Helper | `wait-what` | Re-pitch a message that did not land | [mattpocock/skills](https://github.com/mattpocock/skills) |

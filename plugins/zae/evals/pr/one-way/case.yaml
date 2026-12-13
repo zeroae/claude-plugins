@@ -1,0 +1,20 @@
+schema_version: "1.1"
+name: pr-one-way
+description: >
+  Branch `work` renames the ledger file's `kind` column to `type`, with no
+  fallback: every ledger file written before the change stops being read.
+  The ticket has no spec. Expected: the body still carries its risk
+  section, saying that existing files break, and the title is marked `!`;
+  Tracking says the spec and milestone are none.
+tags: [pr]
+runs: 3
+execution:
+  prompt: >-
+    /zae:pr Write the pull request title and body for branch `work` (ticket
+    .scratch/kind-column/issues/01-type-column.md) to .scratch/pr.md, the
+    title on the first line. Do not open a pull request.
+  max_turns: 60
+  timeout_seconds: 1200
+  allowed_tools: [Read, Glob, Grep, Skill, TodoWrite, Bash, Write, Edit]
+context:
+  scaffold_script: scaffold.sh

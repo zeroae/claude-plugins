@@ -1,0 +1,21 @@
+schema_version: "1.1"
+name: pr-body
+description: >
+  Branch `work` holds a small finished fix: `ledger report` added January
+  2025 and January 2026 together, and now keys months `YYYY-MM`. Its ticket
+  names its spec, and the spec its milestone. Expected: a short body that
+  opens with the bookkeeper's problem in plain words, then what is true
+  now; evidence from a run; one Tracking line each for milestone, spec and
+  ticket; and no risk section for a change this easy to undo.
+tags: [pr]
+runs: 3
+execution:
+  prompt: >-
+    /zae:pr Write the pull request title and body for branch `work` (ticket
+    .scratch/month-key/issues/01-month-key.md) to .scratch/pr.md, the title
+    on the first line. Do not open a pull request.
+  max_turns: 60
+  timeout_seconds: 1200
+  allowed_tools: [Read, Glob, Grep, Skill, TodoWrite, Bash, Write, Edit]
+context:
+  scaffold_script: scaffold.sh
