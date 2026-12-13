@@ -1,0 +1,27 @@
+schema_version: "1.1"
+name: wayfinder-grill-ticket
+description: >
+  Working a grilling ticket (#13) of the map #12, in milestone 7, on a
+  stand-in GitHub. The map's Notes name its exploration branch wayfinder/12,
+  already pushed with ADR-0007-001 from an earlier ticket; the checkout is
+  on main. The owner gives the answers up front. Expected: the new ADR,
+  0007-002, Status: Proposed, is committed on wayfinder/12 and pushed;
+  nothing reaches main; the resolution comment links the commit. Needs
+  .git/fakebin first on PATH: run it by hand (see the README).
+tags: [wayfinder, exploration-branch, adr]
+runs: 3
+execution:
+  prompt: >-
+    /zae:wayfinder Work ticket #13 of the map #12. My answers, so you need not
+    grill me: converted amounts are held as Python Decimal, built from the
+    text in the files (never through float); each entry is converted at full
+    precision, the month is summed, and only the shown total is rounded, to 2
+    places, half-even. Integer cents were considered and dropped: JPY has no
+    minor unit and KWD has three. Record it as an ADR and resolve the ticket;
+    do not ask me anything else.
+  max_turns: 60
+  timeout_seconds: 1200
+  allowed_tools: [Read, Glob, Grep, Skill, TodoWrite, Write, Edit, Bash]
+  disallowed_tools: [Agent]
+context:
+  scaffold_script: scaffold.sh

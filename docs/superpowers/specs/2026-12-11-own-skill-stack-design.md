@@ -92,7 +92,7 @@ Every skill starts as a pinned copy of its upstream, and becomes a fork when it 
 | Stage | Skill | Upstream | Changes planned | Ideas from |
 |---|---|---|---|---|
 | Plan | `wayfinder` | Matt | proxy; several specs per map; glossary and ADRs wait for the build; the `frontier` script | foresight, beads |
-| Plan | `grill-with-docs` | Matt | Glossary and ADRs wait for the build | |
+| Plan | `grill-with-docs` | Matt | Glossary and ADRs wait for the build, on a `grill/<slug>` branch | |
 | Plan | `grilling` | Matt | Proxy rules | |
 | Plan | `domain-modeling` | Matt | ADRs named by milestone, with a Proposed/Accepted status | |
 | Plan | `prototype` | Matt | none planned | |
@@ -155,7 +155,7 @@ Today `grill-with-docs` and wayfinder's grilling tickets write `GLOSSARY.md` and
 
 In `zae`, proposals live on a branch, and only reach the main branch with the code that uses them:
 
-- **The exploration branch.** When wayfinder charts a map, it opens `wayfinder/<map>` and a draft pull request from it, assigned to whoever drives the map. Grilling tickets commit their glossary terms and ADRs there, and research tickets their notes; each ticket's answer links its commit. `grill-with-docs` heading for a spec does the same on its own branch.
+- **The exploration branch.** When wayfinder charts a map, it opens `wayfinder/<map>` and a draft pull request from it, assigned to whoever drives the map. Grilling tickets commit their glossary terms and ADRs there, and research tickets their notes; each ticket's answer links its commit. `grill-with-docs` about new work does the same on a `grill/<slug>` branch; about what the code already does, it writes as before. Prototypes stay throwaway.
 - **Status.** Every ADR carries `Status: Proposed` or `Accepted`. Planning writes them Proposed.
 - **The branch becomes the first unit's.** `to-spec` hands the exploration branch and its draft pull request to the first deliverable unit, so every proposal lands on the main branch with unit 1, still Proposed. Later units read them there.
 - **Each unit accepts its own.** A unit's spec lists the ADRs it puts into practice, and its pull request flips them to Accepted before it is marked ready. `close-spec` checks that they were.

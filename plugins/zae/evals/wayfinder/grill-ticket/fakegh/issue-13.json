@@ -1,0 +1,20 @@
+{
+  "id": 900013,
+  "number": 13,
+  "title": "How are converted amounts held and rounded?",
+  "body": "Part of #12\n\nOnce entries are converted into the account currency, how are the amounts held and when are they rounded? Floats drift; integer cents break currencies with no minor unit or three of them.\n",
+  "state": "OPEN",
+  "labels": [
+    {
+      "name": "wayfinder:grilling"
+    }
+  ],
+  "assignees": [],
+  "comments": [],
+  "milestone": {
+    "number": 7,
+    "title": "Multi-currency totals for ledger report",
+    "state": "open"
+  },
+  "url": "https://github.com/eval-owner/ledger/issues/13"
+}

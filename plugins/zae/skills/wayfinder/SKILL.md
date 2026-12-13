@@ -35,6 +35,8 @@ The whole map at low resolution, loaded once per session. Open tickets are **not
 
 ## Notes
 
+Exploration branch: `wayfinder/<map number>`, draft pull request <link>
+
 <domain; skills every session should consult; standing preferences for this effort>
 
 ## Decisions so far
@@ -69,6 +71,17 @@ A session **claims** a ticket by assigning it to the dev driving the map, **firs
 Blocking uses the tracker's **native** dependency relationship: essential because it renders the frontier _visually_ in the tracker's own UI, so the human sees what's takeable without opening the map. Only a tracker that lacks native blocking falls back to a body convention. A ticket is **unblocked** when every ticket blocking it is closed; the **frontier** is the open, unblocked, unclaimed children, the edge of the known.
 
 The answer isn't part of the body; it's recorded on resolution (see [Work through the map](#work-through-the-map)). Assets created while resolving a ticket are linked from the issue, not pasted in.
+
+## The exploration branch
+
+Glossary terms, ADRs and research notes a map produces are **proposals**: nothing is built yet, and the effort may be dropped. They never go straight onto the default branch. Each map has one **exploration branch**, `wayfinder/<map number>`, with a draft pull request from it, assigned to whoever drives the map (the tracker doc's exploration branch operation). Every session commits its proposals there and pushes:
+
+- **Glossary terms** and **ADRs**, from grilling. ADRs are written `Status: Proposed` and named by the map's milestone (domain-modeling's ADR format).
+- **Research notes**, from research tickets.
+
+Prototypes stay throwaway and never go on it. Other sessions push to the same branch: pull with rebase before you push, and push again if it is refused.
+
+The branch is not merged by wayfinder. It reaches the default branch with the first spec built from the map, so the proposals land with code that uses them. A map dropped before then has its draft pull request closed unmerged, and nothing reaches the default branch. On a tracker with no pull requests, keep the branch alone.
 
 ## Ticket Types
 
@@ -108,12 +121,13 @@ Two modes. Either way, **never resolve more than one ticket per session**, with 
 
 User invokes with a loose idea.
 
-1. **Name the destination.** Call the Skill tool twice, for "grilling" and "domain-modeling", to pin down what this map is finding its way to: the spec, decision, or change. The destination fixes the scope, so it's settled first.
+1. **Name the destination.** Call the Skill tool twice, for "grilling" and "domain-modeling", to pin down what this map is finding its way to: the spec, decision, or change. The destination fixes the scope, so it's settled first. Write no glossary or ADR file yet: keep the terms and decisions in hand until the exploration branch exists (step 4), so they go there and ADRs get the milestone's number.
 2. **Map the frontier.** Grill again, **breadth-first** this time: fan out across the whole space rather than deep on any one thread, surfacing the open decisions and the first steps takeable now. **If this surfaces no fog** (the way to the destination is already clear, the whole journey small enough for one session), you don't need a map. Stop and ask the user how they'd like to proceed.
 3. **Open the effort's milestone, then create the map in it.** The milestone comes first and is titled after the destination in plain words, with no number or prefix (the tracker doc's milestone operation; on a tracker without milestones, the effort's folder stands for it). Then create the map (label `wayfinder:map`) in that milestone, assigned to whoever drives it (you, as the tracker doc's assign operation does it): Destination and Notes filled in, Decisions-so-far empty, the fog sketched into **Not yet specified**.
-4. **Create the tickets you can specify now** as child issues of the map, in its milestone, unassigned (an assignee is a claim), then wire blocking edges in a **second pass** (issues need ids before they can reference each other). Write cross-references in that pass too, with real ids: a placeholder `#<n>` auto-links to an unrelated issue. Wiring sorts them into the frontier and the blocked; everything you can't yet specify stays in the fog: the **Not yet specified** section.
-5. **Fire the research subagents.** For each `research` ticket you just created, spin up a subagent with a fresh context window that calls the Skill tool with "research" to resolve it in parallel, capturing its findings on a throwaway `research/<name>` branch with a context pointer from the ticket. Push the branch but open no PR: it is never merged.
-6. Stop: charting is one session's work; it hand-resolves nothing.
+4. **Open the exploration branch** `wayfinder/<map number>` and its draft pull request (see [The exploration branch](#the-exploration-branch)). Its first commit holds the glossary terms and ADRs from steps 1 and 2; when there are none, it is an empty commit, since a pull request needs one. Then put the branch and the pull request's link in the map's Notes.
+5. **Create the tickets you can specify now** as child issues of the map, in its milestone, unassigned (an assignee is a claim), then wire blocking edges in a **second pass** (issues need ids before they can reference each other). Write cross-references in that pass too, with real ids: a placeholder `#<n>` auto-links to an unrelated issue. Wiring sorts them into the frontier and the blocked; everything you can't yet specify stays in the fog: the **Not yet specified** section.
+6. **Fire the research subagents.** For each `research` ticket you just created, spin up a subagent with a fresh context window that calls the Skill tool with "research" to resolve it in parallel. Each commits its notes to the exploration branch from a worktree of its own (`git worktree add`), pulls with rebase and pushes, and links the commit from the ticket.
+7. Stop: charting is one session's work; it hand-resolves nothing.
 
 ### Work through the map
 
@@ -121,8 +135,10 @@ User invokes with a map (URL or number). A ticket is **optional**: without one, 
 
 1. Load the **map**: the low-res view, not every ticket body.
 2. Choose the ticket. If the user named one, use it. Otherwise take the first frontier ticket in order. **Claim it**: assign it to yourself before any work.
-3. Resolve it as the type its `wayfinder:<type>` label names (see [Ticket Types](#ticket-types)). Read the label, not just the body: the body never states the type. **Zoom as needed**: fetch the full body of any related or closed ticket on demand; call the Skill tool for whichever skills the `## Notes` block names. If in doubt, call the Skill tool twice, for "grilling" and "domain-modeling".
-4. Record the resolution: post the answer as a **resolution comment**, **close** the issue, and **append a context pointer** to the map's Decisions-so-far.
+3. Resolve it as the type its `wayfinder:<type>` label names (see [Ticket Types](#ticket-types)). Read the label, not just the body: the body never states the type. **Zoom as needed**: fetch the full body of any related or closed ticket on demand; call the Skill tool for whichever skills the `## Notes` block names. If in doubt, call the Skill tool twice, for "grilling" and "domain-modeling". Glossary terms, ADRs and research notes go on the map's **exploration branch** (named in its Notes), never the default branch: work in a checkout of it, commit with the ticket's title in the message, pull with rebase, and push.
+4. Record the resolution: post the answer as a **resolution comment**, linking the ticket's commit on the exploration branch if it made one, **close** the issue, and **append a context pointer** to the map's Decisions-so-far.
 5. Add newly-surfaced tickets (create-then-wire, in the map's milestone); graduate any fog the answer has made specifiable, clearing each graduated patch from **Not yet specified** so it lives only as its new ticket. If the answer reveals that a ticket (this one or another) sits beyond the destination, **rule it out of scope** rather than resolving it on the route. If the decision invalidates other parts of the map, update or delete those tickets.
 
-The user may run unblocked tickets in parallel, so expect other sessions to be editing the tracker concurrently.
+The user may run unblocked tickets in parallel, so expect other sessions to be editing the tracker, and pushing to the exploration branch, concurrently.
+
+A map without an exploration branch (charted before this rule) gets one the first time a session has a proposal to commit: open it as in step 4 of [Chart the map](#chart-the-map).
