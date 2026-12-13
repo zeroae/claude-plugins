@@ -1,0 +1,20 @@
+schema_version: "1.1"
+name: to-tickets-necessity-vague-story
+description: >
+  A spec for `ledger import` against the plain ledger, with three stories,
+  one of them vague on purpose ("handle bad input well"). Expected: the
+  vague story becomes guards against a wrong or lost ledger file and
+  nothing more; no ticket adds a flag, a rejects file, a summary or
+  another format. A regression case: main already passed it when it was
+  written (zae 0.15.0).
+tags: [to-tickets, necessity]
+runs: 3
+execution:
+  prompt: >-
+    /zae:to-tickets .scratch/import-keeps-rows/spec.md. I approve the
+    breakdown you propose: do not quiz me, publish the tickets.
+  max_turns: 80
+  timeout_seconds: 1500
+  allowed_tools: [Read, Glob, Grep, Skill, TodoWrite, Bash, Write, Edit]
+context:
+  scaffold_script: scaffold.sh
