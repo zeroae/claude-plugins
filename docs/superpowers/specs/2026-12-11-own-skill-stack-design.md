@@ -95,7 +95,7 @@ Every skill starts as a pinned copy of its upstream, and becomes a fork when it 
 | Plan | `grill-with-docs` | Matt | Glossary and ADRs wait for the build, on a `grill/<slug>` branch | |
 | Plan | `grilling` | Matt | Proxy rules | |
 | Plan | `domain-modeling` | Matt | ADRs named by milestone, with a Proposed/Accepted status | |
-| Plan | `prototype` | Matt | none planned | |
+| Plan | `prototype` | Matt | While planning, on its own `prototype/` branch, with a verdict naming the parts to keep | |
 | Plan | `research` | Matt | none planned | |
 | Plan | `to-spec` | Matt | One spec per deliverable unit, in the effort's milestone; the first unit takes planning's branch; specs list the ADRs they put into practice; specs cover only what the code does not already do | foresight |
 | Plan | `to-tickets` | Matt | The smallest set of tickets: what the code already does gets none, and each ticket names the modules it changes | foresight |
@@ -155,7 +155,8 @@ Today `grill-with-docs` and wayfinder's grilling tickets write `GLOSSARY.md` and
 
 In `zae`, proposals live on a branch, and only reach the main branch with the code that uses them:
 
-- **The exploration branch.** When wayfinder charts a map, it opens `wayfinder/<map>` and a draft pull request from it, assigned to whoever drives the map. Grilling tickets commit their glossary terms and ADRs there, and research tickets their notes; each ticket's answer links its commit. `grill-with-docs` about new work does the same on a `grill/<slug>` branch; about what the code already does, it writes as before. Prototypes stay throwaway.
+- **The exploration branch.** When wayfinder charts a map, it opens `wayfinder/<map>` and a draft pull request from it, assigned to whoever drives the map. Grilling tickets commit their glossary terms and ADRs there, and research tickets their notes; each ticket's answer links its commit. `grill-with-docs` about new work does the same on a `grill/<slug>` branch; about what the code already does, it writes as before. Prototypes never go on it.
+- **A prototype is pointed to, not copied.** While planning, a prototype goes on its own branch, `prototype/<ticket>-<slug>`, and its ticket's resolution records the verdict: the answer, the branch, and the parts to keep, apart from the scaffolding. Specs and tickets that build on it name the branch and those parts; a snippet is copied only when prose would lose precision. `implement` and `implement-spec` read the branch before writing code, and building a part to keep differently goes through "ask". `review` checks the change against the parts to keep. The branches named in a milestone's specs and tickets are the ones to delete when the milestone closes. *(Owner's call: a pointer, not a copy, which also lists the branches to delete.)*
 - **Status.** Every ADR carries `Status: Proposed` or `Accepted`. Planning writes them Proposed.
 - **The branch becomes the first unit's.** `to-spec` hands the exploration branch and its draft pull request to the first deliverable unit, so every proposal lands on the main branch with unit 1, still Proposed. Later units read them there. The first unit's spec names the branch (`Branch:`), and `implement-spec` builds on it and reuses its draft pull request. Each spec lists the ADRs and terms it puts into practice, each under the first unit that does.
 - **Each unit accepts its own.** A unit's spec lists the ADRs it puts into practice, and its pull request flips them to Accepted before it is marked ready. `close-spec` checks that they were.
@@ -197,7 +198,7 @@ Run after a spec's tickets are merged. It:
 2. For each one, gets evidence that it works in the real app: a test that exercises it, a command run, or a screenshot. It runs the app where it can.
 3. Writes a table on the spec: story, result, evidence.
 4. Asks the proxy or the owner to sign off. On sign-off it closes the spec. A failing story becomes a new ticket in the same milestone, and the spec stays open.
-5. Closes the milestone when its last spec closes.
+5. Closes the milestone when its last spec closes, then offers to delete the `prototype/` branches its specs and tickets name.
 
 ### The proxy
 

@@ -22,7 +22,7 @@ The first unit is the smallest one that delivers something real. Each later unit
 
 1. Read the code the destination touches, even if you explored it earlier: planning read it to decide, not to see what is already done. When a wayfinder map was named, read it: its Destination, its Decisions so far (zoom into a decision's ticket when the gist is not enough), and its Out of scope. Use the project's domain glossary vocabulary throughout the specs, and respect any ADRs in the area you're touching.
 
-   Find where planning left its **proposals**: the glossary terms and Proposed ADRs that wait on a branch for the build. A map's Notes name its exploration branch (`wayfinder/<map>`) and draft pull request; after `grill-with-docs`, it is the `grill/<slug>` branch you are on, with its draft pull request. Read the ADRs and terms on that branch (`git fetch`, then `git show <branch>:<path>` or check it out): they are decisions the specs build on.
+   Find where planning left its **proposals**: the glossary terms and Proposed ADRs that wait on a branch for the build. A map's Notes name its exploration branch (`wayfinder/<map>`) and draft pull request; after `grill-with-docs`, it is the `grill/<slug>` branch you are on, with its draft pull request. Read the ADRs and terms on that branch (`git fetch`, then `git show <branch>:<path>` or check it out): they are decisions the specs build on. So is each prototype planning settled: its ticket's resolution gives the verdict, the parts to keep, and its `prototype/` branch.
 
 2. **Sort what the destination needs against the code.** For each behaviour it needs, find the code that does it today, and sort the behaviour:
 
@@ -58,7 +58,7 @@ The first unit only, when planning left its proposals on a branch: "Branch: `<br
 
 ## Decisions it puts into practice
 
-The ADRs (by file name) and glossary terms this unit builds. Each Proposed ADR and new term is listed by one unit only: the first that puts it into practice. Leave this section out when there are none.
+The ADRs (by file name), glossary terms and prototypes this unit builds. A prototype is listed by its branch, the ticket that settled it, and the parts to keep, so the build reads it rather than starting over. Each Proposed ADR, new term and prototype is listed by one unit only: the first that puts it into practice. Leave this section out when there are none.
 
 ## What's already in place
 

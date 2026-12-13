@@ -32,6 +32,14 @@
       "license_file": "licenses/mattpocock__skills.txt",
       "forked_on": "2026-12-12"
     },
+    "skills/prototype": {
+      "upstream": "https://github.com/mattpocock/skills.git",
+      "path": "skills/engineering/prototype",
+      "ref": "26fa27ad68141638ee4bc87a99b37dbca79a13da",
+      "license": "MIT",
+      "license_file": "licenses/mattpocock__skills.txt",
+      "forked_on": "2026-12-13"
+    },
     "skills/review": {
       "upstream": "https://github.com/mattpocock/skills.git",
       "path": "skills/engineering/code-review",

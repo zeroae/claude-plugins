@@ -30,7 +30,7 @@ Look for the ticket (or spec) the change is for, in this order:
 2. A path the caller passed.
 3. A ticket under `docs/`, `specs/` or `.scratch/` matching the branch name or the change.
 
-Its acceptance criteria are what the change must meet. For a spec's integration branch, that is every ticket's criteria. If there is no ticket, say so in the report and review the other two.
+Its acceptance criteria are what the change must meet. For a spec's integration branch, that is every ticket's criteria. When the ticket or spec names a prototype's branch, the parts to keep it lists are criteria too: the change builds them as the prototype settled them (`git diff <default branch>...<prototype branch>` shows the prototype). If there is no ticket, say so in the report and review the other two.
 
 ### 3. Find the standards
 
@@ -75,9 +75,9 @@ Otherwise it is **small**. Write the size and the reason in one line; it goes in
 Start one sub-agent, in the foreground, with a fresh context. Its prompt holds:
 
 - Both diff commands and the commit list.
-- The ticket's path or fetched text, with its acceptance criteria.
+- The ticket's path or fetched text, with its acceptance criteria, and any prototype branch it names with the parts to keep.
 - The standards files from step 3, **plus the smell baseline pasted in full** (the sub-agent has no other access to it).
-- The brief: "Report under three headings. **Correctness**: each bug, with the input or case that breaks it and the line. **Ticket**: each acceptance criterion, quoted, marked met, partly met or not met, with the evidence; then anything built that no criterion asked for. **Standards**: each place the diff breaks a documented standard (cite the file and rule), and each baseline smell you spot (name it, quote the hunk); documented breaches can be hard, smells are always judgement calls, and a documented standard overrides the baseline. Skip anything tooling enforces. Under 500 words."
+- The brief: "Report under three headings. **Correctness**: each bug, with the input or case that breaks it and the line. **Ticket**: each acceptance criterion, quoted, marked met, partly met or not met, with the evidence; each part to keep from a named prototype, marked the same way against the prototype's branch; then anything built that no criterion asked for. **Standards**: each place the diff breaks a documented standard (cite the file and rule), and each baseline smell you spot (name it, quote the hunk); documented breaches can be hard, smells are always judgement calls, and a documented standard overrides the baseline. Skip anything tooling enforces. Under 500 words."
 
 ### 5b. Large or risky: council
 

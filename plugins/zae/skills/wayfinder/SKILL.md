@@ -79,7 +79,7 @@ Glossary terms, ADRs and research notes a map produces are **proposals**: nothin
 - **Glossary terms** and **ADRs**, from grilling. ADRs are written `Status: Proposed` and named by the map's milestone (domain-modeling's ADR format).
 - **Research notes**, from research tickets.
 
-Prototypes stay throwaway and never go on it. Other sessions push to the same branch: pull with rebase before you push, and push again if it is refused.
+Prototypes stay throwaway and never go on it: each has its own `prototype/` branch. Other sessions push to the exploration branch too: pull with rebase before you push, and push again if it is refused.
 
 The branch is not merged by wayfinder. It reaches the default branch with the first spec built from the map, so the proposals land with code that uses them. A map dropped before then has its draft pull request closed unmerged, and nothing reaches the default branch. On a tracker with no pull requests, keep the branch alone.
 
@@ -88,7 +88,7 @@ The branch is not merged by wayfinder. It reaches the default branch with the fi
 Every ticket is either **HITL** (human in the loop, worked _with_ a human who speaks for themselves) or **AFK**, driven by the agent alone. A HITL ticket only resolves through that live exchange; the agent never stands in for the human's side of it (a grilling agent that answers its own questions has broken this).
 
 - **Research** (AFK): Reading documentation, third-party APIs, or local resources like knowledge bases to surface a fact a decision waits on. Resolved by a subagent that calls the Skill tool with "research". Use when knowledge outside the current working directory is required.
-- **Prototype** (HITL): Call the Skill tool with "prototype". Links the prototype as an asset. Use when "how should it look" or "how should it behave" is the key question.
+- **Prototype** (HITL): Call the Skill tool with "prototype". The prototype goes on its own branch, `prototype/<ticket number>-<slug>`, never on the exploration branch; the resolution records the verdict, the parts to keep, and the branch, and the map's gist names the branch. Use when "how should it look" or "how should it behave" is the key question.
 - **Grilling** (HITL): Conversation. The default case. Always call the Skill tool twice, for "grilling" and "domain-modeling".
 - **Task** (HITL or AFK): Manual work that must happen before a _decision_ can be made: nothing to decide, prototype, or research, but the discussion is blocked until it's done. Signing up for a service so its API can be judged, provisioning access, moving data so its shape can be seen. This is the one type that _does_ rather than decides, and it earns its place by unblocking a decision, not by delivering the destination. The agent drives it alone where it can (AFK); otherwise it hands the human a precise checklist (HITL). Resolved when the work is done; the answer records what was done and any resulting facts (credentials location, new URLs, row counts) later tickets depend on.
 
