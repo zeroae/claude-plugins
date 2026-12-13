@@ -10,6 +10,8 @@ If the user passes a ticket reference, fetch it (and its spec, if any) from the 
 
 Claim the ticket before any work: assign it to whoever drives the work (you, as the tracker doc's assign operation does it). If someone else is already assigned, the ticket is taken: stop and tell the user.
 
+When the ticket's spec names a `Branch:`, build on that branch and push it when done.
+
 When the ticket or its spec names a prototype's branch, read the branch before writing code (`git fetch`, then `git diff <default branch>...<prototype branch>`). Build the parts to keep as the prototype settled them, rewritten properly for production, and leave its scaffolding behind. Building a part to keep differently is a decision the spec did not make: ask, as below.
 
 Call the Skill tool with "tdd" where possible, at pre-agreed seams.

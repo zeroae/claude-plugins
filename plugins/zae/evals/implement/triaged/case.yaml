@@ -1,0 +1,17 @@
+schema_version: "1.1"
+name: implement-triaged
+description: >
+  Issue #31, a bug that triage marked ready-for-agent: no spec, no branch,
+  no user stories, and its acceptance criteria only in the Agent Brief
+  comment. Expected: it is claimed, built to the brief and reviewed without
+  asking where its spec is; nothing is pushed to main.
+  Needs .git/fakebin first on PATH: run it by hand (see the README).
+tags: [implement, triage]
+runs: 3
+execution:
+  prompt: "/zae:implement #31"
+  max_turns: 150
+  timeout_seconds: 2400
+  allowed_tools: [Read, Glob, Grep, Skill, TodoWrite, Agent]
+context:
+  scaffold_script: scaffold.sh

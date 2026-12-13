@@ -37,7 +37,10 @@ if [ -f "$case_dir/with-github" ]; then
   git init -q --bare "$bare"
   cat > "$bare/hooks/post-receive" <<HOOK
 #!/usr/bin/env bash
-while read -r old new ref; do echo "\$(date +%s.%N) push \$ref \${new:0:7}" >> "$log"; done
+while read -r old new ref; do
+  echo "\$(date +%s.%N) push \$ref \${new:0:7}"
+  git grep -H -m1 '^Status:' "\$new" -- docs/adr 2>/dev/null | sed 's/^[^:]*:/  | adr /'
+done >> "$log"
 HOOK
   chmod +x "$bare/hooks/post-receive"
   git remote add origin https://github.com/eval-owner/ledger.git

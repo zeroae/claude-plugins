@@ -54,7 +54,7 @@ Check with the user, in one question, that the seams and the cut match their exp
 
 One or two sentences: what a user can do once this unit is merged that they could not before. Then "Builds on: <earlier units>", or "Builds on: nothing" for the first.
 
-The first unit only, when planning left its proposals on a branch: "Branch: `<branch>`, draft pull request #<n>". Its build goes on that branch.
+The first unit only, when planning left its proposals on a branch: "Branch: `<branch>`, draft pull request #<n>". Its build goes on that branch. Later units get their `Branch:` line when `implement-spec` starts them.
 
 ## Decisions it puts into practice
 

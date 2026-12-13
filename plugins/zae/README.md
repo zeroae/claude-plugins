@@ -34,14 +34,14 @@ Every skill is pinned, unchanged, unless the table says it is a fork.
 | Plan | `wayfinder` | Chart a large, foggy effort as a map of decision tickets, in a milestone opened first; the map is assigned to whoever drives it, and its glossary terms, ADRs and research notes wait on an exploration branch with a draft pull request | [mattpocock/skills](https://github.com/mattpocock/skills), forked |
 | Plan | `grill-with-docs` | Sharpen an idea by interview, against the glossary and ADRs; for new work, the docs wait on a branch with a draft pull request, in a milestone opened first | [mattpocock/skills](https://github.com/mattpocock/skills), forked |
 | Plan | `grilling` | The interview itself | [mattpocock/skills](https://github.com/mattpocock/skills) |
-| Plan | `domain-modeling` | The glossary and ADRs; ADRs are named by their effort's milestone (`0007-002-slug.md`) and marked Proposed until built | [mattpocock/skills](https://github.com/mattpocock/skills), forked |
+| Plan | `domain-modeling` | The glossary and ADRs; ADRs are named by their effort's milestone (`0007-002-slug.md`) and marked Proposed until built, and deleted when their work is dropped | [mattpocock/skills](https://github.com/mattpocock/skills), forked |
 | Plan | `prototype` | Throwaway code that answers one design question; while planning, it goes on its own `prototype/` branch, with a verdict naming the parts to keep | [mattpocock/skills](https://github.com/mattpocock/skills), forked |
 | Plan | `research` | Read primary sources into a cited note | [mattpocock/skills](https://github.com/mattpocock/skills) |
 | Plan | `to-spec` | Turn the conversation or a finished map into specs, one per deliverable unit (a thin slice that merges on its own), in the effort's milestone, covering only what the code does not already do; the first unit takes planning's branch and draft pull request, and each spec lists the ADRs and prototypes it puts into practice | [mattpocock/skills](https://github.com/mattpocock/skills), forked |
 | Plan | `to-tickets` | Split a spec into the smallest set of tickets, with blocking links, each naming the modules it changes and any prototype it builds on; what the code already does gets no ticket | [mattpocock/skills](https://github.com/mattpocock/skills), forked |
 | Plan | `triage` | Sort incoming issues | [mattpocock/skills](https://github.com/mattpocock/skills) |
-| Build | `implement` | One ticket to a pull request; builds what a named prototype settled; unplanned work is built, ticketed or asked about; claims its tickets by assigning them | [mattpocock/skills](https://github.com/mattpocock/skills), forked |
-| Build | `implement-spec` | A spec's tickets to one pull request, on the branch the spec names or a new one, opened as a draft after the first ticket and pushed as each lands; builds what a named prototype settled; unplanned work is built, ticketed or asked about; claims its tickets by assigning them | [mattpocock/skills](https://github.com/mattpocock/skills), forked |
+| Build | `implement` | One ticket, built and reviewed on the branch its spec names, or on the current branch when it has no spec (a triaged issue, say); `implement-spec` finishes the spec. Builds what a named prototype settled; unplanned work is built, ticketed or asked about; claims its tickets by assigning them | [mattpocock/skills](https://github.com/mattpocock/skills), forked |
+| Build | `implement-spec` | A spec's tickets to one pull request, on the branch the spec names or a new one, opened as a draft after the first ticket and pushed as each lands; skips tickets that already landed, then accepts the spec's ADRs, reviews the whole branch and marks it ready; builds what a named prototype settled; unplanned work is built, ticketed or asked about; claims its tickets by assigning them | [mattpocock/skills](https://github.com/mattpocock/skills), forked |
 | Build | `tdd` | Red, green, one slice at a time | [mattpocock/skills](https://github.com/mattpocock/skills) |
 | Build | `diagnosing-bugs` | A hard bug, with a tight feedback loop first | [mattpocock/skills](https://github.com/mattpocock/skills) |
 | Build | `codebase-design` | The deep-module vocabulary | [mattpocock/skills](https://github.com/mattpocock/skills) |
@@ -169,7 +169,8 @@ and check the graders against the result.
 A case with a `with-github` file gets a stand-in GitHub from the scaffold: an
 `origin` whose github.com URL git rewrites to a local bare repo, and a fake
 `gh` in `.git/fakebin` (`evals/_fixtures/fake-gh`). Pushes and `gh` calls
-land, in order, in `.git/github.log`, with the text of any `--body-file`. The
+land, in order, in `.git/github.log`, with the text of any `--body-file` and
+each pushed ADR's `Status:`. The
 fake numbers new issues from 100 and milestones from 1, and serves
 `gh issue view <n>` from the case's `fakegh/issue-<n>.json`. A case with a
 `branch/` folder also gets branch `work`, with that folder committed on top

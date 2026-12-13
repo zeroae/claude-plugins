@@ -1,0 +1,20 @@
+{
+  "id": 900020,
+  "number": 20,
+  "title": "Report totals in the account currency",
+  "body": "## Delivers\n\n`ledger report --rates FILE` totals in the account currency. Builds on: nothing.\n\n## Decisions it puts into practice\n\n- ADR `0003-001-rates-come-from-a-file.md`\n- Term: account currency\n",
+  "state": "CLOSED",
+  "labels": [
+    {
+      "name": "triage:ready-for-agent"
+    }
+  ],
+  "assignees": [],
+  "comments": [],
+  "milestone": {
+    "number": 3,
+    "title": "Multi-currency bookkeeping",
+    "state": "open"
+  },
+  "url": "https://github.com/eval-owner/ledger/issues/20"
+}

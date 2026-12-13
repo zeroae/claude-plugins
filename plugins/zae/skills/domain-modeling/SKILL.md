@@ -1,6 +1,6 @@
 ---
 name: domain-modeling
-description: Build and sharpen a project's domain model. Use when discussing codebase terminology, writing or editing a GLOSSARY.md, or recording or editing an ADR.
+description: Build and sharpen a project's domain model. Use when discussing codebase terminology, writing or editing a GLOSSARY.md, recording or editing an ADR, or when planned work (a spec, a deliverable unit) is dropped before it is built.
 ---
 
 # Domain Modeling
@@ -72,3 +72,13 @@ Only offer to create an ADR when all three are true:
 3. **The result of a real trade-off**: there were genuine alternatives and you picked one for specific reasons
 
 If any of the three is missing, skip the ADR. Use the format in [ADR-FORMAT.md](./ADR-FORMAT.md): an ADR is named by its effort's milestone (`<milestone>-<nnn>-<slug>.md`, with a slug of about six words and a short title, however long the names around it) and carries a `Status:` line, Proposed while the work it is for is unbuilt.
+
+## When planned work is dropped
+
+A spec dropped before it is built leaves its proposals behind: the ADRs and glossary terms under its "Decisions it puts into practice". `docs/adr/` and the glossary hold only what the code bears out or is about to, so they go:
+
+1. **Sort each one.** When another spec still to be built relies on it, move its line to that spec and keep the file. Otherwise delete the ADR and remove the term. Leave anything the spec does not list.
+2. **Find where they are.**
+   - **On the default branch** (an earlier unit brought them in): make the deletions on a branch of their own and open one small pull request with nothing else in it. Its body gives the reason the work was dropped.
+   - **Only on the spec's own branch** (the first unit, not merged yet): that branch also carries the later units' proposals. Commit the deletions there, then hand the branch on to the next unit: move the `Branch:` line to that unit's spec, and retitle the draft pull request and its closing references for it. When no unit is left, close the draft pull request unmerged.
+3. **Close the spec** as not planned, and its unbuilt tickets with it. The closing comment gives the reason, and any part of a deleted ADR worth keeping. Say which specs it was blocking.

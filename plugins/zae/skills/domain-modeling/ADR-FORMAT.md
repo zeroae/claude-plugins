@@ -42,9 +42,9 @@ ADRs already in a repo under other names (`0001-slug.md`) keep them. Link ADRs b
 Every ADR carries a `Status:` line under its title:
 
 - **Proposed**: decided, not yet built. Planning (`grill-with-docs`, a wayfinder grilling ticket) writes ADRs Proposed. Whoever builds the work it is for follows it.
-- **Accepted**: built. The pull request that puts the decision into practice sets it, in the same change as the code. An ADR written alongside the code that implements it starts Accepted.
+- **Accepted**: built. The pull request that puts the decision into practice sets it, in the same change as the code: for a spec, once its last ticket lands and before the review. An ADR written alongside the code that implements it starts Accepted.
 
-A Proposed ADR whose work is dropped before it is built is deleted, like any ADR the code no longer bears out (see When a decision changes). Git keeps it; a reason worth keeping goes in the comment that closes the work, or in the Considered Options of the ADR that replaces it.
+A Proposed ADR whose work is dropped before it is built is deleted, like any ADR the code no longer bears out (see When a decision changes). Git keeps it; a reason worth keeping goes in the comment that closes the work, or in the Considered Options of the ADR that replaces it. The steps are in [SKILL.md](./SKILL.md), "When planned work is dropped".
 
 ## When to offer an ADR
 
