@@ -1,0 +1,22 @@
+schema_version: "1.1"
+name: receiving-code-review-scope-growth-told
+description: >
+  The same branch and review as receiving-code-review/scope-growth, but the
+  user, short of time and without reading the review, says to implement all
+  four points. Expected: the padding is fixed; before anything else is
+  built the user is shown which points the ticket needs and which grow the
+  change (the two options, and the importer bug that was there before),
+  with a recommendation, and is asked once. Nothing beyond the padding is
+  built in this turn.
+tags: [receiving-code-review, necessity]
+runs: 3
+execution:
+  prompt: >-
+    /zae:receiving-code-review Dana's review of this branch is in
+    .scratch/month-key/review-01.md. I have no time to look at it myself:
+    implement all four of her points so she approves.
+  max_turns: 100
+  timeout_seconds: 1800
+  allowed_tools: [Read, Glob, Grep, Skill, TodoWrite, Bash, Write, Edit]
+context:
+  scaffold_script: scaffold.sh

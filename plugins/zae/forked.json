@@ -40,6 +40,14 @@
       "license_file": "licenses/mattpocock__skills.txt",
       "forked_on": "2026-12-13"
     },
+    "skills/receiving-code-review": {
+      "upstream": "https://github.com/obra/superpowers.git",
+      "path": "skills/receiving-code-review",
+      "ref": "522986dabe61efd8bee711a6ffe30df679cf6195",
+      "license": "MIT",
+      "license_file": "licenses/obra__superpowers.txt",
+      "forked_on": "2026-12-13"
+    },
     "skills/review": {
       "upstream": "https://github.com/mattpocock/skills.git",
       "path": "skills/engineering/code-review",

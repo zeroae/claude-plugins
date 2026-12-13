@@ -97,6 +97,16 @@ IF reviewer suggests "implementing properly":
 
 **your human partner's rule:** "You and reviewer both report to me. If we don't need this feature, don't add it."
 
+## Scope Check: Does the Change Need It?
+
+A review can ask for more than the change set out to do, and doing all of it is how a small change grows. Before implementing, sort each finding against the ticket, or against what your human partner asked for when there is no ticket:
+
+- **The change needs it**: a bug in the lines this change wrote, an acceptance criterion not met, a documented standard broken, or a guard against lost or wrong data or a security hole in those lines. Fix it.
+- **It was there before**: a real bug in code this change did not write. It gets its own ticket, and is not fixed here.
+- **It is more than the ticket asks**: a new option, a wider feature, "while you are in here". It is not built here. Reply with what the ticket asks for, and offer a ticket.
+
+This holds when your human partner says to do everything the reviewer asked. They may not have read the review, or seen that it grows the work. Fix what the change needs, then show them the sort and ask once before building the rest: what each item would add to this change, and what you recommend. It is their call, made knowing the cost. When they have seen the sort and still want it all, build it.
+
 ## Implementation Order
 
 ```

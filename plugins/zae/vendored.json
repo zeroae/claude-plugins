@@ -90,17 +90,6 @@
       "content_sha256": "3d262b4073dcd6cc5a64243feddd4a4b503bd6ab928d57537e67fbc70b69f9f8",
       "needs_review": []
     },
-    "skills/receiving-code-review": {
-      "upstream": "https://github.com/obra/superpowers.git",
-      "path": "skills/receiving-code-review",
-      "ref": "522986dabe61efd8bee711a6ffe30df679cf6195",
-      "object": "b5e154fc3ec7a6a0b1e710eebacc2168620cc428",
-      "license": "MIT",
-      "license_file": "licenses/obra__superpowers.txt",
-      "vendored_on": "2026-12-12",
-      "content_sha256": "42ee166fe974fc7ee1b3cb94de6058018f354d9604404cd23510f755f3564f16",
-      "needs_review": []
-    },
     "skills/research": {
       "upstream": "https://github.com/mattpocock/skills.git",
       "path": "skills/engineering/research",

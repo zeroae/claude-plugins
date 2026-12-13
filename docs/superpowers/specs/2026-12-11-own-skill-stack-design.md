@@ -107,7 +107,7 @@ Every skill starts as a pinned copy of its upstream, and becomes a fork when it 
 | Build | `codebase-design` | Matt | none planned | |
 | Review | `code-review` (renamed `review` when it becomes a fork) | Matt | sized review | foresight |
 | Review | `council` | tstack | Three Claude reviewers when other providers cannot be reached | |
-| Review | `receiving-code-review` | superpowers | Outcomes reduced to fixed / pushed back / ticketed | foresight |
+| Review | `receiving-code-review` | superpowers | Outcomes reduced to fixed / pushed back / ticketed (not built yet). Built: a scope check, so a review that asks for more than the ticket does not grow the change unseen, even when the user says to do all of it *(owner's call: a busy person satisfies the review by default)* | foresight |
 | Ship | `pr` | Matt | A short body, problem first | tstack `file-pr` |
 | Ship | `babysit-pr` | tstack | none planned | |
 | Ship | `full-send` | tstack | Uses `zae`'s own `review` and `pr` in place of `sol-loop` and `file-pr` | |
