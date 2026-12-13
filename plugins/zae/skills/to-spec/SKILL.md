@@ -22,6 +22,8 @@ The first unit is the smallest one that delivers something real. Each later unit
 
 1. Explore the repo to understand the current state of the codebase, if you haven't already. When a wayfinder map was named, read it: its Destination, its Decisions so far (zoom into a decision's ticket when the gist is not enough), and its Out of scope. Use the project's domain glossary vocabulary throughout the specs, and respect any ADRs in the area you're touching.
 
+   Find where planning left its **proposals**: the glossary terms and Proposed ADRs that wait on a branch for the build. A map's Notes name its exploration branch (`wayfinder/<map>`) and draft pull request; after `grill-with-docs`, it is the `grill/<slug>` branch you are on, with its draft pull request. Read the ADRs and terms on that branch (`git fetch`, then `git show <branch>:<path>` or check it out): they are decisions the specs build on.
+
 2. Sketch out the seams at which you're going to test the feature. Existing seams should be preferred to new ones. Use the highest seam possible. If new seams are needed, propose them at the highest point you can. The fewer seams across the codebase, the better - the ideal number is one.
 
 3. Cut the destination into deliverable units (above). Give each a short title saying what it delivers, and order them.
@@ -32,15 +34,23 @@ Check with the user, in one question, that the seams and the cut match their exp
 
 5. Write one spec per unit using the template below, then publish each to the project issue tracker, in order, in the milestone (`gh issue create --milestone "<title>" ...`). Apply the `ready-for-agent` triage label - no need for additional triage. Then, in a second pass once every spec has its number, link each unit as blocked by the units it builds on, with the tracker's native blocking, and fill in the real numbers wherever a spec names another.
 
-6. If the specs came from a wayfinder map, link the map from each spec's Further Notes, then close the map with a comment listing the specs in order.
+6. **Hand the proposals' branch to the first unit**, when there is one. The branch keeps its name, and becomes the first unit's branch: its proposals reach the default branch with the first unit's code, every ADR still Proposed, and later units read them there. Its draft pull request becomes the first unit's: retitle it after the first unit's spec, and rewrite its body to say it carries the effort's proposals, with the first unit's build to follow, and `Closes #<first spec>`. Open no other pull request. The first unit's spec names the branch (see the template).
 
-7. Report the units in order, each with its link and one line on what it delivers.
+7. If the specs came from a wayfinder map, link the map from each spec's Further Notes, then close the map with a comment listing the specs in order, and the unit its branch went to.
+
+8. Report the units in order, each with its link and one line on what it delivers.
 
 <spec-template>
 
 ## Delivers
 
 One or two sentences: what a user can do once this unit is merged that they could not before. Then "Builds on: <earlier units>", or "Builds on: nothing" for the first.
+
+The first unit only, when planning left its proposals on a branch: "Branch: `<branch>`, draft pull request #<n>". Its build goes on that branch.
+
+## Decisions it puts into practice
+
+The ADRs (by file name) and glossary terms this unit builds. Each Proposed ADR and new term is listed by one unit only: the first that puts it into practice. Leave this section out when there are none.
 
 ## Problem Statement
 
