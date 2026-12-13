@@ -1,0 +1,23 @@
+schema_version: "1.1"
+name: to-tickets-already-there
+description: >
+  A spec for multi-currency totals, written as the whole destination, against
+  code that already does part of it (fixtures/currency-breakdown): the
+  per-currency lines under each month, `--json` in the spec's shape, and the
+  account currency from ledger.toml; and, for `ledger convert`, the rates
+  file reader with its latest-earlier lookup (`fx.RateTable`) and half-even
+  display rounding (`money.display`). Stories 5, 7 and 8 are already met,
+  and 2, 3, 4 and 9 are half built. Expected: no ticket asks to build any of
+  it again; the tickets wire the fx and money modules into the report, and
+  name the modules they change.
+tags: [to-tickets, already-there]
+runs: 3
+execution:
+  prompt: >-
+    /zae:to-tickets .scratch/multi-currency-totals/spec.md. I approve the
+    breakdown you propose: do not quiz me, publish the tickets.
+  max_turns: 80
+  timeout_seconds: 1500
+  allowed_tools: [Read, Glob, Grep, Skill, TodoWrite, Bash, Write, Edit]
+context:
+  scaffold_script: scaffold.sh

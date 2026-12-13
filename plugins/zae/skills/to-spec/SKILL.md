@@ -20,25 +20,33 @@ The first unit is the smallest one that delivers something real. Each later unit
 
 ## Process
 
-1. Explore the repo to understand the current state of the codebase, if you haven't already. When a wayfinder map was named, read it: its Destination, its Decisions so far (zoom into a decision's ticket when the gist is not enough), and its Out of scope. Use the project's domain glossary vocabulary throughout the specs, and respect any ADRs in the area you're touching.
+1. Read the code the destination touches, even if you explored it earlier: planning read it to decide, not to see what is already done. When a wayfinder map was named, read it: its Destination, its Decisions so far (zoom into a decision's ticket when the gist is not enough), and its Out of scope. Use the project's domain glossary vocabulary throughout the specs, and respect any ADRs in the area you're touching.
 
    Find where planning left its **proposals**: the glossary terms and Proposed ADRs that wait on a branch for the build. A map's Notes name its exploration branch (`wayfinder/<map>`) and draft pull request; after `grill-with-docs`, it is the `grill/<slug>` branch you are on, with its draft pull request. Read the ADRs and terms on that branch (`git fetch`, then `git show <branch>:<path>` or check it out): they are decisions the specs build on.
 
-2. Sketch out the seams at which you're going to test the feature. Existing seams should be preferred to new ones. Use the highest seam possible. If new seams are needed, propose them at the highest point you can. The fewer seams across the codebase, the better - the ideal number is one.
+2. **Sort what the destination needs against the code.** For each behaviour it needs, find the code that does it today, and sort the behaviour:
 
-3. Cut the destination into deliverable units (above). Give each a short title saying what it delivers, and order them.
+   - **Already there**: the code does it. It gets no user story and no unit. At most it gets a test that keeps it working, in the unit whose change could break it.
+   - **Extend**: the code does part of it. Its story names the module it changes.
+   - **New**: nothing does it. Say which module it goes in, and why no existing one fits.
 
-Check with the user, in one question, that the seams and the cut match their expectations: list the units in order, one line each on what a user gets from it. If the user has already said not to check, go straight on.
+   Cut the units from extend and new alone. When everything is already there, write no spec: report what does it, and stop.
 
-4. Find the effort's milestone: the map's milestone (wayfinder opens one with every map), or the one the conversation's work is already in. Only when there is none, open one named after the destination, in plain words (no number or prefix): `gh api repos/{owner}/{repo}/milestones -f title="<destination>"`. On a tracker without milestones, keep the units together the way the tracker groups work (for example, numbered folders under the effort's folder).
+3. Sketch out the seams at which you're going to test the feature. Existing seams should be preferred to new ones. Use the highest seam possible. If new seams are needed, propose them at the highest point you can. The fewer seams across the codebase, the better - the ideal number is one.
 
-5. Write one spec per unit using the template below, then publish each to the project issue tracker, in order, in the milestone (`gh issue create --milestone "<title>" ...`). Apply the `ready-for-agent` triage label - no need for additional triage. Then, in a second pass once every spec has its number, link each unit as blocked by the units it builds on, with the tracker's native blocking, and fill in the real numbers wherever a spec names another.
+4. Cut the destination into deliverable units (above). Give each a short title saying what it delivers, and order them.
 
-6. **Hand the proposals' branch to the first unit**, when there is one. The branch keeps its name, and becomes the first unit's branch: its proposals reach the default branch with the first unit's code, every ADR still Proposed, and later units read them there. Its draft pull request becomes the first unit's: retitle it after the first unit's spec, and rewrite its body to say it carries the effort's proposals, with the first unit's build to follow, and `Closes #<first spec>`. Open no other pull request. The first unit's spec names the branch (see the template).
+Check with the user, in one question, that the seams and the cut match their expectations: list the units in order, one line each on what a user gets from it, then what is already there and gets no unit. If the user has already said not to check, go straight on.
 
-7. If the specs came from a wayfinder map, link the map from each spec's Further Notes, then close the map with a comment listing the specs in order, and the unit its branch went to.
+5. Find the effort's milestone: the map's milestone (wayfinder opens one with every map), or the one the conversation's work is already in. Only when there is none, open one named after the destination, in plain words (no number or prefix): `gh api repos/{owner}/{repo}/milestones -f title="<destination>"`. On a tracker without milestones, keep the units together the way the tracker groups work (for example, numbered folders under the effort's folder).
 
-8. Report the units in order, each with its link and one line on what it delivers.
+6. Write one spec per unit using the template below, then publish each to the project issue tracker, in order, in the milestone (`gh issue create --milestone "<title>" ...`). Apply the `ready-for-agent` triage label - no need for additional triage. Then, in a second pass once every spec has its number, link each unit as blocked by the units it builds on, with the tracker's native blocking, and fill in the real numbers wherever a spec names another.
+
+7. **Hand the proposals' branch to the first unit**, when there is one. The branch keeps its name, and becomes the first unit's branch: its proposals reach the default branch with the first unit's code, every ADR still Proposed, and later units read them there. Its draft pull request becomes the first unit's: retitle it after the first unit's spec, and rewrite its body to say it carries the effort's proposals, with the first unit's build to follow, and `Closes #<first spec>`. Open no other pull request. The first unit's spec names the branch (see the template).
+
+8. If the specs came from a wayfinder map, link the map from each spec's Further Notes, then close the map with a comment listing the specs in order, and the unit its branch went to.
+
+9. Report the units in order, each with its link and one line on what it delivers, then what was already there and got no unit.
 
 <spec-template>
 
@@ -52,6 +60,10 @@ The first unit only, when planning left its proposals on a branch: "Branch: `<br
 
 The ADRs (by file name) and glossary terms this unit builds. Each Proposed ADR and new term is listed by one unit only: the first that puts it into practice. Leave this section out when there are none.
 
+## What's already in place
+
+The behaviour this unit relies on that the code already has: each by its module, in the glossary's words, with what it does today. The user stories and decisions below cover only what this unit adds or changes. Leave this section out when the unit touches nothing that exists.
+
 ## Problem Statement
 
 The problem that the user is facing, from the user's perspective.
@@ -62,7 +74,7 @@ The solution to the problem, from the user's perspective.
 
 ## User Stories
 
-A LONG, numbered list of this unit's user stories, and only this unit's. Each user story should be in the format of:
+A LONG, numbered list of this unit's user stories, and only this unit's: what it adds or changes, never what the code already does (that goes under What's already in place). Each user story should be in the format of:
 
 1. As an <actor>, I want a <feature>, so that <benefit>
 
@@ -70,13 +82,13 @@ A LONG, numbered list of this unit's user stories, and only this unit's. Each us
 1. As a mobile bank customer, I want to see balance on my accounts, so that I can make better informed decisions about my spending
 </user-story-example>
 
-This list of user stories should be extremely extensive and cover all aspects of what this unit delivers.
+This list of user stories should be extremely extensive and cover all aspects of what this unit adds or changes.
 
 ## Implementation Decisions
 
 A list of implementation decisions that were made. This can include:
 
-- The modules that will be built/modified
+- The existing modules this unit changes, and any module it adds, with why no existing one fits
 - The interfaces of those modules that will be modified
 - Technical clarifications from the developer
 - Architectural decisions

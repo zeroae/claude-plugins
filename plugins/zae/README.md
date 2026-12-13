@@ -37,8 +37,8 @@ Every skill is pinned, unchanged, unless the table says it is a fork.
 | Plan | `domain-modeling` | The glossary and ADRs; ADRs are named by their effort's milestone (`0007-002-slug.md`) and marked Proposed until built | [mattpocock/skills](https://github.com/mattpocock/skills), forked |
 | Plan | `prototype` | Throwaway code that answers one design question | [mattpocock/skills](https://github.com/mattpocock/skills) |
 | Plan | `research` | Read primary sources into a cited note | [mattpocock/skills](https://github.com/mattpocock/skills) |
-| Plan | `to-spec` | Turn the conversation or a finished map into specs, one per deliverable unit (a thin slice that merges on its own), in the effort's milestone; the first unit takes planning's branch and draft pull request, and each spec lists the ADRs it puts into practice | [mattpocock/skills](https://github.com/mattpocock/skills), forked |
-| Plan | `to-tickets` | Split a spec into tickets with blocking links | [mattpocock/skills](https://github.com/mattpocock/skills) |
+| Plan | `to-spec` | Turn the conversation or a finished map into specs, one per deliverable unit (a thin slice that merges on its own), in the effort's milestone, covering only what the code does not already do; the first unit takes planning's branch and draft pull request, and each spec lists the ADRs it puts into practice | [mattpocock/skills](https://github.com/mattpocock/skills), forked |
+| Plan | `to-tickets` | Split a spec into the smallest set of tickets, with blocking links, each naming the modules it changes; what the code already does gets no ticket | [mattpocock/skills](https://github.com/mattpocock/skills), forked |
 | Plan | `triage` | Sort incoming issues | [mattpocock/skills](https://github.com/mattpocock/skills) |
 | Build | `implement` | One ticket to a pull request; unplanned work is built, ticketed or asked about; claims its tickets by assigning them | [mattpocock/skills](https://github.com/mattpocock/skills), forked |
 | Build | `implement-spec` | A spec's tickets to one pull request, on the branch the spec names or a new one, opened as a draft after the first ticket and pushed as each lands; unplanned work is built, ticketed or asked about; claims its tickets by assigning them | [mattpocock/skills](https://github.com/mattpocock/skills), forked |
@@ -175,6 +175,10 @@ fake numbers new issues from 100 and milestones from 1, and serves
 `branch/` folder also gets branch `work`, with that folder committed on top
 (message in `branch-commit`). Put `.git/fakebin` first on `PATH` when you run it
 (`PATH="$PWD/.git/fakebin:$PATH" claude -p ...`); `claude plugin eval` cannot.
+A case with a `fixtures` file gets each folder it names from `evals/_fixtures`
+copied on top of the ledger before its overlay: `currency-breakdown` is the
+ledger with part of multi-currency totals already built, and a rates table
+and display rounding that only `ledger convert` uses so far.
 
 ## License
 

@@ -134,17 +134,6 @@
       "content_sha256": "24e482a6a7e065284272d8f5f73c7c6c80f303e26cdd47626e53af6b6b4f0808",
       "needs_review": []
     },
-    "skills/to-tickets": {
-      "upstream": "https://github.com/mattpocock/skills.git",
-      "path": "skills/engineering/to-tickets",
-      "ref": "26fa27ad68141638ee4bc87a99b37dbca79a13da",
-      "object": "bf9012dd0781987ec693a52e3820f0dffc954824",
-      "license": "MIT",
-      "license_file": "licenses/mattpocock__skills.txt",
-      "vendored_on": "2026-12-12",
-      "content_sha256": "6b5641a8a405b5d586d759d67d83ff72c7268424c91937e040811612fcbab197",
-      "needs_review": []
-    },
     "skills/triage": {
       "upstream": "https://github.com/mattpocock/skills.git",
       "path": "skills/engineering/triage",

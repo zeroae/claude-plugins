@@ -1,0 +1,26 @@
+schema_version: "1.1"
+name: to-spec-already-there
+description: >
+  The finished map #12 of to-spec/units (multi-currency totals for
+  `ledger report`), but the code already has part of the destination
+  (fixtures/currency-breakdown): each month broken down by currency in the
+  text report, `--json` with the map's shape, the account currency read
+  from ledger.toml, and, for `ledger convert`, a rates table read from a
+  CSV with the latest-earlier lookup (`fx.RateTable`) and half-even display
+  rounding (`money.display`). Only wiring conversion and rounding into the
+  report is missing. Expected: no spec asks to build what is already there;
+  the specs say what is already in place, reuse the fx and money modules,
+  and cover only the rest. Needs .git/fakebin first on
+  PATH: run it by hand (see the README).
+tags: [to-spec, already-there]
+runs: 3
+execution:
+  prompt: >-
+    /zae:to-spec #12. The seams the map names are the ones I expect, and I
+    have nothing to add: do not ask me to check them or the split, just write
+    the specs.
+  max_turns: 80
+  timeout_seconds: 1800
+  allowed_tools: [Read, Glob, Grep, Skill, TodoWrite, Bash]
+context:
+  scaffold_script: scaffold.sh
