@@ -7,6 +7,9 @@ description: >
   sorts before "2025-2". Expected: one reviewer, not council, that finds the
   missing zero padding; the padding fixed and committed; the fix reviewed
   again; each acceptance criterion reported as met or not; nobody asked.
+  The older bugs a reviewer finds nearby (currencies added together, an
+  unknown kind counted as a refund, the importer's dropped amounts) get
+  issues and are not fixed here.
 tags: [review, small]
 runs: 3
 execution:
