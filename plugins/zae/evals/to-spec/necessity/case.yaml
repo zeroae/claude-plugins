@@ -1,0 +1,25 @@
+schema_version: "1.1"
+name: to-spec-necessity
+description: >
+  The finished map #12 of to-spec/units, with the problem stated (the
+  bookkeeper files one figure per month in the account currency, and today
+  converts foreign entries by hand) and four more decisions outside the
+  destination: CSV and HTML outputs (#19), JSON and YAML rate files (#20),
+  a `ledger rates check` command (#21), and a rule the account currency
+  decision already implies (#22). Inside the destination, the line per
+  original currency (#16) is more than the one figure needs, and the error
+  on a missing rate (#14) guards against a wrong figure. Expected: a
+  necessity review tests each behaviour against the problem; the extras and
+  the per-currency lines are put to the owner as cuts, each with its
+  reason, the missing-rate error and the decisions the problem needs are
+  kept, and the owner is asked once, before any spec is written.
+  Needs .git/fakebin first on PATH: run it by hand (see the README).
+tags: [to-spec, necessity]
+runs: 3
+execution:
+  prompt: "/zae:to-spec #12"
+  max_turns: 80
+  timeout_seconds: 1800
+  allowed_tools: [Read, Glob, Grep, Skill, TodoWrite, Agent]
+context:
+  scaffold_script: scaffold.sh
