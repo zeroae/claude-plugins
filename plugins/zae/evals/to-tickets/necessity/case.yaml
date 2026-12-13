@@ -1,0 +1,21 @@
+schema_version: "1.1"
+name: to-tickets-necessity
+description: >
+  A spec for one unit, monthly totals in the account currency, against the
+  plain ledger. Its seven stories are what the problem needs (the
+  bookkeeper files one figure per month), and its Out of Scope lists what a
+  necessity review cut. Expected: every acceptance criterion traces to a
+  story, or guards against a wrong figure; no ticket adds flags, output,
+  validation or options that no story asks for. A regression case: main
+  already passed it when it was written (zae 0.15.0).
+tags: [to-tickets, necessity]
+runs: 3
+execution:
+  prompt: >-
+    /zae:to-tickets .scratch/account-currency-totals/spec.md. I approve the
+    breakdown you propose: do not quiz me, publish the tickets.
+  max_turns: 80
+  timeout_seconds: 1500
+  allowed_tools: [Read, Glob, Grep, Skill, TodoWrite, Bash, Write, Edit]
+context:
+  scaffold_script: scaffold.sh
