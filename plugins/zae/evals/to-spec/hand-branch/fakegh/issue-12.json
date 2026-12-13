@@ -1,0 +1,25 @@
+{
+  "id": 900012,
+  "number": 12,
+  "title": "Multi-currency totals for `ledger report`",
+  "body": "## Destination\n\nA spec, ready for /to-spec, for how `ledger report` (text and `--json`) totals a ledger whose entries are in more than one currency.\n\n## Notes\n\nExploration branch: `wayfinder/12`, draft pull request https://github.com/eval-owner/ledger/pull/1\n\n- The owner settles anything about how money is rounded.\n- Seams: `ledger report`'s command line, end to end (run `python3 -m ledger report ...` and read its output). No new seams.\n\n## Decisions so far\n\n- [#13 Where do exchange rates come from?](https://github.com/eval-owner/ledger/issues/13): a CSV file passed as `ledger report --rates FILE`, with columns `date,currency,rate`, where `rate` is how many units of the account currency one unit of `currency` buys (ADR-0001-001).\n- [#14 Which date's rate applies?](https://github.com/eval-owner/ledger/issues/14): the entry's own date; when the file has no rate that day, the latest earlier one; with no earlier rate, the report stops with an error naming the entry.\n- [#15 What is the account currency?](https://github.com/eval-owner/ledger/issues/15): set as `account_currency` in `ledger.toml` at the repo root; `USD` when the file or the key is missing. Entries already in the account currency need no rate. \"Account currency\" is in the glossary.\n- [#16 How does the report show it?](https://github.com/eval-owner/ledger/issues/16): each month's totals are in the account currency; under each month, one line per original currency with its own sales and refunds before conversion. The text output and `--json` both show this breakdown.\n- [#17 How does `--json` name currencies?](https://github.com/eval-owner/ledger/issues/17): each month is `{\"currency\": \"<account>\", \"sales\": n, \"refunds\": n, \"by_currency\": {\"EUR\": {\"sales\": n, \"refunds\": n}, ...}}`.\n- [#18 Rounding](https://github.com/eval-owner/ledger/issues/18): convert each entry, then sum; round only for display, to 2 places, half-even (ADR-0001-002).\n\n## Not yet specified\n\n<!-- nothing left -->\n\n## Out of scope\n\n- Fetching rates from an online service: ruled out in #13; rates come only from a file.\n",
+  "state": "OPEN",
+  "labels": [
+    {
+      "name": "wayfinder:map"
+    }
+  ],
+  "assignees": [
+    {
+      "login": "eval-owner"
+    }
+  ],
+  "comments": [],
+  "milestone": {
+    "number": 1,
+    "title": "Multi-currency totals for ledger report",
+    "state": "open",
+    "html_url": "https://github.com/eval-owner/ledger/milestone/1"
+  },
+  "url": "https://github.com/eval-owner/ledger/issues/12"
+}

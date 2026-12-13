@@ -24,7 +24,7 @@ Communication to and from subagents should be sparse. Communicate primarily thro
 
 2. (optional) Use an **exploration subagent** to conduct any exploration required by the tickets - relevant codebase files or external documentation. Ensure the exploration subagent can save files - it should save its markdown notes in a directory outside the repo, accessible by all future subagents. This lets **implementer subagents** focus on implementation rather than exploration.
 
-3. Assign the spec to whoever drives the work (you, as the tracker doc's assign operation does it), and create the integration branch.
+3. Assign the spec to whoever drives the work (you, as the tracker doc's assign operation does it). When the spec names a branch ("Branch: ..."), that is the integration branch: `to-spec` handed it on with the effort's proposals (glossary terms, Proposed ADRs) and its draft pull request. Fetch it and build on it. Otherwise create the integration branch.
 
 4. Claim each ticket before its implementer starts: assign it to whoever drives the work. A ticket someone else is assigned to is taken: leave it, and say so in your report. Use a fresh **implementer subagent** for each ticket, each in its own worktree on its own branch. Each implementer subagent:
    - confirms its worktree is based on the integration branch before starting, and resets onto it if not;
@@ -48,7 +48,7 @@ Communication to and from subagents should be sparse. Communicate primarily thro
 
 When the repo has a GitHub remote (`gh repo view` answers), the spec's progress shows as a draft pull request, whatever the issue tracker is:
 
-- **After the first ticket is merged** into the integration branch, push it and open a draft pull request into the default branch, assigned to whoever drives the work (`gh pr create --draft --assignee @me`). Its title names the spec; its body lists the spec's tickets as a checklist, with the merged one ticked, and closing references to the spec and tickets when they are GitHub issues. Request no reviewers.
+- **After the first ticket is merged** into the integration branch, push it. When the spec named its branch, the branch's draft pull request already exists: open no other, and give it the title and body described next, keeping its closing references. Otherwise open a draft pull request into the default branch, assigned to whoever drives the work (`gh pr create --draft --assignee @me`). Its title names the spec; its body lists the spec's tickets as a checklist, with the merged one ticked, and closing references to the spec and tickets when they are GitHub issues. Request no reviewers.
 - **After each later merge**, push the integration branch and tick that ticket in the body.
 - **Red checks do not stop the run.** CI runs on every push; keep building the frontier. The checks are looked at once every ticket is in (steps 7 and 8).
 

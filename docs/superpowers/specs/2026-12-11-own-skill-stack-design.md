@@ -97,11 +97,11 @@ Every skill starts as a pinned copy of its upstream, and becomes a fork when it 
 | Plan | `domain-modeling` | Matt | ADRs named by milestone, with a Proposed/Accepted status | |
 | Plan | `prototype` | Matt | none planned | |
 | Plan | `research` | Matt | none planned | |
-| Plan | `to-spec` | Matt | One spec per deliverable unit, in the effort's milestone | foresight |
+| Plan | `to-spec` | Matt | One spec per deliverable unit, in the effort's milestone; the first unit takes planning's branch; specs list the ADRs they put into practice | foresight |
 | Plan | `to-tickets` | Matt | none planned (the hook provides the tracker) | foresight |
 | Plan | `triage` | Matt | sorts new issues, including those the discovery rule opens, into the right milestone and spec | foresight |
 | Build | `implement` | Matt | The discovery rule; sized review; writes the proposed glossary and ADR changes | foresight |
-| Build | `implement-spec` | Matt | the discovery rule; one spec per run | foresight |
+| Build | `implement-spec` | Matt | the discovery rule; one spec per run; builds on the branch a spec names | foresight |
 | Build | `tdd` | Matt | none planned | foresight |
 | Build | `diagnosing-bugs` | Matt | none planned | |
 | Build | `codebase-design` | Matt | none planned | |
@@ -157,7 +157,7 @@ In `zae`, proposals live on a branch, and only reach the main branch with the co
 
 - **The exploration branch.** When wayfinder charts a map, it opens `wayfinder/<map>` and a draft pull request from it, assigned to whoever drives the map. Grilling tickets commit their glossary terms and ADRs there, and research tickets their notes; each ticket's answer links its commit. `grill-with-docs` about new work does the same on a `grill/<slug>` branch; about what the code already does, it writes as before. Prototypes stay throwaway.
 - **Status.** Every ADR carries `Status: Proposed` or `Accepted`. Planning writes them Proposed.
-- **The branch becomes the first unit's.** `to-spec` hands the exploration branch and its draft pull request to the first deliverable unit, so every proposal lands on the main branch with unit 1, still Proposed. Later units read them there.
+- **The branch becomes the first unit's.** `to-spec` hands the exploration branch and its draft pull request to the first deliverable unit, so every proposal lands on the main branch with unit 1, still Proposed. Later units read them there. The first unit's spec names the branch (`Branch:`), and `implement-spec` builds on it and reuses its draft pull request. Each spec lists the ADRs and terms it puts into practice, each under the first unit that does.
 - **Each unit accepts its own.** A unit's spec lists the ADRs it puts into practice, and its pull request flips them to Accepted before it is marked ready. `close-spec` checks that they were.
 - **A dropped unit** gets one small pull request that deletes its ADRs and removes its glossary terms. This follows Matt's rule that `docs/adr/` holds only live decisions: an ADR the code no longer bears out is deleted, git keeps it, and a reason worth keeping goes in the closing comment or in the Considered Options of the ADR that replaces it. *(Owner's call.)* A map dropped before `to-spec` closes its exploration pull request unmerged, and nothing reaches the main branch.
 
