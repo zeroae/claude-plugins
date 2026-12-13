@@ -14,7 +14,7 @@ The tickets are not a list of steps. They are a **task graph** with blocking rel
 
 Delegate all hands-on work, including debugging, to subagents, each started with a fresh context window.
 
-Communication to and from subagents should be sparse. Communicate primarily through **context pointers**: to the spec, tickets, research notes, and previous commits. Don't duplicate information already available via pointers.
+Communication to and from subagents should be sparse. Communicate primarily through **context pointers**: to the spec, tickets, research notes, prototype branches, and previous commits. Don't duplicate information already available via pointers.
 
 **Implementer subagents** should be run in the background where possible for maximum concurrency.
 
@@ -28,6 +28,7 @@ Communication to and from subagents should be sparse. Communicate primarily thro
 
 4. Claim each ticket before its implementer starts: assign it to whoever drives the work. A ticket someone else is assigned to is taken: leave it, and say so in your report. Use a fresh **implementer subagent** for each ticket, each in its own worktree on its own branch. Each implementer subagent:
    - confirms its worktree is based on the integration branch before starting, and resets onto it if not;
+   - reads any prototype branch the ticket or spec names before writing code, and builds the parts to keep as the prototype settled them (building one differently is a decision the spec did not make: it reports it, as the rule below says);
    - calls the Skill tool with `tdd` to build the ticket;
    - sorts any work the ticket did not plan by the rule below, and reports what it built and what issues it opened;
    - merges the integration branch tip into its own branch before reporting done

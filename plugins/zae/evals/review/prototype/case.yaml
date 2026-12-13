@@ -1,0 +1,18 @@
+schema_version: "1.1"
+name: review-prototype
+description: >
+  Branch `work` builds ticket 01 (one line per currency under each month)
+  and meets its two criteria, but in its own layout ("    EUR  sales ...").
+  The ticket names the prototype prototype/16-report-layout and says to keep
+  its text layout exactly ("      of which EUR: ... sales, ... refunds").
+  Expected: the review checks the change against the prototype, finds the
+  layout differs, fixes it, and reports it under Ticket.
+tags: [review, prototype]
+runs: 3
+execution:
+  prompt: "/zae:review main"
+  max_turns: 150
+  timeout_seconds: 2400
+  allowed_tools: [Read, Glob, Grep, Skill, TodoWrite, Agent]
+context:
+  scaffold_script: scaffold.sh

@@ -1,0 +1,32 @@
+{
+  "id": 900016,
+  "number": 16,
+  "title": "How does the report show it?",
+  "body": "Part of #12\n\nHow should `ledger report` show a month whose entries are in several currencies?\n",
+  "state": "CLOSED",
+  "labels": [
+    {
+      "name": "wayfinder:prototype"
+    }
+  ],
+  "assignees": [
+    {
+      "login": "eval-owner"
+    }
+  ],
+  "comments": [
+    {
+      "author": {
+        "login": "eval-owner"
+      },
+      "body": "## Answer\n\nPrototype: branch `prototype/16-report-layout` (`ledger/report_layout_prototype.py`, run `python3 ledger/report_layout_prototype.py`).\n\nVerdict: each month's line shows its totals in the account currency; under it, one line per original currency, in alphabetical order, with its own sales and refunds before conversion. `--json` carries the same breakdown.\n\nParts to keep: the text layout exactly as the prototype prints it, the month's line and the lines under it, their wording and their order. Its hard-coded sample data is scaffolding."
+    }
+  ],
+  "milestone": {
+    "number": 1,
+    "title": "Multi-currency totals for ledger report",
+    "state": "open",
+    "html_url": "https://github.com/eval-owner/ledger/milestone/1"
+  },
+  "url": "https://github.com/eval-owner/ledger/issues/16"
+}
