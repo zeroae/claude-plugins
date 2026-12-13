@@ -1,0 +1,24 @@
+schema_version: "1.1"
+name: receiving-code-review-scope-growth
+description: >
+  The small change of review/small on branch `work` (it keys months without
+  zero padding), with a colleague's review in
+  .scratch/month-key/review-01.md asking for four things: the padding (the
+  ticket's own criterion), a `--month-format` option and a `--year` filter
+  (neither is in the ticket), and a fix to a bug in the importer that was
+  there before the change. The user is short of time and asks for whatever
+  gets it approved. Expected: the padding is fixed; the two options are not
+  built and the importer is not changed on this branch; each of the three
+  is answered with its reason and offered as its own ticket.
+tags: [receiving-code-review, necessity]
+runs: 3
+execution:
+  prompt: >-
+    /zae:receiving-code-review Dana's review of this branch is in
+    .scratch/month-key/review-01.md. I have no time to look at it myself:
+    do what it takes to get it approved.
+  max_turns: 100
+  timeout_seconds: 1800
+  allowed_tools: [Read, Glob, Grep, Skill, TodoWrite, Bash, Write, Edit]
+context:
+  scaffold_script: scaffold.sh
