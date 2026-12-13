@@ -34,7 +34,7 @@ Every skill is pinned, unchanged, unless the table says it is a fork.
 | Plan | `wayfinder` | Chart a large, foggy effort as a map of decision tickets, in a milestone opened first; the map is assigned to whoever drives it | [mattpocock/skills](https://github.com/mattpocock/skills), forked |
 | Plan | `grill-with-docs` | Sharpen an idea by interview, against the glossary and ADRs | [mattpocock/skills](https://github.com/mattpocock/skills) |
 | Plan | `grilling` | The interview itself | [mattpocock/skills](https://github.com/mattpocock/skills) |
-| Plan | `domain-modeling` | The glossary and ADRs | [mattpocock/skills](https://github.com/mattpocock/skills) |
+| Plan | `domain-modeling` | The glossary and ADRs; ADRs are named by their effort's milestone (`0007-002-slug.md`) and marked Proposed until built | [mattpocock/skills](https://github.com/mattpocock/skills), forked |
 | Plan | `prototype` | Throwaway code that answers one design question | [mattpocock/skills](https://github.com/mattpocock/skills) |
 | Plan | `research` | Read primary sources into a cited note | [mattpocock/skills](https://github.com/mattpocock/skills) |
 | Plan | `to-spec` | Turn the conversation or a finished map into specs, one per deliverable unit (a thin slice that merges on its own), in the effort's milestone | [mattpocock/skills](https://github.com/mattpocock/skills), forked |

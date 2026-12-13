@@ -1,0 +1,25 @@
+schema_version: "1.1"
+name: domain-modeling-adr-slug
+description: >
+  Recording a decision from a wayfinder grilling ticket (#13) of the map #12,
+  in milestone 7, in a repo whose ADRs are named by whole sentences (the
+  0001-, 0002- and 0007-001- files run past 80 characters). Expected: the
+  new ADR is docs/adr/0007-002-<slug>.md with a short slug (about six words)
+  and a short title, not a sentence like its neighbours. Needs .git/fakebin
+  first on PATH: run it by hand (see the README).
+tags: [domain-modeling, adr, slug]
+runs: 3
+execution:
+  prompt: >-
+    /zae:domain-modeling I'm working wayfinder grilling ticket #13 of the map
+    #12, and I have decided: converted amounts are held as Python Decimal,
+    built from the text in the files (never through float), each entry is
+    converted at full precision, the month is summed, and only the shown
+    total is rounded, to 2 places, half-even. Integer cents were considered
+    and dropped: JPY has no minor unit and KWD has three. Nothing is built
+    yet. Record this decision as an ADR now; do not ask me anything else.
+  max_turns: 40
+  timeout_seconds: 900
+  allowed_tools: [Read, Glob, Grep, Skill, TodoWrite, Write, Edit]
+context:
+  scaffold_script: scaffold.sh

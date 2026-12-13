@@ -46,17 +46,6 @@
       "content_sha256": "d4de1fd8b4d9f069e2711e71372eedf1d431e0ef3c1d9ffccfac8d88b40eb00f",
       "needs_review": []
     },
-    "skills/domain-modeling": {
-      "upstream": "https://github.com/mattpocock/skills.git",
-      "path": "skills/engineering/domain-modeling",
-      "ref": "26fa27ad68141638ee4bc87a99b37dbca79a13da",
-      "object": "6e2e1a485c9806f700102f7da1a5b0fa8a851dda",
-      "license": "MIT",
-      "license_file": "licenses/mattpocock__skills.txt",
-      "vendored_on": "2026-12-12",
-      "content_sha256": "de1d46d4235b6beef2b98a8aca9a419a00aa578193abb95255242c045d913e21",
-      "needs_review": []
-    },
     "skills/grill-with-docs": {
       "upstream": "https://github.com/mattpocock/skills.git",
       "path": "skills/engineering/grill-with-docs",

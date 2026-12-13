@@ -1,6 +1,6 @@
 # ADR Format
 
-ADRs live in `docs/adr/` and use sequential numbering: `0001-slug.md`, `0002-slug.md`, etc.
+ADRs live in `docs/adr/`, named by the effort they belong to: `<milestone>-<nnn>-<slug>.md`, for example `0007-001-money-is-decimal.md`. In prose and links, call it ADR-0007-001. See [Naming](#naming).
 
 Create the `docs/adr/` directory lazily: only when the first ADR is needed.
 
@@ -8,6 +8,8 @@ Create the `docs/adr/` directory lazily: only when the first ADR is needed.
 
 ```md
 # {Short title of the decision}
+
+Status: Proposed
 
 {1-3 sentences: what's the context, what did we decide, and why.}
 ```
@@ -23,11 +25,26 @@ Only include these when they add genuine value. Most ADRs won't need them.
 
 ## When a decision changes
 
-The code says _what_ the app does, and stays the source of truth for it. An ADR adds _why_. When the code moves on from an ADR, write a new ADR for the new decision, list the old approach in its Considered Options ("we did this, and dropped it, because..."), and delete the old ADR. Git keeps it. Also delete any ADR that fails the bar below.
+The code says _what_ the app does, and stays the source of truth for it. An ADR adds _why_. When the code moves on from an Accepted ADR, write a new ADR for the new decision, list the old approach in its Considered Options ("we did this, and dropped it, because..."), and delete the old ADR. Git keeps it. Also delete any ADR that fails the bar below.
 
-## Numbering
+## Naming
 
-Scan `docs/adr/` for the highest existing number and increment by one.
+`<milestone>` is the number of the GitHub milestone of the effort the decision belongs to, four digits: the milestone of the map, spec or ticket you are working on (`gh issue view <n> --json milestone --jq .milestone.number`). Use `0000` when the work is in no milestone, or the tracker has none.
+
+`<nnn>` counts within that milestone, three digits: scan `docs/adr/` for the highest `<milestone>-<nnn>` and add one. Two efforts never share a milestone, so ADRs from efforts in flight at the same time never collide, and none is renumbered when they land, in any order. Two unmerged branches can both pick the same `0000` number; the one that rebases second takes the next free one and fixes its links.
+
+`<slug>` is about six words, lowercase and hyphenated, naming the decision: `money-is-decimal`, not the whole decision spelled out. The title is the decision as a short statement, about twelve words, and the slug is not a copy of it; the reasons and the detail go in the body. Keep to both even when the ADRs already in the repo have long, sentence-length names: those names grew one ADR at a time, and copying them makes the next one longer.
+
+ADRs already in a repo under other names (`0001-slug.md`) keep them. Link ADRs by their full file name, so both kinds sit side by side.
+
+## Status
+
+Every ADR carries a `Status:` line under its title:
+
+- **Proposed**: decided, not yet built. Planning (`grill-with-docs`, a wayfinder grilling ticket) writes ADRs Proposed. Whoever builds the work it is for follows it.
+- **Accepted**: built. The pull request that puts the decision into practice sets it, in the same change as the code. An ADR written alongside the code that implements it starts Accepted.
+
+A Proposed ADR whose work is dropped before it is built is deleted, like any ADR the code no longer bears out (see When a decision changes). Git keeps it; a reason worth keeping goes in the comment that closes the work, or in the Considered Options of the ADR that replaces it.
 
 ## When to offer an ADR
 

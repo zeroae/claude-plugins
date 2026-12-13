@@ -94,7 +94,7 @@ Every skill starts as a pinned copy of its upstream, and becomes a fork when it 
 | Plan | `wayfinder` | Matt | proxy; several specs per map; glossary and ADRs wait for the build; the `frontier` script | foresight, beads |
 | Plan | `grill-with-docs` | Matt | Glossary and ADRs wait for the build | |
 | Plan | `grilling` | Matt | Proxy rules | |
-| Plan | `domain-modeling` | Matt | Proposes changes instead of writing them | |
+| Plan | `domain-modeling` | Matt | ADRs named by milestone, with a Proposed/Accepted status | |
 | Plan | `prototype` | Matt | none planned | |
 | Plan | `research` | Matt | none planned | |
 | Plan | `to-spec` | Matt | One spec per deliverable unit, in the effort's milestone | foresight |
@@ -156,10 +156,10 @@ Today `grill-with-docs` and wayfinder's grilling tickets write `GLOSSARY.md` and
 In `zae`, proposals live on a branch, and only reach the main branch with the code that uses them:
 
 - **The exploration branch.** When wayfinder charts a map, it opens `wayfinder/<map>` and a draft pull request from it, assigned to whoever drives the map. Grilling tickets commit their glossary terms and ADRs there, and research tickets their notes; each ticket's answer links its commit. `grill-with-docs` heading for a spec does the same on its own branch.
-- **Status.** Every ADR carries `Status: Proposed`, `Accepted` or `Rejected`. Planning writes them Proposed.
+- **Status.** Every ADR carries `Status: Proposed` or `Accepted`. Planning writes them Proposed.
 - **The branch becomes the first unit's.** `to-spec` hands the exploration branch and its draft pull request to the first deliverable unit, so every proposal lands on the main branch with unit 1, still Proposed. Later units read them there.
 - **Each unit accepts its own.** A unit's spec lists the ADRs it puts into practice, and its pull request flips them to Accepted before it is marked ready. `close-spec` checks that they were.
-- **A dropped unit** gets one small pull request: its ADRs become Rejected (kept, so nobody proposes the idea again blind), and its glossary terms are removed. A map dropped before `to-spec` closes its exploration pull request unmerged, and nothing reaches the main branch.
+- **A dropped unit** gets one small pull request that deletes its ADRs and removes its glossary terms. This follows Matt's rule that `docs/adr/` holds only live decisions: an ADR the code no longer bears out is deleted, git keeps it, and a reason worth keeping goes in the closing comment or in the Considered Options of the ADR that replaces it. *(Owner's call.)* A map dropped before `to-spec` closes its exploration pull request unmerged, and nothing reaches the main branch.
 
 ADRs are named by effort, so two efforts writing ADRs at once never collide: `docs/adr/<milestone>-<nnn>-<slug>.md`, ADR-0007-001 in prose, where `<milestone>` is the GitHub milestone's number, four digits, and `<nnn>` counts within it. A decision made outside any milestone uses `0000`; two unmerged branches that both pick the same `0000` number settle it when the second rebases. ADRs already in a repo keep their names. *(Owner's call.)*
 
