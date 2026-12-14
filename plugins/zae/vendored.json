@@ -46,17 +46,6 @@
       "content_sha256": "d4de1fd8b4d9f069e2711e71372eedf1d431e0ef3c1d9ffccfac8d88b40eb00f",
       "needs_review": []
     },
-    "skills/grilling": {
-      "upstream": "https://github.com/mattpocock/skills.git",
-      "path": "skills/productivity/grilling",
-      "ref": "26fa27ad68141638ee4bc87a99b37dbca79a13da",
-      "object": "0c1baffd5df8c711b6cb2c68948d671fbfa745fb",
-      "license": "MIT",
-      "license_file": "licenses/mattpocock__skills.txt",
-      "vendored_on": "2026-12-12",
-      "content_sha256": "28d5d81bb6c63f38c7be3c52575001e2237b183a27c02cc894df396ad039efb9",
-      "needs_review": []
-    },
     "skills/handoff": {
       "upstream": "https://github.com/mattpocock/skills.git",
       "path": "skills/productivity/handoff",

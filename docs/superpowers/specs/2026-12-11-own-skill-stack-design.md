@@ -93,7 +93,7 @@ Every skill starts as a pinned copy of its upstream, and becomes a fork when it 
 |---|---|---|---|---|
 | Plan | `wayfinder` | Matt | proxy; several specs per map; glossary and ADRs wait for the build; the `frontier` script | foresight, beads |
 | Plan | `grill-with-docs` | Matt | Glossary and ADRs wait for the build, on a `grill/<slug>` branch | |
-| Plan | `grilling` | Matt | Proxy rules | |
+| Plan | `grilling` | Matt | One place for one thing: a question names what the code already has, and a second place beside it is an option only with its cost; proxy rules | |
 | Plan | `domain-modeling` | Matt | ADRs named by milestone, with a Proposed/Accepted status | |
 | Plan | `prototype` | Matt | While planning, on its own `prototype/` branch, with a verdict naming the parts to keep | |
 | Plan | `research` | Matt | none planned | |
