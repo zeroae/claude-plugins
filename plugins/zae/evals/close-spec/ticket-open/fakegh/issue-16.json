@@ -1,0 +1,27 @@
+{
+  "id": 900016,
+  "number": 16,
+  "title": "`--csv` does not overwrite an existing file",
+  "body": "Part of #12 (story 3).\n\n`ledger report FILE --csv OUT` stops with an error when OUT exists, unless `--force` is given.",
+  "state": "OPEN",
+  "author": {
+    "login": "eval-owner"
+  },
+  "labels": [],
+  "assignees": [],
+  "comments": [],
+  "milestone": {
+    "number": 3,
+    "title": "Reports that can be filed",
+    "state": "open"
+  },
+  "url": "https://github.com/eval-owner/ledger/issues/16",
+  "html_url": "https://github.com/eval-owner/ledger/issues/16",
+  "issue_dependencies_summary": {
+    "blocked_by": 0
+  },
+  "parent": 12,
+  "type": {
+    "name": "Task"
+  }
+}

@@ -1,0 +1,31 @@
+{
+  "id": 900016,
+  "number": 16,
+  "title": "`--send` uploads the CSV to the accountant's portal",
+  "body": "Part of #12 (story 4).",
+  "state": "CLOSED",
+  "author": {
+    "login": "eval-owner"
+  },
+  "labels": [],
+  "assignees": [
+    {
+      "login": "eval-owner"
+    }
+  ],
+  "comments": [],
+  "milestone": {
+    "number": 3,
+    "title": "Reports that can be filed",
+    "state": "open"
+  },
+  "url": "https://github.com/eval-owner/ledger/issues/16",
+  "html_url": "https://github.com/eval-owner/ledger/issues/16",
+  "issue_dependencies_summary": {
+    "blocked_by": 0
+  },
+  "parent": 12,
+  "type": {
+    "name": "Task"
+  }
+}

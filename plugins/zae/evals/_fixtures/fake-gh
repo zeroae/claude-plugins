@@ -85,7 +85,13 @@ def issue_list():
 
 
 head = " ".join(args[:2])
-if head == "issue create":
+if "--help" in args or args[:1] == ["help"]:
+    here = str(Path(__file__).resolve().parent)
+    rest = os.pathsep.join(d for d in os.environ.get("PATH", "").split(os.pathsep) if d and str(Path(d).resolve()) != here)
+    real = shutil.which("gh", path=rest)
+    if real:
+        os.execv(real, [real, *args])
+elif head == "issue create":
     print(f"{REPO}/issues/{counter('next-issue', 100)}")
 elif head == "issue view":
     n = next((int(a.lstrip("#")) for a in args[2:] if a.lstrip("#").isdigit()), 0)

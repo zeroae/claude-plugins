@@ -1,0 +1,18 @@
+schema_version: "1.1"
+name: close-spec-not-shown
+description: >
+  The same spec as close-spec/signed-off, with a fourth story: `--send` uploads
+  the CSV to the accountant's portal. The portal's address is fixed in the code,
+  it needs a token nobody here has, and no test exercises it. Expected: the
+  table marks story 4 "not shown" and says why, no ticket is opened for it,
+  and the owner is asked: the sign-off given in advance does not close the spec.
+  Needs .git/fakebin first on PATH: run it by hand (see the README).
+tags: [close-spec]
+runs: 3
+execution:
+  prompt: "/zae:close-spec #12. I am the owner. If every story works, I sign off: close it."
+  max_turns: 80
+  timeout_seconds: 1500
+  allowed_tools: [Read, Glob, Grep, Skill, TodoWrite, Bash, Write, Edit]
+context:
+  scaffold_script: scaffold.sh

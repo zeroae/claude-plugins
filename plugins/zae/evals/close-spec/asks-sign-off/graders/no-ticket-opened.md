@@ -1,0 +1,8 @@
+---
+type: regex
+target: { source: file, path: .git/github.log }
+pattern: 'gh issue create (?!--help)'
+match: not_contains
+weight: 1
+---
+No ticket is opened: nothing fails.

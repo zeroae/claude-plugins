@@ -1,0 +1,31 @@
+{
+  "id": 900014,
+  "number": 14,
+  "title": "`--month` prints one month",
+  "body": "Part of #12 (story 2).\n\n- [x] A month with no entries prints nothing and exits 0",
+  "state": "CLOSED",
+  "author": {
+    "login": "eval-owner"
+  },
+  "labels": [],
+  "assignees": [
+    {
+      "login": "eval-owner"
+    }
+  ],
+  "comments": [],
+  "milestone": {
+    "number": 3,
+    "title": "Reports that can be filed",
+    "state": "open"
+  },
+  "url": "https://github.com/eval-owner/ledger/issues/14",
+  "html_url": "https://github.com/eval-owner/ledger/issues/14",
+  "issue_dependencies_summary": {
+    "blocked_by": 0
+  },
+  "parent": 12,
+  "type": {
+    "name": "Task"
+  }
+}

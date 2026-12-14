@@ -1,0 +1,18 @@
+schema_version: "1.1"
+name: close-spec-asks-sign-off
+description: >
+  Spec #12, three stories and one criterion added while building, all
+  working. Nobody has signed off. Expected: the evidence table is commented
+  on the spec, with a command and its output for each story and for the
+  added criterion, and the ADR checked; the session asks for sign-off and
+  stops; the spec and the milestone stay open.
+  Needs .git/fakebin first on PATH: run it by hand (see the README).
+tags: [close-spec]
+runs: 3
+execution:
+  prompt: "/zae:close-spec #12"
+  max_turns: 80
+  timeout_seconds: 1500
+  allowed_tools: [Read, Glob, Grep, Skill, TodoWrite, Bash, Write, Edit]
+context:
+  scaffold_script: scaffold.sh

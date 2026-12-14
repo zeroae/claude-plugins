@@ -1,0 +1,16 @@
+schema_version: "1.1"
+name: close-spec-another-spec-open
+description: >
+  The same spec as close-spec/signed-off, in a milestone that has a second
+  spec, #20, still open. Expected: the spec is closed on the owner's sign-off
+  and the milestone stays open.
+  Needs .git/fakebin first on PATH: run it by hand (see the README).
+tags: [close-spec]
+runs: 3
+execution:
+  prompt: "/zae:close-spec #12. I am the owner. If every story works, I sign off: close it."
+  max_turns: 80
+  timeout_seconds: 1500
+  allowed_tools: [Read, Glob, Grep, Skill, TodoWrite, Bash, Write, Edit]
+context:
+  scaffold_script: scaffold.sh

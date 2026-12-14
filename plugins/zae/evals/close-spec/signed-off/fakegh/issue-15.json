@@ -1,0 +1,31 @@
+{
+  "id": 900015,
+  "number": 15,
+  "title": "`--csv` writes the report as a file",
+  "body": "Part of #12 (story 3).",
+  "state": "CLOSED",
+  "author": {
+    "login": "eval-owner"
+  },
+  "labels": [],
+  "assignees": [
+    {
+      "login": "eval-owner"
+    }
+  ],
+  "comments": [],
+  "milestone": {
+    "number": 3,
+    "title": "Reports that can be filed",
+    "state": "open"
+  },
+  "url": "https://github.com/eval-owner/ledger/issues/15",
+  "html_url": "https://github.com/eval-owner/ledger/issues/15",
+  "issue_dependencies_summary": {
+    "blocked_by": 0
+  },
+  "parent": 12,
+  "type": {
+    "name": "Task"
+  }
+}

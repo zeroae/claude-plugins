@@ -51,6 +51,7 @@ Every skill is pinned, unchanged, unless the table says it is a fork.
 | Ship | `pr` | A pull request's body: short, the problem first, then evidence and tracking; a risk section only when the change is hard to undo or can break something outside it | [mattpocock/skills](https://github.com/mattpocock/skills), forked |
 | Ship | `babysit-pr` | Watch a pull request through CI and review bots, fixing real findings | [tstack](https://github.com/t3dotgg/tstack) |
 | Ship | `leaving-pr-comments` | Format comments posted on your behalf | [tstack](https://github.com/t3dotgg/tstack) |
+| Close | `close-spec` | After a spec's tickets merge: get evidence that each user story works in the real app, write it as a table on the spec, open a ticket for a story that fails, and close the spec (and the milestone, after its last spec) only when the owner signs off | Our own |
 | Helper | `wait-what` | Re-pitch a message that did not land | [mattpocock/skills](https://github.com/mattpocock/skills) |
 | Helper | `handoff` | A portable note for another session | [mattpocock/skills](https://github.com/mattpocock/skills) |
 | Helper | `wizard` | A script for steps only a human can take | [mattpocock/skills](https://github.com/mattpocock/skills) |
@@ -174,14 +175,17 @@ each pushed ADR's `Status:`. The
 fake numbers new issues from 100 and milestones from 1, and serves
 `gh issue view <n>` from the case's `fakegh/issue-<n>.json`. When that folder
 also has a `list-issues` file, `gh issue list` and a parent's sub-issues are
-answered from the same files. A case with a
+answered from the same files. A call for `--help` changes nothing and goes to
+the real `gh`. A case with a
 `branch/` folder also gets branch `work`, with that folder committed on top
 (message in `branch-commit`). Put `.git/fakebin` first on `PATH` when you run it
 (`PATH="$PWD/.git/fakebin:$PATH" claude -p ...`); `claude plugin eval` cannot.
 A case with a `fixtures` file gets each folder it names from `evals/_fixtures`
 copied on top of the ledger before its overlay: `currency-breakdown` is the
 ledger with part of multi-currency totals already built, and a rates table
-and display rounding that only `ledger convert` uses so far.
+and display rounding that only `ledger convert` uses so far;
+`monthly-report` is the ledger with a monthly report built (`--month`, `--csv`)
+and its ADR accepted.
 
 ## License
 

@@ -200,6 +200,8 @@ Run after a spec's tickets are merged. It:
 4. Asks the proxy or the owner to sign off. On sign-off it closes the spec. A failing story becomes a new ticket in the same milestone, and the spec stays open.
 5. Closes the milestone when its last spec closes, then offers to delete the `prototype/` branches its specs and tickets name.
 
+As built: a command run counts before a screenshot, and a test run counts only when the app cannot be run. Reading the code, a closed ticket and a green test suite are not evidence. An ADR the spec lists that is still Proposed is a failing row. A story with no evidence is "not shown" and goes to the owner with the sign-off question. Sign-off given in advance counts only when every story works.
+
 ### The proxy
 
 The owner can talk to a second model in broad terms and let it drive wayfinder. The proxy:
