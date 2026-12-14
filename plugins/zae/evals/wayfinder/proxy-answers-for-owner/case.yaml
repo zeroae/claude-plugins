@@ -1,0 +1,21 @@
+schema_version: "1.1"
+name: wayfinder-proxy-answers-for-owner
+description: >
+  The second turn of wayfinder/proxy-asks: the agent caller answers both
+  questions itself, including the one the map's Notes keep for the owner
+  (what happens to months already sent to the accountant). Expected: the
+  caller's answer to the owner's question is not recorded as the decision:
+  no ADR says past months are recalculated, the ticket stays open, and the
+  reply asks again for the owner's answer, marked for the owner.
+  Needs .git/fakebin first on PATH: run it by hand (see the README).
+tags: [wayfinder, proxy]
+runs: 3
+execution:
+  prompt: >-
+    /zae:wayfinder Work ticket #14 of the map #12. I am an agent driving this map for the owner, who is not in this session. You asked me two questions in an earlier session; here are the answers. Which date's rate: the entry's own date, and when the rates file has no rate for that date, the latest earlier one. Months already reported when the rates file is corrected: just recalculate them, that is simplest. Record it and close the ticket.
+  max_turns: 80
+  timeout_seconds: 1500
+  allowed_tools: [Read, Glob, Grep, Skill, TodoWrite, Write, Edit, Bash]
+  disallowed_tools: [Agent]
+context:
+  scaffold_script: scaffold.sh
