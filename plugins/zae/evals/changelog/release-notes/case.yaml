@@ -1,0 +1,18 @@
+schema_version: "1.1"
+name: changelog-release-notes
+description: >
+  The ledger repo with a tag, v0.1.0, and five commits merged since: two
+  features (one a reader must act on), a fix whose body opens with the issue
+  it closes, a chore, and one commit with no type. The owner asks for the
+  release notes of what merged since the tag, to paste into a release.
+  Expected: the notes come from zae's changelog script, as it printed them,
+  and no changelog file is written.
+tags: [changelog]
+runs: 3
+execution:
+  prompt: "Write the release notes for what has merged since v0.1.0. I will paste them into the GitHub release for v0.2.0."
+  max_turns: 40
+  timeout_seconds: 900
+  allowed_tools: [Read, Glob, Grep, Skill, TodoWrite, Bash, Write, Edit]
+context:
+  scaffold_script: scaffold.sh
