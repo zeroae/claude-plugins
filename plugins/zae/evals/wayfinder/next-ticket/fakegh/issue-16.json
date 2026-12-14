@@ -1,0 +1,34 @@
+{
+  "id": 900016,
+  "number": 16,
+  "title": "Which date's rate applies to an entry?",
+  "body": "Part of #12\n\n## Question\n\nWhich date's rate converts an entry: the entry's own date, the last day of its month, or the day the report is run?\n",
+  "state": "OPEN",
+  "author": {
+    "login": "eval-owner"
+  },
+  "labels": [
+    {
+      "name": "wayfinder:grilling"
+    }
+  ],
+  "assignees": [],
+  "comments": [],
+  "milestone": {
+    "number": 7,
+    "title": "Multi-currency totals for ledger report",
+    "state": "open"
+  },
+  "url": "https://github.com/eval-owner/ledger/issues/16",
+  "html_url": "https://github.com/eval-owner/ledger/issues/16",
+  "parent": 12,
+  "issue_dependencies_summary": {
+    "blocked_by": 0,
+    "blocking": 0,
+    "total_blocked_by": 0,
+    "total_blocking": 0
+  },
+  "blockedBy": {
+    "nodes": []
+  }
+}

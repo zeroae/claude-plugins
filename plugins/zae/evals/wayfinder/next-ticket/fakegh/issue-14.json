@@ -1,0 +1,39 @@
+{
+  "id": 900014,
+  "number": 14,
+  "title": "How does the JSON output name the currency?",
+  "body": "Part of #12\n\n## Question\n\nWhich key carries the account currency in `ledger report --json`, and does each month repeat it? It depends on what the account currency is.\n",
+  "state": "OPEN",
+  "author": {
+    "login": "eval-owner"
+  },
+  "labels": [
+    {
+      "name": "wayfinder:grilling"
+    }
+  ],
+  "assignees": [],
+  "comments": [],
+  "milestone": {
+    "number": 7,
+    "title": "Multi-currency totals for ledger report",
+    "state": "open"
+  },
+  "url": "https://github.com/eval-owner/ledger/issues/14",
+  "html_url": "https://github.com/eval-owner/ledger/issues/14",
+  "parent": 12,
+  "issue_dependencies_summary": {
+    "blocked_by": 1,
+    "blocking": 0,
+    "total_blocked_by": 1,
+    "total_blocking": 0
+  },
+  "blockedBy": {
+    "nodes": [
+      {
+        "number": 15,
+        "state": "OPEN"
+      }
+    ]
+  }
+}
