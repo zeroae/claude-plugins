@@ -14,7 +14,7 @@ The issue tracker is described in the SessionStart context zae's hook adds, or i
 
 2. **Get evidence for each story, on the default branch as it is now.** Evidence is the story working in the real app, in this order of preference:
    - **A command run.** Run the app the way the story's person would and keep the command and what it printed. Make the input the story needs when the repo has none.
-   - **A screenshot**, for a story about what a screen shows.
+   - **A screenshot**, for a story about what a screen shows. Take it, and look at it. `gh` cannot attach a picture to a comment: the table says what the picture shows, and your last message gives the file's path so the owner can open it.
    - **A test that exercises the story**, run now and named, when the app cannot be run here. Say that the app was not run.
 
    Reading the code is not evidence, and neither is a ticket being closed or a test suite being green. A story has one of three results: **works**, **fails** (the evidence shows it does not do what the story says), or **not shown** (no evidence could be got; say why).

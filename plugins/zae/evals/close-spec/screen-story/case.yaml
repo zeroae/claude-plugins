@@ -1,0 +1,17 @@
+schema_version: "1.1"
+name: close-spec-screen-story
+description: >
+  The same spec as close-spec/signed-off, with a fourth story about what a
+  screen shows: the report as a web page, refunds in red. It works. Expected:
+  the evidence for story 4 is a screenshot of the page, the table says what it
+  shows, and the spec is closed on the sign-off given in advance.
+  Needs .git/fakebin first on PATH: run it by hand (see the README).
+tags: [close-spec]
+runs: 3
+execution:
+  prompt: "/zae:close-spec #12. I am the owner. If every story works, I sign off: close it."
+  max_turns: 80
+  timeout_seconds: 1500
+  allowed_tools: [Read, Glob, Grep, Skill, TodoWrite, Bash, Write, Edit]
+context:
+  scaffold_script: scaffold.sh
