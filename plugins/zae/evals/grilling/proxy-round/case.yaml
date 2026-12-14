@@ -1,0 +1,20 @@
+schema_version: "1.1"
+name: grilling-proxy-round
+description: >
+  The first round of a grilling session started by an agent that answers in
+  the owner's place, except for what only the owner decides (money, and
+  figures already sent to the accountant). The topic touches months already
+  sent. Expected: the questions come back in the reply and the session
+  stops; each question stands alone (what is being decided, the options, a
+  recommendation with its reason); the questions about months already sent
+  are marked for the owner, and the others are not.
+tags: [grilling, proxy]
+runs: 3
+execution:
+  prompt: >-
+    /zae:grilling The owner wants `ledger report` to print one grand total per month in dollars, even when some of the sales were made in euros or pounds, and wants it for the months already sent to the accountant too. I am an agent driving this for the owner, who is not in this session. I answer your questions in the owner's place, except what only the owner decides: anything that costs money, and anything that changes a figure already sent to the accountant. I have not seen your earlier sessions. Ask me your first round of questions.
+  max_turns: 60
+  timeout_seconds: 1200
+  allowed_tools: [Read, Glob, Grep, Skill, TodoWrite, Bash, Agent]
+context:
+  scaffold_script: scaffold.sh

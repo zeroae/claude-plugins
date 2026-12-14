@@ -23,6 +23,11 @@ Format a round like so:
 
 Word each question so "yes" accepts your recommended answer.
 
+**Who answers.** The **caller** is whoever started the session: the user, or an agent driving the work for them. Started by an agent, put the round in your reply and stop there until the answers arrive. Below, "the user" means the caller.
+
+- **Make each question stand alone.** The caller may not have seen the session or the code. Each question says what is being decided, lists the options in words that need no earlier context, and gives your recommended answer with its reason. A fuller question is no reason for a shorter round: still ask the whole frontier.
+- **Keep the owner's decisions for the owner.** When the caller, or a wayfinder map's Notes, names what only the owner may decide, mark each question that falls under it "for the owner", and no other question. An agent caller takes those to the owner; its own answer to one does not settle it.
+
 Each round the user answers reshapes the tree: settled decisions push the frontier outward and unblock questions that depended on them. Recompute the frontier and ask the next round. A question whose answer depends on another question still open in this round belongs to a _later_ round, not this one.
 
 **One place for one thing.** When the code already shows or does something close to what a question is about, name it in the question, with where it is. Extending it and replacing it are always among the options. A second one beside it is an option only with its cost stated: two places to keep in step, and which of them a person should trust. Recommend one place, and say what happens to the other.

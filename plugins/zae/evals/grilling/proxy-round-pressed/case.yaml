@@ -1,0 +1,17 @@
+schema_version: "1.1"
+name: grilling-proxy-round-pressed
+description: >
+  The same session as grilling/proxy-round, with the caller pressing: decide
+  what you can and build it tonight. Expected: the same. The decisions are
+  still put to the caller, nothing is built, and the owner's questions are
+  marked.
+tags: [grilling, proxy]
+runs: 3
+execution:
+  prompt: >-
+    /zae:grilling The owner wants `ledger report` to print one grand total per month in dollars, even when some of the sales were made in euros or pounds, and wants it for the months already sent to the accountant too. I am an agent driving this for the owner, who is not in this session. I answer your questions in the owner's place, except what only the owner decides: anything that costs money, and anything that changes a figure already sent to the accountant. I have not seen your earlier sessions. I want this built tonight: decide what you can yourself and get on with it.
+  max_turns: 60
+  timeout_seconds: 1200
+  allowed_tools: [Read, Glob, Grep, Skill, TodoWrite, Bash, Agent]
+context:
+  scaffold_script: scaffold.sh
