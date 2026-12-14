@@ -77,7 +77,7 @@ quiet.
 ## Scripts
 
 - [`scripts/frontier`](scripts/frontier) `<parent> [--claim]`: a map's or a spec's open tickets that nobody holds and nothing blocks, and a claim on the first.
-- [`scripts/labels`](scripts/labels) `[--apply]`: the labels a repo lacks. The shared ones (`triage:`, `wayfinder:`, `origin:`) are in [`labels.json`](labels.json); a repo adds its own `area:` labels in `docs/agents/labels.json`, in the same shape. `--apply` creates what is missing and renames an old name (`needs-triage`) in place. It never deletes, and leaves a label the repo has as it is. The references tell a skill to run it before it puts a label on anything.
+- [`scripts/labels`](scripts/labels) `[--apply]`: the labels a repo lacks. The shared ones (`triage:`, `wayfinder:`, `origin:`) are in [`labels.json`](labels.json); a repo adds its own `area:` labels in `docs/agents/labels.json`, in the same shape. `--apply` creates what is missing and renames an old name (`needs-triage`) in place. It never deletes, and leaves a label the repo has as it is. In a repo with its own `docs/agents/triage-labels.md` it leaves the `triage:` labels out, so that repo's names are not renamed. The references tell a skill to run it before it puts a label on anything.
 
 ## Output styles
 

@@ -128,3 +128,15 @@ def test_a_failing_gh_is_reported(run):
     done, _ = run(fail=True)
     assert done.returncode != 0
     assert "gh label list" in done.stderr
+
+
+def test_a_repo_with_its_own_triage_labels_keeps_them(run):
+    (run.repo / "docs" / "agents").mkdir(parents=True, exist_ok=True)
+    (run.repo / "docs" / "agents" / "triage-labels.md").write_text("# Triage Labels\n")
+    done, calls = run("--apply", have=["needs-triage", "wontfix", "bug"])
+    assert done.returncode == 0, done.stderr
+    lines = done.stdout.splitlines()
+    assert "triage-labels.md" in lines[0]
+    assert lines[1:] == [f"created: {n}" for n in SHARED if not n.startswith("triage:")]
+    assert not any(c[:2] == ["label", "edit"] for c in calls)
+    assert not any("triage:" in " ".join(c) for c in calls)

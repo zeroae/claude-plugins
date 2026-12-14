@@ -50,7 +50,7 @@ Labels are `family:value`.
 | `wayfinder:` | `map`, `research`, `grilling`, `prototype`, `task` | A wayfinder map and its tickets. |
 | `origin:` | `review`, `retro` | An issue opened from a review finding or a retro. |
 
-Before you put a label on anything in a session, run `../scripts/labels --apply` (the path is from this file's folder), from inside the repo. It makes every label above that the repo lacks, with its colour and description, renames an old name such as `needs-triage` in place, and deletes nothing. Without `--apply` it prints what the repo lacks. A repo lists its own `area:` labels in `docs/agents/labels.json`, in the shape of zae's `labels.json`; the script makes those too. Do not make a label with `gh label create` by hand.
+Before you put a label on anything in a session, run `../scripts/labels --apply` (the path is from this file's folder), from inside the repo. It makes every label above that the repo lacks, with its colour and description, renames an old name such as `needs-triage` in place, and deletes nothing. Without `--apply` it prints what the repo lacks. A repo lists its own `area:` labels in `docs/agents/labels.json`, in the shape of zae's `labels.json`; the script makes those too. In a repo with its own `docs/agents/triage-labels.md` the script leaves the `triage:` labels out: that file names the repo's triage labels. Do not make a label with `gh label create` by hand.
 
 ## Issue types and milestones
 

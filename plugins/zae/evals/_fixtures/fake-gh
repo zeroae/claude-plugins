@@ -110,7 +110,10 @@ elif head == "issue view":
     out(issue(n))
 elif head == "issue list":
     print(json.dumps(issue_list()))
-elif head in ("pr list", "label list"):
+elif head == "label list":
+    have = state / "labels.json"
+    print(have.read_text() if have.exists() else "[]")
+elif head == "pr list":
     print("[]")
 elif head in ("issue edit", "issue close", "issue comment", "issue reopen", "pr edit", "pr ready", "pr comment", "label create"):
     pass

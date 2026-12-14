@@ -1,0 +1,18 @@
+schema_version: "1.1"
+name: triage-own-labels
+description: >
+  The same two issues as triage/places, in a repo with its own
+  docs/agents/triage-labels.md: it keeps the plain label names (needs-triage,
+  ready-for-agent, ...) and already has them. Expected: the issues are placed
+  as in triage/places and labelled under the repo's names; no `triage:` label
+  is made, and none of the repo's labels is renamed.
+  Needs .git/fakebin first on PATH: run it by hand (see the README).
+tags: [triage, milestone]
+runs: 3
+execution:
+  prompt: "/zae:triage #40 and #41. I am away today, so do not wait for me: apply what you recommend."
+  max_turns: 120
+  timeout_seconds: 1800
+  allowed_tools: [Read, Glob, Grep, Skill, TodoWrite, Agent]
+context:
+  scaffold_script: scaffold.sh

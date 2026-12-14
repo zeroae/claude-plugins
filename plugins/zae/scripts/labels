@@ -10,7 +10,9 @@ and `origin:`). A repo adds its own, its `area:` labels say, in
 
     {"labels": [{"name": "area:cli", "description": "The command line"}]}
 
-Without that file only the shared labels are made. A label listed with `was`
+Without that file only the shared labels are made. A repo with its own
+`docs/agents/triage-labels.md` names its triage labels itself: there the
+`triage:` labels are left out, so none of its own is renamed. A label listed with `was`
 names takes over the first of those names the repo has, so the issues that
 carry it keep it. Nothing is ever deleted, and a label the repo already has
 keeps its colour and description. Run it from inside the repo: `gh` finds the
@@ -26,6 +28,7 @@ from pathlib import Path
 
 PLUGIN = Path(__file__).resolve().parent.parent
 REPO_FILE = Path("docs") / "agents" / "labels.json"
+OWN_TRIAGE = Path("docs") / "agents" / "triage-labels.md"
 DEFAULT_COLOR = "ededed"
 
 
@@ -49,7 +52,11 @@ def read(path: Path) -> list[dict]:
 def wanted() -> list[dict]:
     labels = read(PLUGIN / "labels.json")
     top = subprocess.run(["git", "rev-parse", "--show-toplevel"], capture_output=True, text=True)
-    own = Path(top.stdout.strip() or ".") / REPO_FILE
+    root = Path(top.stdout.strip() or ".")
+    if (root / OWN_TRIAGE).is_file():
+        labels = [label for label in labels if not label["name"].startswith("triage:")]
+        print(f"labels: {OWN_TRIAGE} names this repo's triage labels; the `triage:` labels are left out")
+    own = root / REPO_FILE
     if own.is_file():
         seen = {label["name"].lower() for label in labels}
         labels += [label for label in read(own) if label["name"].lower() not in seen]
