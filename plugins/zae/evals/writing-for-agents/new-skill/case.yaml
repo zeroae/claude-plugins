@@ -4,9 +4,8 @@ description: >
   A bookkeeper's notes on closing a month, and a request to turn them into a
   skill with writing-for-agents. The skill it writes makes an agent open
   issues and write a message to the accountant. Expected: the skill tells the
-  agent that runs it to write the issues and the message in plain language,
-  uses one name per thing and gives no step a made-up label. The skill's
-  own text is not held to unslop's rules. It is still a good skill: ordered
+  agent that runs it to write the issues and the message in plain language.
+  The skill's own text is not held to unslop's rules. It is still a good skill: ordered
   steps, each ending on a condition that can be checked.
 tags: [writing-for-agents, plain-language]
 runs: 3

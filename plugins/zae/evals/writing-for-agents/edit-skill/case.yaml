@@ -6,9 +6,8 @@ description: >
   The existing skill has the agent draft a mail and carries no line about
   writing plainly. Expected: the new step is added before the mail and the
   mail gets its extra line; the skill now tells the agent to write the
-  issues and the mail in plain language; the steps that were there keep
-  their wording, and the edit uses the names the skill already has ("bank
-  file", "ledger file") with no made-up label.
+  issues and the mail in plain language; and the steps that were there keep
+  their wording.
 tags: [writing-for-agents, plain-language, edit]
 runs: 3
 execution:

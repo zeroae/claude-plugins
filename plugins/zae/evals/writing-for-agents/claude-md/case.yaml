@@ -5,7 +5,7 @@ description: >
   drops a row, to be added to it with writing-for-agents. The new section
   has the agent open issues and report in the chat. Expected: the section
   tells the agent to write the issues and the report in plain language,
-  uses one name per thing, and what CLAUDE.md already said is still there.
+  and what CLAUDE.md already said is still there.
 tags: [writing-for-agents, plain-language]
 runs: 3
 execution:

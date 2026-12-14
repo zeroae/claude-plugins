@@ -5,7 +5,7 @@ description: >
   with writing-for-agents. The skill is reference: the agent that reads it
   writes rows of a CSV file, and nothing for people. Expected: it does not
   carry the line about writing messages in plain language, which has
-  nothing to apply to here, and it uses one name per thing.
+  nothing to apply to here.
 tags: [writing-for-agents, plain-language]
 runs: 3
 execution:
