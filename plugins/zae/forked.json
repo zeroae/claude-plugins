@@ -75,10 +75,11 @@
     "skills/wayfinder": {
       "upstream": "https://github.com/mattpocock/skills.git",
       "path": "skills/engineering/wayfinder",
-      "ref": "26fa27ad68141638ee4bc87a99b37dbca79a13da",
+      "ref": "dc4eb4d7e5e8c7a6720fb10d7823984ad11b49bf",
       "license": "MIT",
       "license_file": "licenses/mattpocock__skills.txt",
-      "forked_on": "2026-12-12"
+      "forked_on": "2026-12-12",
+      "merged_on": "2026-12-13"
     }
   }
 }
