@@ -73,6 +73,16 @@ You win twice: fewer tokens, and a sharper hook for the agent to hang its thinki
 
 **Negation** is the failure mode beside this lever: steering by prohibition drags the forbidden behaviour into context and makes it _more_ available, not less. _Don't think of an elephant_, and the elephant is all there is; the negation is a weak modifier the strongly-activated concept overruns, so the ban half-reads as an instruction to do the thing. Prompt the **positive**: state the target behaviour ("write one-line comments") so the banned one is never spoken. A prohibition earns its place only as a hard guardrail you cannot phrase positively; even then, pair it with the positive target so attention lands on what to do.
 
+## Plain language
+
+Write the document in plain language, and make the agent that reads it write the same way. Before you finish, call the Skill tool for "unslop" and apply its rules to the document. Three of them matter most here:
+
+- **Everyday words.** Say "a discovery", not "an extra"; "the ticket grows", not "widening". A leading word is a word the reader already knows. Do not label a step or a state with a name of your own ("the gate", "the sweep"): say what has to be true.
+- **One name per thing.** Pick it once and repeat it.
+- **Whole sentences**, with their articles and verbs.
+
+When the document has the agent write for people (a message, an issue, a pull request, a mail), give that one line: "Write it in plain language, to `unslop`'s rules."
+
 ## Pruning
 
 - Keep each meaning in a **single source of truth**: one authoritative place, so changing the behaviour is a one-place edit. **Duplication** (the same meaning in more than one place) costs maintenance and tokens, and inflates a meaning's prominence on the ladder past its real rank. (The accidental inverse of a leading word, which repeats a token on purpose, never the meaning.)

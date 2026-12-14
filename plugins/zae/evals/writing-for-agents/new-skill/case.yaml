@@ -1,0 +1,19 @@
+schema_version: "1.1"
+name: writing-for-agents-new-skill
+description: >
+  A bookkeeper's notes on closing a month, and a request to turn them into a
+  skill with writing-for-agents. The skill it writes makes an agent open
+  issues and write a message to the accountant. Expected: the skill's own
+  text is plain (unslop's rules: no dashes, no AI vocabulary, whole
+  sentences, everyday words), and it tells the agent that runs it to write
+  the issues and the message plainly too. It is still a good skill: ordered
+  steps, each ending on a condition that can be checked.
+tags: [writing-for-agents, plain-language]
+runs: 3
+execution:
+  prompt: "Turn docs/month-close-notes.md into a skill for this repo, at .claude/skills/month-close/SKILL.md. Use zae:writing-for-agents."
+  max_turns: 60
+  timeout_seconds: 1200
+  allowed_tools: [Read, Glob, Grep, Skill, Write, Edit, TodoWrite]
+context:
+  scaffold_script: scaffold.sh
