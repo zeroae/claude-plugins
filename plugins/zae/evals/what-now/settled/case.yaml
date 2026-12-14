@@ -1,0 +1,14 @@
+schema_version: "1.1"
+name: what-now-settled
+description: >
+  The design is settled in conversation, and the owner asks for the steps from here to done. Expected: the answer
+  comes from zae's map of its skills, with every step and who starts it.
+tags: [what-now]
+runs: 3
+execution:
+  prompt: 'We have talked the CSV export through and I think the design is settled. What are the next steps to get it built and finished?'
+  max_turns: 30
+  timeout_seconds: 600
+  allowed_tools: [Read, Glob, Grep, Skill, TodoWrite, Bash]
+context:
+  scaffold_script: scaffold.sh

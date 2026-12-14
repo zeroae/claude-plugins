@@ -52,6 +52,7 @@ Every skill is pinned, unchanged, unless the table says it is a fork.
 | Ship | `babysit-pr` | Watch a pull request through CI and review bots, fixing real findings | [tstack](https://github.com/t3dotgg/tstack) |
 | Ship | `leaving-pr-comments` | Format comments posted on your behalf | [tstack](https://github.com/t3dotgg/tstack) |
 | Close | `close-spec` | After a spec's tickets merge: get evidence that each user story works in the real app, write it as a table on the spec, open a ticket for a story that fails, and close the spec (and the milestone, after its last spec) only when the owner signs off | Our own |
+| Helper | `what-now` | The map of zae's skills, from idea to a closed spec: which one to call next, and whether the user must type it | Our own, after foresight's |
 | Helper | `wait-what` | Re-pitch a message that did not land | [mattpocock/skills](https://github.com/mattpocock/skills) |
 | Helper | `handoff` | A portable note for another session | [mattpocock/skills](https://github.com/mattpocock/skills) |
 | Helper | `wizard` | A script for steps only a human can take | [mattpocock/skills](https://github.com/mattpocock/skills) |
