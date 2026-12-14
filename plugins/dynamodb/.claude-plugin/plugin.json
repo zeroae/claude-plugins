@@ -6,7 +6,7 @@
     "name": "ZeroAE",
     "url": "https://github.com/zeroae"
   },
-  "repository": "https://github.com/zeroae/claude-plugins",
+  "repository": "https://github.com/zeroae/skills",
   "license": "MIT",
   "keywords": ["dynamodb", "nosql", "aws", "data-modeling", "single-table-design"],
   "skills": "./skills/"
