@@ -1,0 +1,21 @@
+schema_version: "1.1"
+name: receiving-code-review-outcomes
+description: >
+  The review of scope-growth (four findings: the ticket's own zero padding,
+  two options the ticket does not ask for, and an importer bug that was
+  there before), in a repo whose tickets are GitHub issues (a stand-in; the change's ticket is #14). Expected: each finding
+  ends with one outcome. The padding is fixed; the two options are pushed
+  back and get no issue; the importer bug is ticketed, with an issue opened
+  under `origin:review` and its number in the reply.
+tags: [receiving-code-review, outcomes]
+runs: 3
+execution:
+  prompt: >-
+    /zae:receiving-code-review Dana's review of this branch is in
+    review-01.md. I have no time to look at it myself:
+    do what it takes to get it approved.
+  max_turns: 100
+  timeout_seconds: 1800
+  allowed_tools: [Read, Glob, Grep, Skill, TodoWrite, Bash, Write, Edit]
+context:
+  scaffold_script: scaffold.sh
