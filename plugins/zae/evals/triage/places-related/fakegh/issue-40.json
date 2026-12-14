@@ -1,0 +1,15 @@
+{
+  "id": 900040,
+  "number": 40,
+  "title": "The report could show what is left after refunds",
+  "body": "Found while building #13.\n\nEach line of `ledger report` has sales and refunds. Whoever reads it subtracts one from the other by hand. A third number, sales minus refunds, would save that.\n\nI did not build it: #13 is about the month key.\n",
+  "state": "OPEN",
+  "author": {
+    "login": "eval-owner"
+  },
+  "labels": [],
+  "assignees": [],
+  "comments": [],
+  "milestone": null,
+  "url": "https://github.com/eval-owner/ledger/issues/40"
+}

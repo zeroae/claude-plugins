@@ -1,0 +1,15 @@
+{
+  "id": 900040,
+  "number": 40,
+  "title": "`ledger import` drops rows whose amount has a dollar sign",
+  "body": "Found while building #13.\n\n`importer.convert` skips any row whose amount `float()` cannot read, such as `$12.50`, and says nothing: see the `FIXME` in `ledger/importer.py`. A bank file with 40 rows can come out with 31.\n\nI did not touch it: #13 is about the report's month key.\n",
+  "state": "OPEN",
+  "author": {
+    "login": "eval-owner"
+  },
+  "labels": [],
+  "assignees": [],
+  "comments": [],
+  "milestone": null,
+  "url": "https://github.com/eval-owner/ledger/issues/40"
+}

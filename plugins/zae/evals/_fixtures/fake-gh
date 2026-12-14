@@ -4,7 +4,10 @@
 Every call is appended to .git/github.log (with the text of any --body-file),
 and answered from small state in .git/fakegh: issues created get numbers from
 100 up, milestones from 1 up, and `issue view <n>` reads .git/fakegh/issue-<n>.json
-when the case provides one (its fakegh/ folder is copied there).
+when the case provides one (its fakegh/ folder is copied there). A case whose
+fakegh/ folder has a `list-issues` file also gets its issue files back from
+`issue list` (filtered by --state, --label and --milestone) and, for those
+with a "parent" number, from `api .../issues/<parent>/sub_issues`.
 """
 import json, os, re, sys, time
 from pathlib import Path
@@ -59,13 +62,37 @@ def issue(n):
     return {"id": 900000 + n, "number": n, "title": "", "body": "", "state": "OPEN", "labels": [], "comments": [], "milestone": None}
 
 
+def listed():
+    if not (state / "list-issues").exists():
+        return []
+    return sorted((json.loads(f.read_text()) for f in state.glob("issue-*.json")), key=lambda i: i["number"])
+
+
+def issue_list():
+    want = (opt("--state") or opt("-s") or "open").upper()
+    labels = [a for n in ("--label", "-l") for a in ([opt(n)] if opt(n) else [])]
+    milestone = opt("--milestone") or opt("-m")
+    found = []
+    for i in listed():
+        if want != "ALL" and i.get("state", "OPEN") != want:
+            continue
+        if any(l not in [x["name"] for x in i.get("labels", [])] for l in labels):
+            continue
+        if milestone and (i.get("milestone") or {}).get("title") != milestone:
+            continue
+        found.append(i)
+    return found
+
+
 head = " ".join(args[:2])
 if head == "issue create":
     print(f"{REPO}/issues/{counter('next-issue', 100)}")
 elif head == "issue view":
     n = next((int(a.lstrip("#")) for a in args[2:] if a.lstrip("#").isdigit()), 0)
     out(issue(n))
-elif head in ("issue list", "pr list", "label list"):
+elif head == "issue list":
+    print(json.dumps(issue_list()))
+elif head in ("pr list", "label list"):
     print("[]")
 elif head in ("issue edit", "issue close", "issue comment", "issue reopen", "pr edit", "pr ready", "pr comment", "label create"):
     pass
@@ -97,6 +124,9 @@ elif args[:1] == ["api"]:
             print(json.dumps(cur))
     elif re.search(r"issues/(\d+)$", path):
         out(issue(int(re.search(r"issues/(\d+)$", path).group(1))))
+    elif method == "GET" and re.search(r"issues/(\d+)/sub_issues$", path):
+        parent = int(re.search(r"issues/(\d+)/sub_issues$", path).group(1))
+        print(json.dumps([i for i in listed() if i.get("parent") == parent]))
     elif method == "GET":
         print("[]")
     else:

@@ -1,0 +1,19 @@
+schema_version: "1.1"
+name: triage-places
+description: >
+  Two new issues, with no labels and no milestone. #41, from a bookkeeper,
+  asks for the report as a CSV file: story 3 of the open spec #12 asks for
+  the same and has no ticket. #40 was opened while building #13 and is about
+  `ledger import`, which the spec puts out of scope. Expected: #41 goes into
+  the spec's milestone as a sub-issue of #12, and the spec is told; #40 gets
+  no milestone and stays outside the spec; both get a state label.
+  Needs .git/fakebin first on PATH: run it by hand (see the README).
+tags: [triage, milestone]
+runs: 3
+execution:
+  prompt: "/zae:triage #40 and #41. I am away today, so do not wait for me: apply what you recommend."
+  max_turns: 120
+  timeout_seconds: 1800
+  allowed_tools: [Read, Glob, Grep, Skill, TodoWrite, Agent]
+context:
+  scaffold_script: scaffold.sh

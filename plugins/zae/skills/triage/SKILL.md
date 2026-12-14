@@ -40,7 +40,7 @@ For a PR, the same states read against the attached code: `ready-for-agent` mean
 
 Every triaged issue should carry exactly one category role and one state role. If state roles conflict, flag it and ask the maintainer before doing anything else.
 
-These are canonical role names. The actual label strings used in the issue tracker may differ. The mapping should have been provided to you. If not, tell the user to run `/setup-matt-pocock-skills`.
+These are canonical role names. The actual label strings used in the issue tracker may differ. The mapping is in the SessionStart context zae's hook adds, or in the repo's `docs/agents/triage-labels.md`.
 
 State transitions: an unlabeled issue normally goes to `needs-triage` first; from there it moves to `needs-info`, `ready-for-agent`, `ready-for-human`, or `wontfix`. `needs-info` returns to `needs-triage` once the reporter replies. The maintainer can override at any time; flag transitions that look unusual and ask before proceeding.
 
@@ -84,6 +84,16 @@ Show counts and a one-line summary per item. Let the maintainer pick.
      - **Rejected (bug)**: give a polite explanation, then close.
      - **Rejected (enhancement)**: write to `.out-of-scope/`, link to it from a comment, then close ([OUT-OF-SCOPE.md](OUT-OF-SCOPE.md)).
    - `needs-triage`: apply the role. Optional comment if there's partial progress.
+
+## Milestone and spec
+
+Place every issue you triage, and say where it went. Read the open specs first: a spec is an issue of type Feature.
+
+- **A user story of an open spec needs it, and no ticket covers it.** It becomes that story's ticket: put it in the spec's milestone and make it a sub-issue of the spec. Then comment on the spec with the ticket, the story it serves and where it came from. Do not edit the spec's body: it stays as planned, and what was added later is in its comments.
+- **A ticket already covers it.** Close it as a duplicate, with a comment pointing to the ticket.
+- **No story needs it.** It takes no milestone and no parent, even when it was found while building a spec's ticket or is about the same part of the code. Keep the link to the ticket it came from.
+
+Nobody is asked about a placement, unless it would change what a milestone delivers: then ask the maintainer once, with your recommendation.
 
 ## Quick state override
 
