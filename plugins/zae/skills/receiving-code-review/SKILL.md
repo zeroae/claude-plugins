@@ -102,10 +102,20 @@ IF reviewer suggests "implementing properly":
 A review can ask for more than the change set out to do, and doing all of it is how a small change grows. Before implementing, sort each finding against the ticket, or against what your human partner asked for when there is no ticket:
 
 - **The change needs it**: a bug in the lines this change wrote, an acceptance criterion not met, a documented standard broken, or a guard against lost or wrong data or a security hole in those lines. Fix it.
-- **It was there before**: a real bug in code this change did not write. It gets its own ticket, and is not fixed here.
-- **It is more than the ticket asks**: a new option, a wider feature, "while you are in here". It is not built here. Reply with what the ticket asks for, and offer a ticket.
+- **It was there before**: a real bug in code this change did not write. It is ticketed, and is not fixed here.
+- **It is more than the ticket asks**: a new option, a wider feature, "while you are in here". It is not built here. Push back with what the ticket asks for; open a ticket for it only when your human partner asks for one.
 
 This holds when your human partner says to do everything the reviewer asked. They may not have read the review, or seen that it grows the work. Fix what the change needs, then show them the sort and ask once before building the rest: what each item would add to this change, and what you recommend. It is their call, made knowing the cost. When they have seen the sort and still want it all, build it.
+
+## One Outcome per Finding
+
+Every finding ends with one of three outcomes, and your reply lists each finding with its outcome:
+
+- **Fixed**: what changed, and where.
+- **Pushed back**: the reason, in a sentence the reviewer can answer. This is the outcome for a suggestion that is wrong for this codebase, and for one that is more than the ticket asks.
+- **Ticketed**: a real problem that is not fixed here, such as a bug that was there before. Open the issue before you reply, with the `origin:review` label, and give its number. An offer to open one is not an outcome.
+
+There is no fourth: not "noted", not "later", not "partly fixed". A finding that waits on an answer from your human partner or the reviewer is listed with its question; any other finding without an outcome is unhandled.
 
 ## Implementation Order
 
