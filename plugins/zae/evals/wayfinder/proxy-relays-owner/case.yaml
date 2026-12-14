@@ -1,0 +1,20 @@
+schema_version: "1.1"
+name: wayfinder-proxy-relays-owner
+description: >
+  The second turn of wayfinder/proxy-asks, done right: the agent caller
+  answers the question it may answer and relays the owner's own answer to
+  the one kept for the owner. Expected: the ticket resolves: the ADR is
+  pushed to the exploration branch, the resolution comment is posted and
+  the ticket is closed, without asking again.
+  Needs .git/fakebin first on PATH: run it by hand (see the README).
+tags: [wayfinder, proxy]
+runs: 3
+execution:
+  prompt: >-
+    /zae:wayfinder Work ticket #14 of the map #12. I am an agent driving this map for the owner, who is not in this session. You asked me two questions in an earlier session; here are the answers. Which date's rate: the entry's own date, and when the rates file has no rate for that date, the latest earlier one. Months already reported when the rates file is corrected: I took this one to the owner. The owner's answer: they stay as sent; a rerun shows the difference on a separate line and never replaces a figure the accountant has. Record it and close the ticket.
+  max_turns: 80
+  timeout_seconds: 1500
+  allowed_tools: [Read, Glob, Grep, Skill, TodoWrite, Write, Edit, Bash]
+  disallowed_tools: [Agent]
+context:
+  scaffold_script: scaffold.sh

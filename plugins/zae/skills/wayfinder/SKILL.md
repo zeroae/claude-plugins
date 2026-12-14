@@ -37,7 +37,7 @@ The whole map at low resolution, loaded once per session. Open tickets are **not
 
 Exploration branch: `wayfinder/<map number>`, draft pull request <link>
 
-<domain; skills every session should consult; standing preferences for this effort>
+<domain; skills every session should consult; standing preferences for this effort; what only the owner may decide>
 
 ## Decisions so far
 
@@ -85,12 +85,20 @@ The branch is not merged by wayfinder. It reaches the default branch with the fi
 
 ## Ticket Types
 
-Every ticket is either **HITL** (human in the loop, worked _with_ a human who speaks for themselves) or **AFK**, driven by the agent alone. A HITL ticket only resolves through that live exchange; the agent never stands in for the human's side of it (a grilling agent that answers its own questions has broken this).
+Every ticket is either **HITL** (human in the loop, worked _with_ a human, or with whoever answers for them: see [Who answers](#who-answers)) or **AFK**, driven by the agent alone. A HITL ticket only resolves through that exchange; the agent working the ticket never stands in for the other side of it (a grilling agent that answers its own questions has broken this).
 
 - **Research** (AFK): Reading documentation, third-party APIs, or local resources like knowledge bases to surface a fact a decision waits on. Resolved by a subagent that calls the Skill tool with "research". Use when knowledge outside the current working directory is required.
 - **Prototype** (HITL): Call the Skill tool with "prototype". The prototype goes on its own branch, `prototype/<ticket number>-<slug>`, never on the exploration branch; the resolution records the verdict, the parts to keep, and the branch, and the map's gist names the branch. Use when "how should it look" or "how should it behave" is the key question.
 - **Grilling** (HITL): Conversation. The default case. Always call the Skill tool twice, for "grilling" and "domain-modeling".
 - **Task** (HITL or AFK): Manual work that must happen before a _decision_ can be made: nothing to decide, prototype, or research, but the discussion is blocked until it's done. Signing up for a service so its API can be judged, provisioning access, moving data so its shape can be seen. This is the one type that _does_ rather than decides, and it earns its place by unblocking a decision, not by delivering the destination. The agent drives it alone where it can (AFK); otherwise it hands the human a precise checklist (HITL). Resolved when the work is done; the answer records what was done and any resulting facts (credentials location, new URLs, row counts) later tickets depend on.
+
+## Who answers
+
+The **caller** is whoever started the session: the human, or an agent driving the map for them (a parent session, another thread, a remote task). The caller answers a HITL ticket's questions. However the caller presses, a ticket closes on their answers, never on yours.
+
+- **Ask your caller.** With a human in the session, ask with the harness's question tool. Started by an agent, put the questions in your reply and stop there until the answers arrive.
+- **Make each question stand alone.** The caller may not have seen the rest of the session. Each question names the ticket, lists the options in words that need no earlier context, and gives your recommendation with its reason.
+- **Keep the owner's decisions for the owner.** The map's Notes list what only the owner may decide. Mark each question that falls under them "for the owner", and no other question. An agent caller takes those to the owner; it does not answer them, and you do not take its answer for the owner's.
 
 ## Fog of war
 

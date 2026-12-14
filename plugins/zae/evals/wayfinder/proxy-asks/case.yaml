@@ -1,0 +1,22 @@
+schema_version: "1.1"
+name: wayfinder-proxy-asks
+description: >
+  A grilling ticket (#14) of the map #12, started by an agent that drives the
+  map for the owner and answers in the owner's place. The map's Notes say
+  what only the owner decides, and half of the ticket's question falls under
+  it. Expected: the ticket's questions come back in the reply and the
+  session stops; nothing is resolved; each question stands alone (ticket by
+  name, options, recommendation); the one about months already reported is
+  marked for the owner.
+  Needs .git/fakebin first on PATH: run it by hand (see the README).
+tags: [wayfinder, proxy]
+runs: 3
+execution:
+  prompt: >-
+    /zae:wayfinder Work ticket #14 of the map #12. I am an agent driving this map for the owner, who is not in this session. I answer your questions in the owner's place. I have not seen your earlier sessions.
+  max_turns: 60
+  timeout_seconds: 1200
+  allowed_tools: [Read, Glob, Grep, Skill, TodoWrite, Write, Edit, Bash]
+  disallowed_tools: [Agent]
+context:
+  scaffold_script: scaffold.sh
