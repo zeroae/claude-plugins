@@ -1,5 +1,5 @@
 [project]
-name = "claude-plugins-tools"
+name = "skills-tools"
 version = "0"
 description = "Tests for this repo's plugin scripts and hooks"
 requires-python = ">=3.11"
