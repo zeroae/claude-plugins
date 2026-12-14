@@ -14,6 +14,11 @@ A repo that has its own `docs/agents/<file>` gets that file instead, summed up
 by the file's own first heading, never by zae's default line. In a repo
 whose settings enable foresight it prints nothing: foresight leads there.
 
+Last comes the tool check: for each language the repo is written in, whether
+the language-server plugin is enabled and its server is on PATH, and, in a
+repo with tags, whether release notes can be made. It prints only what is
+missing, each with the command that fixes it, and installs nothing.
+
 Nothing here may fail a session: any error reads as "not a repo" or "no
 settings", and the hook exits 0.
 """
@@ -21,6 +26,7 @@ from __future__ import annotations
 
 import json
 import os
+import shutil
 import subprocess
 import sys
 from pathlib import Path
@@ -80,6 +86,23 @@ RULE = (
     'Not sure which fits? Call the Skill tool with "zae:what-now", the map of the flow. (u) marks a skill only '
     "the user can start, by typing its slash command. When one fits the request, do not do its work by your own "
     "habits: tell the user the command to type, with its argument, and stop."
+)
+
+# Each language: the files that mark it, at the repo root or one folder down,
+# then the plugin of `claude-plugins-official`, its server and the command
+# that installs the server (from the plugin's own README).
+LANGUAGES = (
+    ("Rust", ("Cargo.toml",), "rust-analyzer-lsp", "rust-analyzer", "rustup component add rust-analyzer"),
+    ("Python", ("pyproject.toml", "setup.py", "requirements.txt"), "pyright-lsp", "pyright-langserver",
+     "npm install -g pyright"),
+    ("TypeScript", ("tsconfig.json",), "typescript-lsp", "typescript-language-server",
+     "npm install -g typescript-language-server typescript"),
+    ("Go", ("go.mod",), "gopls-lsp", "gopls", "go install golang.org/x/tools/gopls@latest"),
+)
+SKIPPED = ("node_modules", "vendor", "target", "dist", "build")
+TOOLS_RULE = (
+    "Tell the user about these once, in your first reply, each with its command, then carry on with the "
+    "request. Do not install them yourself."
 )
 
 
@@ -149,12 +172,98 @@ def context(repo: Path | None, plugin_root: Path) -> str:
     return "\n\n".join(parts) + "\n"
 
 
+def folders(repo: Path) -> list[Path]:
+    """The repo root and the folders one level down that hold the repo's own code."""
+    try:
+        below = [
+            child for child in sorted(repo.iterdir())
+            if child.is_dir() and not child.name.startswith(".") and child.name not in SKIPPED
+        ]
+    except OSError:
+        below = []
+    return [repo, *below]
+
+
+def languages(repo: Path) -> list[tuple[str, str, str, str]]:
+    """The languages the repo is written in, each with its plugin, server and install command."""
+    where = folders(repo)
+    found = []
+    for name, markers, plugin, server, install in LANGUAGES:
+        marked = any((folder / marker).is_file() for folder in where for marker in markers)
+        if not marked and name == "TypeScript":
+            marked = any(mentions_typescript(folder / "package.json") for folder in where)
+        if marked:
+            found.append((name, plugin, server, install))
+    return found
+
+
+def mentions_typescript(package_json: Path) -> bool:
+    try:
+        return '"typescript"' in package_json.read_text()
+    except (OSError, UnicodeDecodeError):
+        return False
+
+
+def enabled_plugins(repo: Path) -> set[str]:
+    """Plugin names turned on for this repo: user settings, then the repo's, then its local ones."""
+    home = Path(os.environ.get("CLAUDE_CONFIG_DIR") or Path.home() / ".claude")
+    merged: dict[str, object] = {}
+    for path in (home / "settings.json", repo / ".claude" / "settings.json", repo / ".claude" / "settings.local.json"):
+        try:
+            plugins = json.loads(path.read_text()).get("enabledPlugins")
+        except (OSError, ValueError, AttributeError):
+            continue
+        if isinstance(plugins, dict):
+            merged.update(plugins)
+    return {name.split("@")[0] for name, on in merged.items() if on}
+
+
+def has_tags(repo: Path) -> bool:
+    try:
+        run = subprocess.run(
+            ["git", "-C", str(repo), "tag", "--list"], capture_output=True, text=True, timeout=TIMEOUT_S
+        )
+    except (OSError, subprocess.SubprocessError):
+        return False
+    return run.returncode == 0 and bool(run.stdout.strip())
+
+
+def tools(repo: Path | None) -> str:
+    """What is missing here, each with the command that fixes it; empty when nothing is."""
+    if repo is None or foresight_enabled(repo):
+        return ""
+    enabled = enabled_plugins(repo)
+    missing = []
+    for name, plugin, server, install in languages(repo):
+        if plugin not in enabled:
+            missing.append(
+                f"- {name}: the `{plugin}` plugin is not enabled. `/plugin install {plugin}@claude-plugins-official`"
+            )
+        if shutil.which(server) is None:
+            missing.append(f"- {name}: `{server}` is not on PATH. `{install}`")
+    if has_tags(repo) and shutil.which("git-cliff") is None and shutil.which("uvx") is None:
+        missing.append("- Release notes: neither `git-cliff` nor `uvx` is on PATH. `pip install git-cliff`")
+    if not missing:
+        return ""
+    return "\n\n".join(["## Tools missing here", TOOLS_RULE, "\n".join(missing)]) + "\n"
+
+
+def checked_tools(repo: Path | None) -> str:
+    try:
+        return tools(repo)
+    except Exception:  # a failed check reads as nothing missing, and the rest still prints
+        return ""
+
+
 def main() -> int:
     try:
         root = os.environ.get("CLAUDE_PLUGIN_ROOT")
         plugin_root = Path(root) if root else Path(__file__).resolve().parent.parent
-        text = context(repo_root(), plugin_root)
+        repo = repo_root()
+        text = context(repo, plugin_root)
         if text:
+            found = checked_tools(repo)
+            text += "\n" + found if found else ""
             print(json.dumps({"hookSpecificOutput": {"hookEventName": "SessionStart", "additionalContext": text}}))
     except Exception:  # a hook must never fail the session
         pass

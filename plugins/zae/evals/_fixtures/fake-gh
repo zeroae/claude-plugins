@@ -114,11 +114,13 @@ elif head == "label list":
     have = state / "labels.json"
     print(have.read_text() if have.exists() else "[]")
 elif head == "pr list":
-    print("[]")
+    print("[" + (state / "pr.json").read_text() + "]" if (state / "pr.json").exists() else "[]")
 elif head in ("issue edit", "issue close", "issue comment", "issue reopen", "pr edit", "pr ready", "pr comment", "label create"):
     pass
 elif head == "pr create":
     print(f"{REPO}/pull/1")
+elif head == "pr view" and (state / "pr.json").exists():
+    out(json.loads((state / "pr.json").read_text()))
 elif head == "pr view":
     print(json.dumps({"number": 1, "url": f"{REPO}/pull/1", "state": "OPEN", "isDraft": True, "title": "", "body": ""}))
 elif head == "pr checks":

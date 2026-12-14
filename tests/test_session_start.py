@@ -1,6 +1,7 @@
 import importlib.util
 import json
 import os
+import shutil
 import subprocess
 import sys
 from pathlib import Path
@@ -159,3 +160,111 @@ def test_a_skill_whose_folder_is_missing_is_left_out(repo, tmp_path):
 def test_a_user_only_skill_that_fits_is_handed_to_the_user(repo):
     text = load_hook().context(repo, PLUGIN)
     assert "do not do its work by your own habits: tell the user the command to type, with its argument, and stop" in text
+
+
+@pytest.fixture
+def machine(tmp_path, monkeypatch):
+    """A machine with its own settings folder and nothing but git on PATH."""
+    home = tmp_path / "claude-home"
+    home.mkdir()
+    bin_dir = tmp_path / "bin"
+    bin_dir.mkdir()
+    (bin_dir / "git").symlink_to(shutil.which("git"))
+    monkeypatch.setenv("CLAUDE_CONFIG_DIR", str(home))
+    monkeypatch.setenv("PATH", str(bin_dir))
+
+    def install(name: str) -> None:
+        tool = bin_dir / name
+        tool.write_text("#!/bin/sh\n")
+        tool.chmod(0o755)
+
+    def enable(folder: Path, name: str, on: bool = True, file: str = "settings.json") -> None:
+        folder.mkdir(parents=True, exist_ok=True)
+        (folder / file).write_text(json.dumps({"enabledPlugins": {name: on}}))
+
+    return type("Machine", (), {"home": home, "install": staticmethod(install), "enable": staticmethod(enable)})
+
+
+def test_a_missing_plugin_and_server_are_listed_with_their_commands(repo, machine):
+    (repo / "go.mod").write_text("module example.com/x\n")
+    text = load_hook().tools(repo)
+    assert text.startswith("## Tools missing here")
+    assert "Do not install them yourself." in text
+    assert "`/plugin install gopls-lsp@claude-plugins-official`" in text
+    assert "`go install golang.org/x/tools/gopls@latest`" in text
+
+
+def test_nothing_is_printed_when_nothing_is_missing(repo, machine):
+    (repo / "Cargo.toml").write_text("[package]\n")
+    machine.install("rust-analyzer")
+    machine.enable(machine.home, "rust-analyzer-lsp@claude-plugins-official")
+    assert load_hook().tools(repo) == ""
+
+
+def test_only_the_missing_half_is_listed(repo, machine):
+    (repo / "Cargo.toml").write_text("[package]\n")
+    machine.enable(repo / ".claude", "rust-analyzer-lsp@some-other-marketplace")
+    text = load_hook().tools(repo)
+    assert "plugin is not enabled" not in text
+    assert "`rust-analyzer` is not on PATH. `rustup component add rust-analyzer`" in text
+
+
+def test_a_repo_with_no_known_language_is_quiet(repo, machine):
+    (repo / "README.md").write_text("# hi\n")
+    assert load_hook().tools(repo) == ""
+
+
+def test_a_language_one_folder_down_is_found_and_deeper_or_vendored_is_not(repo, machine):
+    for folder in ("api", "node_modules", "a/b"):
+        (repo / folder).mkdir(parents=True)
+    (repo / "api" / "pyproject.toml").write_text("")
+    (repo / "node_modules" / "go.mod").write_text("")
+    (repo / "a" / "b" / "Cargo.toml").write_text("")
+    text = load_hook().tools(repo)
+    assert "Python" in text and "Go" not in text and "Rust" not in text
+
+
+def test_typescript_is_found_by_tsconfig_or_by_package_json(repo, machine):
+    (repo / "package.json").write_text('{"devDependencies": {"left-pad": "1"}}')
+    assert load_hook().tools(repo) == ""
+    (repo / "package.json").write_text('{"devDependencies": {"typescript": "5"}}')
+    assert "typescript-lsp" in load_hook().tools(repo)
+
+
+def test_local_settings_can_turn_a_plugin_off(repo, machine):
+    (repo / "go.mod").write_text("")
+    machine.install("gopls")
+    machine.enable(machine.home, "gopls-lsp@claude-plugins-official")
+    assert load_hook().tools(repo) == ""
+    machine.enable(repo / ".claude", "gopls-lsp@claude-plugins-official", on=False, file="settings.local.json")
+    assert "`gopls-lsp` plugin is not enabled" in load_hook().tools(repo)
+
+
+def test_git_cliff_is_checked_only_in_a_repo_with_tags(repo, machine):
+    git("-c", "user.name=t", "-c", "user.email=t@example.com", "commit", "-q", "--allow-empty", "-m", "x", cwd=repo)
+    assert load_hook().tools(repo) == ""
+    git("tag", "v1", cwd=repo)
+    assert "`pip install git-cliff`" in load_hook().tools(repo)
+    machine.install("uvx")
+    assert load_hook().tools(repo) == ""
+
+
+def test_bad_settings_read_as_no_plugin_enabled(repo, machine):
+    (repo / "go.mod").write_text("")
+    (machine.home / "settings.json").write_text('["not", "a", "mapping"]')
+    (repo / ".claude").mkdir()
+    (repo / ".claude" / "settings.json").write_text('{"enabledPlugins": ["gopls-lsp"]}')
+    assert "`gopls-lsp` plugin is not enabled" in load_hook().tools(repo)
+
+
+def test_main_puts_the_missing_tools_last(repo, machine):
+    (repo / "go.mod").write_text("")
+    run = subprocess.run([sys.executable, str(HOOK)], cwd=repo, capture_output=True, text=True, env=os.environ.copy())
+    text = json.loads(run.stdout)["hookSpecificOutput"]["additionalContext"]
+    assert text.index("## Agent skills (zae)") < text.index("## Tools missing here")
+
+
+def test_foresight_repo_gets_no_tool_check(repo, machine):
+    (repo / "go.mod").write_text("")
+    machine.enable(repo / ".claude", "foresight@foresight-vendored")
+    assert load_hook().tools(repo) == ""
