@@ -120,3 +120,42 @@ def test_every_repo_file_replaces_the_default_summary(repo):
     assert "plain names" in labels and "`triage:` labels" not in labels
     assert "GLOSSARY.md" not in domain and str(agents / "domain.md") in domain
     assert "GitHub issues" in section(text, "Issue tracker")  # no repo file: the default stays
+
+
+def skills_on_disk() -> dict[str, bool]:
+    found = {}
+    for path in sorted((PLUGIN / "skills").glob("*/SKILL.md")):
+        front = path.read_text().split("---", 2)[1]
+        found[path.parent.name] = "disable-model-invocation: true" in front
+    return found
+
+
+def test_lists_every_skill_once_and_marks_the_ones_only_the_user_starts(repo):
+    import re
+    text = load_hook().context(repo, PLUGIN)
+    listed = re.findall(r"^- `zae:([a-z0-9-]+)`( \(u\))?: \S", text, re.M)
+    assert sorted(name for name, _ in listed) == sorted(skills_on_disk())
+    assert {name: bool(mark) for name, mark in listed} == skills_on_disk()
+
+
+def test_the_rule_comes_before_the_list_and_names_what_now(repo):
+    text = load_hook().context(repo, PLUGIN)
+    assert text.startswith("# zae: skills first")
+    assert text.index("check whether a skill below fits") < text.index("- `zae:wayfinder`")
+    assert '"zae:what-now"' in text
+
+
+def test_a_skill_whose_folder_is_missing_is_left_out(repo, tmp_path):
+    plugin = tmp_path / "plugin"
+    (plugin / "skills" / "tdd").mkdir(parents=True)
+    (plugin / "skills" / "tdd" / "SKILL.md").write_text("---\nname: tdd\ndescription: x\n---\n")
+    (plugin / "skills" / "triage").mkdir()
+    (plugin / "skills" / "triage" / "SKILL.md").write_text("---\nname: triage\ndisable-model-invocation: true\n---\n")
+    text = load_hook().context(repo, plugin)
+    assert "- `zae:tdd`: " in text and "- `zae:triage` (u): " in text
+    assert "zae:wayfinder`" not in text and "Review and ship" not in text
+
+
+def test_a_user_only_skill_that_fits_is_handed_to_the_user(repo):
+    text = load_hook().context(repo, PLUGIN)
+    assert "do not do its work by your own habits: tell the user the command to type, with its argument, and stop" in text

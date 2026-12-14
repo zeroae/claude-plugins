@@ -239,7 +239,7 @@ Foresight is enabled at user level today. `zae` is enabled at user level in its 
 
 At `startup`, `clear` and `compact`, the hook prints:
 
-1. The skill list, grouped by stage, and the rule to check it before acting, as foresight's hook does.
+1. The skill list, grouped by stage, and the rule to check it before acting, as foresight's hook does. When a skill only the user can start fits the request, the session does not do its work by its own habits: it tells the user the command to type and stops. *(Owner's call, 2026-12-14: measured, a softer rule left the session building a ticket itself, outside `implement`.)*
 2. **Where the conventions and the tracker are**: one line each, with the absolute path under `${CLAUDE_PLUGIN_ROOT}` of the reference file. This is what Matt's skills mean by "the issue tracker should have been provided to you", so they need neither `setup-matt-pocock-skills` nor a fork to drop it. A repo that already has `docs/agents/issue-tracker.md` from an earlier setup gets that path instead.
 3. **Where the work stands**, as beads' `bd prime` does: this branch's pull request, its ticket and spec, and the next ready ticket in that spec, so a new session picks up without asking. Foresight's hook already prints the first three.
 4. **The tool check.** It looks for project files (`Cargo.toml`, `pyproject.toml`, `package.json` with TypeScript, `go.mod`, and so on). For each language found, it checks that the matching plugin from `claude-plugins-official` (`rust-analyzer-lsp`, `pyright-lsp`, `typescript-lsp`, `gopls-lsp`, ...) is enabled and its server is on `PATH`. It also checks `git-cliff` in a repo with tags. It lists what is missing and the command that fixes it.

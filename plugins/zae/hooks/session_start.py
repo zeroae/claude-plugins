@@ -1,6 +1,11 @@
 #!/usr/bin/env python3
-"""zae's SessionStart hook: tells the session where its issue tracker, triage
-labels, domain docs and conventions are described.
+"""zae's SessionStart hook: lists zae's skills with the rule to check them
+before acting, and tells the session where its issue tracker, triage labels,
+domain docs and conventions are described.
+
+The skill list is grouped by stage. A skill only the user can start is marked
+(u), read from its own frontmatter, and a skill whose folder is missing is
+left out.
 
 Matt Pocock's skills expect that to "have been provided to you", which
 `setup-matt-pocock-skills` otherwise writes into each repo. This prints the
@@ -29,6 +34,75 @@ SECTIONS = (
     ("Domain docs", "domain.md", "Single context: `GLOSSARY.md` at the repo root, ADRs in `docs/adr/`."),
     ("Conventions", "conventions.md", "Commit and pull request titles, merging, release notes, labels and issue types."),
 )
+
+# Each stage's skills, in the order of the flow, each with a one-line summary.
+STAGES = (
+    ("Plan", (
+        ("wayfinder", "chart a foggy, many-session effort as a map of decision tickets"),
+        ("grill-with-docs", "sharpen an idea by interview, recording the glossary and ADRs"),
+        ("grilling", "the interview itself, with no paper trail"),
+        ("prototype", "throwaway code that answers one design question"),
+        ("research", "read primary sources into a cited note"),
+        ("to-spec", "turn the conversation or a finished map into specs"),
+        ("to-tickets", "split a spec into tickets with blocking links"),
+        ("triage", "sort and place issues someone else opened"),
+    )),
+    ("Build", (
+        ("implement", "one ticket, built and reviewed"),
+        ("implement-spec", "a spec's tickets to one pull request"),
+        ("tdd", "one red-green slice at a time"),
+        ("diagnosing-bugs", "a hard bug, with a tight feedback loop first"),
+        ("codebase-design", "the deep-module vocabulary"),
+        ("domain-modeling", "the glossary and ADRs"),
+    )),
+    ("Review and ship", (
+        ("review", "review a branch, sized to the change"),
+        ("council", "a review by three models of different providers"),
+        ("receiving-code-review", "give each review finding one outcome"),
+        ("pr", "a pull request's title and body"),
+        ("babysit-pr", "watch a pull request through CI and review bots"),
+        ("leaving-pr-comments", "format a comment posted on GitHub"),
+        ("close-spec", "check a built spec's stories in the real app, and close it on sign-off"),
+    )),
+    ("Helpers", (
+        ("what-now", "which skill fits"),
+        ("handoff", "a portable note for another session"),
+        ("wait-what", "re-pitch a message that did not land"),
+        ("wizard", "a script for steps only a human can take"),
+        ("writing-for-agents", "writing skills and agent documents"),
+        ("unslop", "cut AI tells from any writing"),
+    )),
+)
+RULE = (
+    "Before you act on a request (a reply, a question back, a file read), check whether a skill below fits it. "
+    "If one might, call the Skill tool with its full `zae:` name and follow it; it overrides your habits, and "
+    "the user's own instructions override it. Never follow a skill from memory: the copy you remember has drifted.\n\n"
+    'Not sure which fits? Call the Skill tool with "zae:what-now", the map of the flow. (u) marks a skill only '
+    "the user can start, by typing its slash command. When one fits the request, do not do its work by your own "
+    "habits: tell the user the command to type, with its argument, and stop."
+)
+
+
+def user_only(skill_file: Path) -> bool | None:
+    """Whether only the user can start the skill; None when it cannot be read."""
+    try:
+        front = skill_file.read_text().split("---", 2)[1]
+    except (OSError, UnicodeDecodeError, IndexError):
+        return None
+    return any(line.replace(" ", "") == "disable-model-invocation:true" for line in front.splitlines())
+
+
+def skill_list(plugin_root: Path) -> str:
+    parts = ["# zae: skills first", RULE]
+    for stage, skills in STAGES:
+        lines = []
+        for name, summary in skills:
+            mark = user_only(plugin_root / "skills" / name / "SKILL.md")
+            if mark is not None:
+                lines.append(f"- `zae:{name}`{' (u)' if mark else ''}: {summary}")
+        if lines:
+            parts.append(stage + "\n" + "\n".join(lines))
+    return "\n\n".join(parts)
 
 
 def repo_root() -> Path | None:
@@ -63,7 +137,7 @@ def first_heading(path: Path) -> str:
 def context(repo: Path | None, plugin_root: Path) -> str:
     if repo is not None and foresight_enabled(repo):
         return ""
-    parts = ["## Agent skills (zae)"]
+    parts = [skill_list(plugin_root), "## Agent skills (zae)"]
     for title, name, summary in SECTIONS:
         own = repo / "docs" / "agents" / name if repo is not None and name in OVERRIDABLE else None
         if own is not None and own.is_file():
