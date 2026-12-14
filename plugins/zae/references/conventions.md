@@ -75,8 +75,11 @@ Use GitHub's native issue types:
 Set the type after creating the issue:
 `gh api -X PATCH repos/<owner>/<repo>/issues/<n> -f type=<Type>`.
 
-A milestone groups an epic's work and is named `E<n> Title`, numbered in
-order across the repo.
+A milestone groups one effort's work. Its title is a short name for the
+effort: a few words, at most 40 characters, such as "Multi-currency report".
+It carries no number or prefix (`E4`, `#4`): GitHub numbers milestones
+itself. The destination, written as a sentence, is the milestone's
+description, never its title.
 
 ## Assignment
 
