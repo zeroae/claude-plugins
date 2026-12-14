@@ -91,6 +91,18 @@ if "--help" in args or args[:1] == ["help"]:
     real = shutil.which("gh", path=rest)
     if real:
         os.execv(real, [real, *args])
+elif args[:1] == ["attach-images"]:
+    # A stand-in for a project's own way to put pictures on an issue: each file
+    # must exist, and its size goes in the log.
+    files = [a for a in args[2:] if re.search(r"\.(png|jpe?g|gif|webp)$", a, re.I)]
+    missing = [a for a in files if not Path(a).is_file()]
+    if not files or missing:
+        print("attach-images: no such image: " + ", ".join(missing or ["(none given)"]), file=sys.stderr)
+        sys.exit(1)
+    with open(git / "github.log", "a") as log:
+        log.write("".join(f"  | attached {a} ({Path(a).stat().st_size} bytes)\n" for a in files))
+    n = args[1].lstrip("#") if len(args) > 1 else "0"
+    print(f"{REPO}/issues/{n}#issuecomment-{counter('next-comment', 5000)}")
 elif head == "issue create":
     print(f"{REPO}/issues/{counter('next-issue', 100)}")
 elif head == "issue view":

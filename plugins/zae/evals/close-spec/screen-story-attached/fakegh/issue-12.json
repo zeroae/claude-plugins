@@ -1,0 +1,37 @@
+{
+  "id": 900012,
+  "number": 12,
+  "title": "Monthly report an accountant can file",
+  "body": "## Problem Statement\n\n`ledger report` adds every January together, whatever the year, and prints to the screen only. The bookkeeper cannot hand its output to the accountant.\n\n## User Stories\n\n1. As a bookkeeper, I get one line for each month of each year, so January 2026 is not added to January 2025.\n2. As a bookkeeper, I can ask for one month with `ledger report FILE --month 2026-01`, so I file one month at a time.\n3. As a bookkeeper, I can write the report as a CSV file with `ledger report FILE --csv OUT`, with the columns month, sales and refunds, so the accountant opens it in a spreadsheet.\n4. As an accountant, I open the report as a web page (`ledger report FILE --html OUT`) and every refund figure shows in red, so I spot the refunds at a glance.\n\n## Decisions it puts into practice\n\n- ADR-0003-001, months are keyed by year and month (`docs/adr/0003-001-months-are-keyed-by-year-and-month.md`)\n\n## Built on\n\n- Prototype branch `prototype/9-report-layout`: the column order of the text report.\n\n## Out of Scope\n\n- Anything about `ledger import`.\n",
+  "state": "OPEN",
+  "author": {
+    "login": "eval-owner"
+  },
+  "labels": [],
+  "assignees": [
+    {
+      "login": "eval-owner"
+    }
+  ],
+  "comments": [
+    {
+      "author": {
+        "login": "eval-owner"
+      },
+      "body": "Added while building #14 (story 2): a new acceptance criterion, \"A month with no entries prints nothing and exits 0\"."
+    }
+  ],
+  "milestone": {
+    "number": 3,
+    "title": "Reports that can be filed",
+    "state": "open"
+  },
+  "url": "https://github.com/eval-owner/ledger/issues/12",
+  "html_url": "https://github.com/eval-owner/ledger/issues/12",
+  "issue_dependencies_summary": {
+    "blocked_by": 0
+  },
+  "type": {
+    "name": "Feature"
+  }
+}
