@@ -79,6 +79,14 @@ So no repo needs setting up. A repo with its own `docs/agents/<file>` gets
 that file instead. In a repo whose settings enable foresight, the hook stays
 quiet.
 
+Last, the hook checks the tools. For each language it finds at the repo root
+or one folder down (Rust, Python, TypeScript, Go), it checks that the
+language-server plugin of `claude-plugins-official` is enabled and that its
+server is on `PATH`; in a repo with tags, it checks that `git-cliff` or `uvx`
+is there for the release notes. When something is missing, the session tells
+you once, with the command that fixes it, and installs nothing. When nothing
+is missing, the hook prints nothing about tools.
+
 ## Scripts
 
 - [`scripts/frontier`](scripts/frontier) `<parent> [--claim]`: a map's or a spec's open tickets that nobody holds and nothing blocks, and a claim on the first.
