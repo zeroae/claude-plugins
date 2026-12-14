@@ -1,0 +1,87 @@
+{
+  "labels": [
+    {
+      "name": "triage:needs-triage",
+      "color": "fbca04",
+      "description": "Maintainer needs to evaluate this issue",
+      "was": [
+        "needs-triage"
+      ]
+    },
+    {
+      "name": "triage:needs-info",
+      "color": "d876e3",
+      "description": "Waiting on the reporter for more information",
+      "was": [
+        "needs-info"
+      ]
+    },
+    {
+      "name": "triage:ready-for-agent",
+      "color": "0e8a16",
+      "description": "Fully specified, ready for an agent to build",
+      "was": [
+        "ready-for-agent"
+      ]
+    },
+    {
+      "name": "triage:ready-for-human",
+      "color": "1d76db",
+      "description": "Needs a person to build it",
+      "was": [
+        "ready-for-human"
+      ]
+    },
+    {
+      "name": "triage:wontfix",
+      "color": "ffffff",
+      "description": "Will not be actioned",
+      "was": [
+        "wontfix"
+      ]
+    },
+    {
+      "name": "triage:parked",
+      "color": "c5def5",
+      "description": "An idea parked on purpose: open, in no milestone",
+      "was": [
+        "parked"
+      ]
+    },
+    {
+      "name": "wayfinder:map",
+      "color": "5319e7",
+      "description": "A wayfinder map: the plan of one effort"
+    },
+    {
+      "name": "wayfinder:research",
+      "color": "bfd4f2",
+      "description": "Map ticket: read sources and write a note"
+    },
+    {
+      "name": "wayfinder:grilling",
+      "color": "bfd4f2",
+      "description": "Map ticket: a decision settled by interview"
+    },
+    {
+      "name": "wayfinder:prototype",
+      "color": "bfd4f2",
+      "description": "Map ticket: throwaway code that answers a question"
+    },
+    {
+      "name": "wayfinder:task",
+      "color": "bfd4f2",
+      "description": "Map ticket: work to do before the route is clear"
+    },
+    {
+      "name": "origin:review",
+      "color": "f9d0c4",
+      "description": "Opened from a review finding"
+    },
+    {
+      "name": "origin:retro",
+      "color": "f9d0c4",
+      "description": "Opened from a retro"
+    }
+  ]
+}

@@ -74,6 +74,11 @@ So no repo needs setting up. A repo with its own `docs/agents/<file>` gets
 that file instead. In a repo whose settings enable foresight, the hook stays
 quiet.
 
+## Scripts
+
+- [`scripts/frontier`](scripts/frontier) `<parent> [--claim]`: a map's or a spec's open tickets that nobody holds and nothing blocks, and a claim on the first.
+- [`scripts/labels`](scripts/labels) `[--apply]`: the labels a repo lacks. The shared ones (`triage:`, `wayfinder:`, `origin:`) are in [`labels.json`](labels.json); a repo adds its own `area:` labels in `docs/agents/labels.json`, in the same shape. `--apply` creates what is missing and renames an old name (`needs-triage`) in place. It never deletes, and leaves a label the repo has as it is. The references tell a skill to run it before it puts a label on anything.
+
 ## Output styles
 
 | Style | Description | From |

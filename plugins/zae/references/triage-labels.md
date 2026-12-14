@@ -12,4 +12,4 @@ The skills speak in terms of five canonical triage roles. This file maps those r
 | `wontfix`                  | `triage:wontfix`          | Will not be actioned                                      |
 | (none)                     | `triage:parked`           | An idea parked on purpose: open, in no milestone          |
 
-When a skill mentions a role (e.g. "apply the AFK-ready triage label"), use the corresponding label string from this table. If the repo lacks a label, create it first with `gh label create <name>`.
+When a skill mentions a role (e.g. "apply the AFK-ready triage label"), use the corresponding label string from this table. Before you apply one in a session, run `../scripts/labels --apply` (the path is from this file's folder): it makes the labels the repo lacks.

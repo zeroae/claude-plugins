@@ -1,0 +1,104 @@
+#!/usr/bin/env python3
+"""The labels a repo on GitHub should have, and what it lacks.
+
+    labels            print what the repo lacks: labels to create and to rename
+    labels --apply    create them, and rename an old name in place
+
+The shared labels are in the plugin's `labels.json` (`triage:`, `wayfinder:`
+and `origin:`). A repo adds its own, its `area:` labels say, in
+`docs/agents/labels.json`, in the same shape:
+
+    {"labels": [{"name": "area:cli", "description": "The command line"}]}
+
+Without that file only the shared labels are made. A label listed with `was`
+names takes over the first of those names the repo has, so the issues that
+carry it keep it. Nothing is ever deleted, and a label the repo already has
+keeps its colour and description. Run it from inside the repo: `gh` finds the
+repository from the current directory.
+"""
+from __future__ import annotations
+
+import argparse
+import json
+import subprocess
+import sys
+from pathlib import Path
+
+PLUGIN = Path(__file__).resolve().parent.parent
+REPO_FILE = Path("docs") / "agents" / "labels.json"
+DEFAULT_COLOR = "ededed"
+
+
+def gh(*args: str) -> str:
+    done = subprocess.run(["gh", *args], capture_output=True, text=True)
+    if done.returncode != 0:
+        sys.exit(f"labels: gh {' '.join(args)} failed: {done.stderr.strip()}")
+    return done.stdout
+
+
+def read(path: Path) -> list[dict]:
+    try:
+        labels = json.loads(path.read_text())["labels"]
+        for label in labels:
+            label["name"]
+    except (ValueError, KeyError, TypeError) as err:
+        sys.exit(f'labels: {path} must be {{"labels": [{{"name": ...}}]}}: {err!r}')
+    return labels
+
+
+def wanted() -> list[dict]:
+    labels = read(PLUGIN / "labels.json")
+    top = subprocess.run(["git", "rev-parse", "--show-toplevel"], capture_output=True, text=True)
+    own = Path(top.stdout.strip() or ".") / REPO_FILE
+    if own.is_file():
+        seen = {label["name"].lower() for label in labels}
+        labels += [label for label in read(own) if label["name"].lower() not in seen]
+    return labels
+
+
+def plan(labels: list[dict], existing: list[str]) -> list[tuple[str, dict, str]]:
+    """What to do for each wanted label the repo lacks: ("create", label, "")
+    or ("rename", label, <the old name>)."""
+    have = {name.lower(): name for name in existing}
+    taken: set[str] = set()
+    steps = []
+    for label in labels:
+        if label["name"].lower() in have:
+            continue
+        old = next((have[w.lower()] for w in label.get("was", []) if w.lower() in have and w.lower() not in taken), None)
+        if old:
+            taken.add(old.lower())
+            steps.append(("rename", label, old))
+        else:
+            steps.append(("create", label, ""))
+    return steps
+
+
+def main() -> int:
+    parser = argparse.ArgumentParser(prog="labels", description=__doc__.split("\n")[0])
+    parser.add_argument("--apply", action="store_true", help="create and rename what the repo lacks")
+    args = parser.parse_args()
+    existing = [l["name"] for l in json.loads(gh("label", "list", "--limit", "1000", "--json", "name") or "[]")]
+    steps = plan(wanted(), existing)
+    if not steps:
+        print("labels: nothing missing")
+        return 0
+    for action, label, old in steps:
+        name = label["name"]
+        color = label.get("color", DEFAULT_COLOR)
+        description = label.get("description", "")
+        if action == "rename":
+            if args.apply:
+                gh("label", "edit", old, "--name", name, "--color", color, "--description", description)
+            print(f"{'renamed' if args.apply else 'rename'}: {old} -> {name}")
+        else:
+            if args.apply:
+                gh("label", "create", name, "--color", color, "--description", description)
+            print(f"{'created' if args.apply else 'create'}: {name}")
+    if not args.apply:
+        print("labels: run again with --apply to make these changes")
+    return 0
+
+
+if __name__ == "__main__":
+    sys.exit(main())
