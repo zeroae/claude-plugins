@@ -1,0 +1,64 @@
+#!/usr/bin/env python3
+"""Release notes from git history, by git-cliff. Nothing is written to a file.
+
+    changelog                 what has merged since the last tag (all of it, with no tag)
+    changelog v1.2.0..HEAD    the commits of a range
+    changelog --tag v1.3.0    the same, under that version's heading
+
+It prints Markdown: the commit subjects grouped by type, each with the first
+paragraph of its body, to the conventions in `references/conventions.md`. A
+repo with its own `cliff.toml` at its root gets that configuration; any other
+gets the plugin's. It runs `git-cliff` when it is installed, and through `uvx`
+otherwise.
+"""
+from __future__ import annotations
+
+import argparse
+import shutil
+import subprocess
+import sys
+from pathlib import Path
+
+PLUGIN = Path(__file__).resolve().parent.parent
+
+
+def git(*args: str) -> str:
+    done = subprocess.run(["git", *args], capture_output=True, text=True)
+    if done.returncode != 0:
+        sys.exit(f"changelog: git {' '.join(args)} failed: {done.stderr.strip()}")
+    return done.stdout.strip()
+
+
+def cliff() -> list[str]:
+    if shutil.which("git-cliff"):
+        return ["git-cliff"]
+    if shutil.which("uvx"):
+        return ["uvx", "git-cliff"]
+    sys.exit("changelog: git-cliff is not installed. Install it (https://git-cliff.org/docs/installation), or install uv so it can run through uvx.")
+
+
+def main() -> int:
+    parser = argparse.ArgumentParser(prog="changelog", description=__doc__.split("\n")[0])
+    parser.add_argument("range", nargs="?", help="a git range, such as v1.2.0..HEAD")
+    parser.add_argument("--tag", help="the version these commits will be released as")
+    args = parser.parse_args()
+    root = Path(git("rev-parse", "--show-toplevel"))
+    own = root / "cliff.toml"
+    config = own if own.is_file() else PLUGIN / "cliff.toml"
+    command = [*cliff(), "--config", str(config)]
+    if args.tag:
+        command += ["--tag", args.tag]
+    if args.range:
+        command.append(args.range)
+    elif git("tag", "--list"):
+        command.append("--unreleased")
+    done = subprocess.run(command, capture_output=True, text=True, cwd=root)
+    if done.returncode != 0:
+        sys.exit(f"changelog: {' '.join(command)} failed: {done.stderr.strip()}")
+    notes = done.stdout.strip()
+    print(notes if notes else "changelog: no commits to report")
+    return 0
+
+
+if __name__ == "__main__":
+    sys.exit(main())

@@ -27,7 +27,7 @@ SECTIONS = (
     ("Issue tracker", "issue-tracker.md", "GitHub issues, through `gh`."),
     ("Triage labels", "triage-labels.md", "`triage:` labels."),
     ("Domain docs", "domain.md", "Single context: `GLOSSARY.md` at the repo root, ADRs in `docs/adr/`."),
-    ("Conventions", "conventions.md", "Commit and pull request titles, merging, labels and issue types."),
+    ("Conventions", "conventions.md", "Commit and pull request titles, merging, release notes, labels and issue types."),
 )
 
 

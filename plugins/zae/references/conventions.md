@@ -39,6 +39,14 @@ Start the body with `Closes #<ticket>` when it closes an issue.
 No changelog file is committed. Release notes come from git history: the
 titles above, grouped by type, with each Summary's first paragraph.
 
+To write release notes, or to say what changed since a version, run
+`../scripts/changelog` (the path is from this file's folder) from inside the
+repo. It prints what merged since the last tag; `../scripts/changelog
+v1.2.0..HEAD` prints a range, and `--tag v1.3.0` puts it under that version's
+heading. It needs no setup: a repo with its own `cliff.toml` gets that, any
+other gets zae's. Give its output as it is: do not reword the entries, and do
+not write them to a file in the repo.
+
 ## Labels
 
 Labels are `family:value`.
