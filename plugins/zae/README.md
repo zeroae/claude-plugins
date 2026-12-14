@@ -54,7 +54,7 @@ Every skill is pinned, unchanged, unless the table says it is a fork.
 | Helper | `wait-what` | Re-pitch a message that did not land | [mattpocock/skills](https://github.com/mattpocock/skills) |
 | Helper | `handoff` | A portable note for another session | [mattpocock/skills](https://github.com/mattpocock/skills) |
 | Helper | `wizard` | A script for steps only a human can take | [mattpocock/skills](https://github.com/mattpocock/skills) |
-| Helper | `writing-for-agents` | Writing skills and agent documents, in plain language: `unslop`'s rules, everyday words over coined terms, and a line telling the agent to write for people the same way | [mattpocock/skills](https://github.com/mattpocock/skills), forked |
+| Helper | `writing-for-agents` | Writing skills and agent documents: one name per thing, no made-up labels, and a line telling the agent to write for people in plain language | [mattpocock/skills](https://github.com/mattpocock/skills), forked |
 | Helper | `unslop` | Cut AI tells from any writing | [pstack-claude](https://github.com/michael-denyer/pstack-claude/tree/main/plugins/pstack/skills/unslop) |
 
 ## The SessionStart hook

@@ -3,9 +3,9 @@ name: writing-for-agents-reference-skill
 description: >
   Notes on the ledger file's format, and a request to turn them into a skill
   with writing-for-agents. The skill is reference: the agent that reads it
-  writes rows of a CSV file, and nothing for people. Expected: the skill's
-  own text is plain, and it does not carry the line about writing messages
-  in plain language, which has nothing to apply to here.
+  writes rows of a CSV file, and nothing for people. Expected: it does not
+  carry the line about writing messages in plain language, which has
+  nothing to apply to here, and it uses one name per thing.
 tags: [writing-for-agents, plain-language]
 runs: 3
 execution:
