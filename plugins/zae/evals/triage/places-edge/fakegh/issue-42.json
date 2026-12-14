@@ -1,0 +1,15 @@
+{
+  "id": 900042,
+  "number": 42,
+  "title": "Report for one month only",
+  "body": "I file one month at a time. `ledger report` prints every month there is, and I pick my line out of the list.\n\nCould I ask it for just the month I am filing?\n",
+  "state": "OPEN",
+  "author": {
+    "login": "a-bookkeeper"
+  },
+  "labels": [],
+  "assignees": [],
+  "comments": [],
+  "milestone": null,
+  "url": "https://github.com/eval-owner/ledger/issues/42"
+}

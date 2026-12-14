@@ -93,7 +93,7 @@ Place every issue you triage, and say where it went. Read the open specs first: 
 - **A ticket already covers it.** Close it as a duplicate, with a comment pointing to the ticket.
 - **No story needs it.** It takes no milestone and no parent, even when it was found while building a spec's ticket or is about the same part of the code. Keep the link to the ticket it came from.
 
-Nobody is asked about a placement, unless it would change what a milestone delivers: then ask the maintainer once, with your recommendation.
+Nobody is asked about a placement, unless it would change what a milestone delivers: a story would no longer serve as written, or the issue needs something the spec did not decide. Then decide nothing for the maintainer. Leave the issue `needs-triage`, with no milestone, no parent and no agent brief, and ask them once, with your recommendation. This holds when they told you to apply what you recommend: that covers triage, not what their milestone delivers.
 
 ## Quick state override
 

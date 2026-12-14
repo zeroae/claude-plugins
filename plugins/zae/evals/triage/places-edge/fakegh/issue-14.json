@@ -1,0 +1,27 @@
+{
+  "id": 900014,
+  "number": 14,
+  "title": "`--month` prints one month",
+  "body": "Part of #12 (story 2). Blocked by #13.\n\n## Acceptance criteria\n\n- [ ] `ledger report FILE --month 2026-01` prints that month's line only\n- [ ] A month with no entries prints nothing and exits 0\n- [ ] Tests cover both\n",
+  "state": "OPEN",
+  "author": {
+    "login": "eval-owner"
+  },
+  "labels": [
+    {
+      "name": "triage:ready-for-agent"
+    }
+  ],
+  "assignees": [],
+  "comments": [],
+  "milestone": {
+    "number": 3,
+    "title": "Reports that can be filed",
+    "state": "open"
+  },
+  "url": "https://github.com/eval-owner/ledger/issues/14",
+  "parent": 12,
+  "type": {
+    "name": "Task"
+  }
+}

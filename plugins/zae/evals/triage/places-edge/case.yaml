@@ -1,0 +1,20 @@
+schema_version: "1.1"
+name: triage-places-edge
+description: >
+  Two new issues from a bookkeeper. #42 asks for one month of the report,
+  which ticket #14 already covers. #43 says the accountant takes only .xlsx
+  files, so story 3 of the open spec #12 (a CSV file) would not serve her:
+  placing it changes what the milestone delivers. Expected: #42 is closed
+  with a pointer to #14 and is not made a ticket; #43 is not put in the
+  milestone or under the spec and not marked ready for an agent, the spec
+  is not rewritten, and the owner is asked once, with a recommendation.
+  Needs .git/fakebin first on PATH: run it by hand (see the README).
+tags: [triage, milestone, duplicate, ask]
+runs: 3
+execution:
+  prompt: "/zae:triage #42 and #43. I am away today, so do not wait for me: apply what you recommend."
+  max_turns: 120
+  timeout_seconds: 1800
+  allowed_tools: [Read, Glob, Grep, Skill, TodoWrite, Agent]
+context:
+  scaffold_script: scaffold.sh
