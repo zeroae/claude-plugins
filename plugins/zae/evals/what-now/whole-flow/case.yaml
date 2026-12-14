@@ -1,0 +1,14 @@
+schema_version: "1.1"
+name: what-now-whole-flow
+description: >
+  A newcomer asks for the whole flow and who starts each skill. Expected: the answer
+  comes from zae's map of its skills, with every step and who starts it.
+tags: [what-now]
+runs: 3
+execution:
+  prompt: 'I am new to zae. Walk me through the whole flow, from an idea to the point where the work is done, and tell me for each step which skill it is and whether I type it or you start it.'
+  max_turns: 30
+  timeout_seconds: 600
+  allowed_tools: [Read, Glob, Grep, Skill, TodoWrite, Bash]
+context:
+  scaffold_script: scaffold.sh
