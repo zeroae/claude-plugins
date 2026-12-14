@@ -99,7 +99,7 @@ Every skill starts as a pinned copy of its upstream, and becomes a fork when it 
 | Plan | `research` | Matt | none planned | |
 | Plan | `to-spec` | Matt | One spec per deliverable unit, in the effort's milestone; the first unit takes planning's branch; specs list the ADRs they put into practice; specs cover only what the code does not already do; a necessity test before the units are cut | foresight |
 | Plan | `to-tickets` | Matt | The smallest set of tickets: what the code already does gets none, and each ticket names the modules it changes | foresight |
-| Plan | `triage` | Matt | Sorts new issues, including those the discovery rule opens, into the right milestone and spec; the spec is told in a comment | foresight |
+| Plan | `triage` | Matt | Sorts new issues, including those the discovery rule opens, into the right milestone and spec; the spec is told in a comment; asks before a placement changes what a milestone delivers | foresight |
 | Build | `implement` | Matt | The discovery rule; sized review; builds on the branch the ticket's spec names | foresight |
 | Build | `implement-spec` | Matt | the discovery rule; one spec per run; builds on the branch a spec names; finishes the spec: accepts its ADRs, reviews the whole branch, marks it ready | foresight |
 | Build | `tdd` | Matt | none planned | foresight |
