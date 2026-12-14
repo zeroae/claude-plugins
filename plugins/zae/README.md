@@ -10,14 +10,14 @@ Call a skill as `/zae:<name>`.
 ## Install
 
 ```
-/plugin marketplace add zeroae/claude-plugins
+/plugin marketplace add zeroae/skills
 /plugin install zae@zeroae.com
 ```
 
 On Claude Code 2.1.275 or later, one step does both:
 
 ```
-/plugin install zae --marketplace zeroae/claude-plugins
+/plugin install zae --marketplace zeroae/skills
 ```
 
 zae carries the same skills as the `mattpocock-skills` plugin. Turn that one

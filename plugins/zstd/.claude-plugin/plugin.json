@@ -5,7 +5,7 @@
   "author": {
     "name": "ZeroAE"
   },
-  "repository": "https://github.com/zeroae/claude-plugins",
+  "repository": "https://github.com/zeroae/skills",
   "license": "MIT",
   "keywords": ["conventions", "standards", "commits", "github", "changelog"],
   "skills": "./skills/"

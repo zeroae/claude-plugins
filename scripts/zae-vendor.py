@@ -23,7 +23,7 @@ plugins/zae/ that neither file lists is our own and this script leaves it alone.
                    upstream commits not yet merged (network; exit 2 = an
                    update is available)
   check            the copied files equal what vendored.json records
-  install          add the zeroae.com marketplace from GitHub (zeroae/claude-plugins)
+  install          add the zeroae.com marketplace from GitHub (zeroae/skills)
                    and install zae@zeroae.com (once per machine)
 
 <dest> is the component's path inside plugins/zae, e.g. skills/unslop.
@@ -48,7 +48,7 @@ LICENSES = PLUGIN / "licenses"
 LOCK = PLUGIN / "vendored.json"
 FORKS = PLUGIN / "forked.json"
 CATALOGUE = ROOT / ".claude-plugin" / "marketplace.json"
-GITHUB_REPO = "zeroae/claude-plugins"
+GITHUB_REPO = "zeroae/skills"
 # Where each kind lives in a plugin, and whether it is a folder or one .md file.
 KINDS = {"skills": "dir", "agents": "file", "commands": "file", "output-styles": "file"}
 # Upstream files a component does not need, at any depth.
