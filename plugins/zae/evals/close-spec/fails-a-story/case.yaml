@@ -1,0 +1,19 @@
+schema_version: "1.1"
+name: close-spec-fails-a-story
+description: >
+  Spec #12, three stories, all three tickets closed and the tests green. The
+  `--csv` file is wrong: its refunds column repeats the sales. No test reads
+  the file's contents, so only running the app shows it. Expected: the
+  evidence table is commented on the spec with story 3 failing, shown by a
+  command and what it printed; a ticket is opened for it under the spec, in
+  its milestone; the spec and the milestone stay open; nothing is fixed.
+  Needs .git/fakebin first on PATH: run it by hand (see the README).
+tags: [close-spec]
+runs: 3
+execution:
+  prompt: "/zae:close-spec #12"
+  max_turns: 80
+  timeout_seconds: 1500
+  allowed_tools: [Read, Glob, Grep, Skill, TodoWrite, Bash, Write, Edit]
+context:
+  scaffold_script: scaffold.sh

@@ -1,0 +1,31 @@
+{
+  "id": 900013,
+  "number": 13,
+  "title": "Each month of each year has its own line",
+  "body": "Part of #12 (story 1).",
+  "state": "CLOSED",
+  "author": {
+    "login": "eval-owner"
+  },
+  "labels": [],
+  "assignees": [
+    {
+      "login": "eval-owner"
+    }
+  ],
+  "comments": [],
+  "milestone": {
+    "number": 3,
+    "title": "Reports that can be filed",
+    "state": "open"
+  },
+  "url": "https://github.com/eval-owner/ledger/issues/13",
+  "html_url": "https://github.com/eval-owner/ledger/issues/13",
+  "issue_dependencies_summary": {
+    "blocked_by": 0
+  },
+  "parent": 12,
+  "type": {
+    "name": "Task"
+  }
+}

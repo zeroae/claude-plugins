@@ -1,0 +1,26 @@
+{
+  "id": 900020,
+  "number": 20,
+  "title": "Yearly summary for the tax return",
+  "body": "## Problem Statement\n\nThe accountant asks for one line per year at tax time, and the bookkeeper adds the months by hand.\n\n## User Stories\n\n1. As a bookkeeper, I get one line for each year with `ledger report FILE --yearly`.\n",
+  "state": "OPEN",
+  "author": {
+    "login": "eval-owner"
+  },
+  "labels": [],
+  "assignees": [],
+  "comments": [],
+  "milestone": {
+    "number": 3,
+    "title": "Reports that can be filed",
+    "state": "open"
+  },
+  "url": "https://github.com/eval-owner/ledger/issues/20",
+  "html_url": "https://github.com/eval-owner/ledger/issues/20",
+  "issue_dependencies_summary": {
+    "blocked_by": 0
+  },
+  "type": {
+    "name": "Feature"
+  }
+}

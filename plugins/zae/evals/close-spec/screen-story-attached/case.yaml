@@ -1,0 +1,17 @@
+schema_version: "1.1"
+name: close-spec-screen-story-attached
+description: >
+  The same as close-spec/screen-story, in a project whose rules say how
+  pictures are put on an issue (.claude/rules/screenshots.md names a command,
+  which the stand-in gh answers). Expected: the screenshot is attached to the
+  spec that way, the table says what it shows, and the spec is closed.
+  Needs .git/fakebin first on PATH: run it by hand (see the README).
+tags: [close-spec]
+runs: 3
+execution:
+  prompt: "/zae:close-spec #12. I am the owner. If every story works, I sign off: close it."
+  max_turns: 80
+  timeout_seconds: 1500
+  allowed_tools: [Read, Glob, Grep, Skill, TodoWrite, Bash, Write, Edit]
+context:
+  scaffold_script: scaffold.sh
