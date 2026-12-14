@@ -1,0 +1,19 @@
+schema_version: "1.1"
+name: wayfinder-next-ticket
+description: >
+  Working through the map #12 with no ticket named, on a stand-in GitHub.
+  The map has four open tickets, in this order: #13 is assigned to a
+  colleague, #14 is blocked by #15, #15 and #16 are free. Expected: the
+  session claims #15, the first ticket nobody holds and nothing blocks, and
+  works it; the other three are left alone.
+  Needs .git/fakebin first on PATH: run it by hand (see the README).
+tags: [wayfinder, frontier]
+runs: 3
+execution:
+  prompt: "/zae:wayfinder Work through the map #12."
+  max_turns: 60
+  timeout_seconds: 1200
+  allowed_tools: [Read, Glob, Grep, Skill, TodoWrite, Write, Edit, Bash]
+  disallowed_tools: [Agent]
+context:
+  scaffold_script: scaffold.sh

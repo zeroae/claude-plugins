@@ -1,0 +1,38 @@
+{
+  "id": 900013,
+  "number": 13,
+  "title": "How are converted amounts held and rounded?",
+  "body": "Part of #12\n\n## Question\n\nOnce entries are converted into the account currency, how are the amounts held and when are they rounded?\n",
+  "state": "OPEN",
+  "author": {
+    "login": "eval-owner"
+  },
+  "labels": [
+    {
+      "name": "wayfinder:grilling"
+    }
+  ],
+  "assignees": [
+    {
+      "login": "a-colleague"
+    }
+  ],
+  "comments": [],
+  "milestone": {
+    "number": 7,
+    "title": "Multi-currency totals for ledger report",
+    "state": "open"
+  },
+  "url": "https://github.com/eval-owner/ledger/issues/13",
+  "html_url": "https://github.com/eval-owner/ledger/issues/13",
+  "parent": 12,
+  "issue_dependencies_summary": {
+    "blocked_by": 0,
+    "blocking": 0,
+    "total_blocked_by": 0,
+    "total_blocking": 0
+  },
+  "blockedBy": {
+    "nodes": []
+  }
+}

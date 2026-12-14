@@ -1,0 +1,88 @@
+#!/usr/bin/env python3
+"""The frontier of a map or a spec on GitHub: its open sub-issues that nobody
+is assigned to and nothing open blocks, in the parent's order.
+
+    frontier <parent>           print the takeable tickets as a JSON list
+    frontier <parent> --claim   assign the first one to you and print it
+
+Run it from inside the repo: `gh` finds the repository from the current
+directory. One API call lists the frontier. `--claim` adds one to assign the
+ticket and one to read it back; when someone else was assigned at the same
+moment, the login that sorts first keeps the ticket and the other moves on to
+the next one. With nothing to take, `--claim` prints `null`.
+"""
+from __future__ import annotations
+
+import argparse
+import json
+import subprocess
+import sys
+
+
+def gh(*args: str) -> str:
+    done = subprocess.run(["gh", *args], capture_output=True, text=True)
+    if done.returncode != 0:
+        sys.exit(f"frontier: gh {' '.join(args)} failed: {done.stderr.strip()}")
+    return done.stdout
+
+
+def children(parent: int) -> list[dict]:
+    out = gh("api", "--paginate", "--slurp", f"repos/{{owner}}/{{repo}}/issues/{parent}/sub_issues")
+    pages = json.loads(out or "[]")
+    # --slurp wraps the pages in a list; a stand-in gh may print one flat page.
+    if pages and isinstance(pages[0], list):
+        return [issue for page in pages for issue in page]
+    return pages
+
+
+def takeable(issue: dict) -> bool:
+    blocked = (issue.get("issue_dependencies_summary") or {}).get("blocked_by", 0)
+    return issue.get("state", "").lower() == "open" and not issue.get("assignees") and not blocked
+
+
+def brief(issue: dict) -> dict:
+    return {
+        "number": issue["number"],
+        "title": issue.get("title", ""),
+        "url": issue.get("html_url", ""),
+        "labels": [label["name"] for label in issue.get("labels", [])],
+    }
+
+
+def claim(issue: dict) -> bool:
+    """Assign the ticket to the gh account. False when another session won it."""
+    number = str(issue["number"])
+    gh("issue", "edit", number, "--add-assignee", "@me")
+    after = json.loads(gh("api", f"repos/{{owner}}/{{repo}}/issues/{number}") or "{}")
+    logins = sorted(a["login"] for a in after.get("assignees") or [])
+    if len(logins) < 2:
+        return True
+    me = gh("api", "user", "--jq", ".login").strip()
+    if logins[0] == me:
+        return True
+    gh("issue", "edit", number, "--remove-assignee", "@me")
+    return False
+
+
+def main() -> int:
+    parser = argparse.ArgumentParser(prog="frontier", description=__doc__.split("\n\n")[0])
+    parser.add_argument("parent", help="the map's or spec's issue number")
+    parser.add_argument("--claim", action="store_true", help="assign the first takeable ticket to you")
+    args = parser.parse_args()
+    parent = int(args.parent.lstrip("#"))
+
+    frontier = [issue for issue in children(parent) if takeable(issue)]
+    if not args.claim:
+        print(json.dumps([brief(issue) for issue in frontier], indent=2))
+        return 0
+    for issue in frontier:
+        if claim(issue):
+            print(json.dumps(brief(issue), indent=2))
+            return 0
+    print("null")
+    print(f"frontier: nothing to take under #{parent}", file=sys.stderr)
+    return 0
+
+
+if __name__ == "__main__":
+    sys.exit(main())
