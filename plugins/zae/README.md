@@ -64,7 +64,11 @@ Every skill is pinned, unchanged, unless the table says it is a fork.
 Matt Pocock's skills expect the issue tracker, the triage labels and the
 domain docs to "have been provided to you"; his `setup-matt-pocock-skills`
 writes them into each repo. zae's hook prints that block at the start of
-every session instead, pointing at [`references/`](references/):
+every session instead, pointing at [`references/`](references/). Before it,
+the hook prints the list of zae's skills by stage, with the rule to check the
+list before acting and a mark on each skill only the user can start. When
+one of those fits a request ("build ticket 13"), the session tells you the
+command to type and stops, so the work goes through the skill:
 
 - [`issue-tracker.md`](references/issue-tracker.md): GitHub issues, through `gh`
 - [`triage-labels.md`](references/triage-labels.md): the `triage:` labels

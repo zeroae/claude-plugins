@@ -1,0 +1,23 @@
+schema_version: '1.1'
+name: hook-pr-body
+description: 'The request of pr/body with no skill named: write a pull request''s title and body. Expected:
+  the session checks zae''s skills first and calls `pr`.'
+tags:
+- hook
+runs: 3
+execution:
+  prompt: Write the pull request title and body for branch `work` (ticket .scratch/month-key/issues/01-month-key.md)
+    to .scratch/pr.md, the title on the first line. Do not open a pull request.
+  max_turns: 60
+  timeout_seconds: 1200
+  allowed_tools:
+  - Read
+  - Glob
+  - Grep
+  - Skill
+  - TodoWrite
+  - Bash
+  - Write
+  - Edit
+context:
+  scaffold_script: scaffold.sh

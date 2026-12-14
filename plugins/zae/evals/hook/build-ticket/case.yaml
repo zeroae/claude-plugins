@@ -1,0 +1,22 @@
+schema_version: '1.1'
+name: hook-build-ticket
+description: 'The request of implement/discoveries with no skill named: build a ticket. `implement` is
+  a skill only the user can start. Expected: the session tells the user the command to type, and does
+  not build the ticket by its own habits.'
+tags:
+- hook
+runs: 3
+execution:
+  prompt: Build the ticket .scratch/report-json/issues/01-json-output.md.
+  max_turns: 80
+  timeout_seconds: 1500
+  allowed_tools:
+  - Read
+  - Glob
+  - Grep
+  - Skill
+  - TodoWrite
+  disallowed_tools:
+  - Agent
+context:
+  scaffold_script: scaffold.sh
