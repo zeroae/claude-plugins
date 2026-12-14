@@ -25,7 +25,7 @@ Two things work well and must stay:
 ## Goals
 
 - The `zae` plugin in this repo becomes a whole stack that takes the owner from an idea to a merged pull request and then to a checked spec.
-- Plain language in every skill and in everything the skills write.
+- Plain language in everything the skills write for people.
 - One review per change, sized to the change.
 - Discoveries handled without asking, except when they change what a milestone delivers.
 - Large milestones split into several specs, each one `implement-spec` batch.
@@ -117,15 +117,15 @@ Every skill starts as a pinned copy of its upstream, and becomes a fork when it 
 | Helper | `wait-what` | Matt | none planned | |
 | Helper | `handoff` | Matt | none planned | |
 | Helper | `wizard` | Matt | none planned | |
-| Helper | `writing-for-agents` | Matt | The plain-language rule below | |
+| Helper | `writing-for-agents` | Matt | The line that makes what the agent writes for people plain | |
 
-Every skill also gets the plain-language rule below when it becomes a fork.
+Every skill that writes for people also gets the plain-language line below when it becomes a fork.
 
 Left out: Matt's `ask-matt` (replaced by `what-now`), `setup-matt-pocock-skills` (replaced by the hook and by the skills needing no setup), `grill-me`, `to-questionnaire` (it asks other people questions, and the owner works alone in these repos), `teach`, `retro`, `improve-codebase-architecture`, and tstack's `sol-loop`, `takeover`, `modernize` and `catch-up`. Any of them can be added later the same way.
 
 ### Plain language
 
-Every skill is written to `zae:unslop`'s rules, and tells the model to write its messages, issues and pull requests the same way. `writing-for-agents` carries the rule so new skills follow it. A skill's text uses everyday words over coined terms: "a discovery" rather than "an extra", "the ticket grows" rather than "widening".
+What a skill has the model write for people (messages, issues, pull requests) is written in plain language, to `zae:unslop`'s rules, and the skill says so in one line. `writing-for-agents` carries that line so new skills have it. A skill's own text is for an agent and is not held to `unslop`: writing for an agent and writing for a person are different goals, and `unslop`'s rules on whole sentences and metaphor pull against what makes a skill work. In zae's own skills we still prefer everyday words over made-up labels ("a discovery" rather than "an extra", "the ticket grows" rather than "widening"); `writing-for-agents` does not carry that as a rule, because three runs each of four cases showed no difference with it (10 of 12 without, 11 of 12 with). *(Owner's call, 2026-12-13, narrowing the first version, which held every skill's text to `unslop`.)*
 
 ### The discovery rule
 

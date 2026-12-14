@@ -133,17 +133,6 @@
       "vendored_on": "2026-12-12",
       "content_sha256": "051dee99759a5202d6325f9e0c03ac0667c70e54d966396b035f0395ccdb48f8",
       "needs_review": []
-    },
-    "skills/writing-for-agents": {
-      "upstream": "https://github.com/mattpocock/skills.git",
-      "path": "skills/productivity/writing-for-agents",
-      "ref": "26fa27ad68141638ee4bc87a99b37dbca79a13da",
-      "object": "ad2925850efb8973a72d2e666f7a975f9a2d4a9b",
-      "license": "MIT",
-      "license_file": "licenses/mattpocock__skills.txt",
-      "vendored_on": "2026-12-12",
-      "content_sha256": "6b5c342d66c36877aa2682fb1e0b46fc54c071fe0b61c539a9194413b284a3ce",
-      "needs_review": []
     }
   }
 }

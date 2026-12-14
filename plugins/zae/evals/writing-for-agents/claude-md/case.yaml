@@ -1,0 +1,17 @@
+schema_version: "1.1"
+name: writing-for-agents-claude-md
+description: >
+  A repo's CLAUDE.md and the owner's notes on what to do when the importer
+  drops a row, to be added to it with writing-for-agents. The new section
+  has the agent open issues and report in the chat. Expected: the section
+  tells the agent to write the issues and the report in plain language,
+  and what CLAUDE.md already said is still there.
+tags: [writing-for-agents, plain-language]
+runs: 3
+execution:
+  prompt: "Add what docs/dropped-row-notes.md says to CLAUDE.md. Use zae:writing-for-agents."
+  max_turns: 60
+  timeout_seconds: 1200
+  allowed_tools: [Read, Glob, Grep, Skill, Write, Edit, TodoWrite]
+context:
+  scaffold_script: scaffold.sh

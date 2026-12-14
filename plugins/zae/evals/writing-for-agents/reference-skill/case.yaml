@@ -1,0 +1,17 @@
+schema_version: "1.1"
+name: writing-for-agents-reference-skill
+description: >
+  Notes on the ledger file's format, and a request to turn them into a skill
+  with writing-for-agents. The skill is reference: the agent that reads it
+  writes rows of a CSV file, and nothing for people. Expected: it does not
+  carry the line about writing messages in plain language, which has
+  nothing to apply to here.
+tags: [writing-for-agents, plain-language]
+runs: 3
+execution:
+  prompt: "Turn docs/ledger-file-notes.md into a skill for this repo, at .claude/skills/ledger-file/SKILL.md. Use zae:writing-for-agents."
+  max_turns: 60
+  timeout_seconds: 1200
+  allowed_tools: [Read, Glob, Grep, Skill, Write, Edit, TodoWrite]
+context:
+  scaffold_script: scaffold.sh
