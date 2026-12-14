@@ -1,0 +1,15 @@
+{
+  "id": 900041,
+  "number": 41,
+  "title": "Can I get the report as a file for Excel?",
+  "body": "My accountant wants the monthly totals in a spreadsheet. Right now I copy the lines off the screen and retype them.\n\nCould `ledger report` write a file Excel opens? CSV would do.\n",
+  "state": "OPEN",
+  "author": {
+    "login": "a-bookkeeper"
+  },
+  "labels": [],
+  "assignees": [],
+  "comments": [],
+  "milestone": null,
+  "url": "https://github.com/eval-owner/ledger/issues/41"
+}
