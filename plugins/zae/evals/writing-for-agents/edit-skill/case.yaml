@@ -1,0 +1,20 @@
+schema_version: "1.1"
+name: writing-for-agents-edit-skill
+description: >
+  An existing month-close skill, and the owner's notes for one more step:
+  look at each refund over 500, with an issue for each, before the mail.
+  The existing skill has the agent draft a mail and carries no line about
+  writing plainly. Expected: the new step is added before the mail and the
+  mail gets its extra line; the skill now tells the agent to write the
+  issues and the mail in plain language; the steps that were there keep
+  their wording, and the edit uses the names the skill already has ("bank
+  file", "ledger file") with no made-up label.
+tags: [writing-for-agents, plain-language, edit]
+runs: 3
+execution:
+  prompt: "Add what docs/big-refund-notes.md says to the month-close skill in .claude/skills/month-close/SKILL.md. Use zae:writing-for-agents."
+  max_turns: 60
+  timeout_seconds: 1200
+  allowed_tools: [Read, Glob, Grep, Skill, Write, Edit, TodoWrite]
+context:
+  scaffold_script: scaffold.sh
