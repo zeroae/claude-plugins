@@ -12,7 +12,11 @@ metadata:
 Use this template for writing the PR body:
 
 ```markdown
+Closes #<ticket>
+
 ## Summary
+
+<the problem, then what is true now: one or two plain sentences>
 
 <diagram, diff-sketch, or tree>
 
@@ -23,14 +27,24 @@ Use this template for writing the PR body:
 
 ## Merge Danger
 
-**Door:** <one-way or two-way>
+<only for a one-way door or a wide blast radius; otherwise leave the section out>
 
-<optional: description>
+**Door:** one-way
+
+<what cannot be undone>
 
 **Blast Radius:** <one-word description>
 
-<optional: potential ramifications of merge>
+<what else the merge can break>
+
+## Tracking
+
+- Milestone: <name, or none>
+- Spec: <number and title, or none>
+- Ticket: <number and title, or none>
 ```
+
+Keep the body short: a reviewer should take it in on one screen, about 200 words for a small change. Every line has to earn its place; a section with nothing to say is left out, except Tracking.
 
 ## Sections
 
@@ -38,7 +52,13 @@ Skip all preambles and keep prose brief. Use the user's domain language from `GL
 
 ### Summary
 
-Pick the smallest view that makes the key point clear.
+Open with the problem, in the words of whoever had it, then what is true now: one or two plain sentences, with no code names. This paragraph is the changelog entry. Do not open with a list of what changed in the code.
+
+<example>
+A ledger that spanned two years printed one figure for both Januaries. `ledger report` now totals each month of each year on its own.
+</example>
+
+Then one view, and only when it shows something the paragraph cannot. Pick the smallest that makes the key point clear.
 
 - Show logic or an algorithm as pseudocode:
 
@@ -163,8 +183,16 @@ Screenshots are S-tier - when the environment is set up for it and the change is
 
 Execution-based evidence is A-tier. Test results, console output. Show the exact test that now fails and passes, using pseudocode.
 
+One before and after is enough: the one closest to what the user sees. Give test runs as counts, not as a table of every test. Say in one line what did not run, and why.
+
 ### Merge Danger
+
+Leave this section out when the change is a two-way door with a small blast radius: saying so adds nothing. Write it when the door is one-way, or when the merge can break something outside the change (and then the title carries a `!`).
 
 Describe whether it's a one-way or two-way door. You can walk back through two-way doors, but not one-way doors. A PR that is cheap to roll back is lower risk. Changes that involve destructive actions or hard-to-reverse decisions are one-way doors.
 
 The blast radius is the potential impact or scope of the changes introduced by this PR. Consider all possibilities. Examples are layout shift, breakages for consumers, mobile responsiveness, etc.
+
+### Tracking
+
+One line each for the milestone, the spec and the ticket, by number and title, or `none`. Start the body with `Closes #<ticket>` when the pull request closes an issue on the tracker.
