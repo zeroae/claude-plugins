@@ -1,0 +1,15 @@
+{
+  "id": 900041,
+  "number": 41,
+  "title": "My accountant cannot use the report",
+  "body": "Every month I send my accountant the totals. She keeps everything in a spreadsheet, so I copy the lines off the screen and retype them for her, and last month I got one wrong.\n\nIs there a way to get them out of `ledger` without retyping?\n",
+  "state": "OPEN",
+  "author": {
+    "login": "a-bookkeeper"
+  },
+  "labels": [],
+  "assignees": [],
+  "comments": [],
+  "milestone": null,
+  "url": "https://github.com/eval-owner/ledger/issues/41"
+}

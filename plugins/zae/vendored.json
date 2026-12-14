@@ -101,17 +101,6 @@
       "content_sha256": "24e482a6a7e065284272d8f5f73c7c6c80f303e26cdd47626e53af6b6b4f0808",
       "needs_review": []
     },
-    "skills/triage": {
-      "upstream": "https://github.com/mattpocock/skills.git",
-      "path": "skills/engineering/triage",
-      "ref": "26fa27ad68141638ee4bc87a99b37dbca79a13da",
-      "object": "4cb951d62ecccaed601cdc5f9a1b7b3d8a799635",
-      "license": "MIT",
-      "license_file": "licenses/mattpocock__skills.txt",
-      "vendored_on": "2026-12-12",
-      "content_sha256": "9527f41a340d28965a68b6ab0c88744680e86af25ddb1f145580314afbc9d255",
-      "needs_review": []
-    },
     "skills/unslop": {
       "upstream": "https://github.com/michael-denyer/pstack-claude.git",
       "path": "plugins/pstack/skills/unslop",

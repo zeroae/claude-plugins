@@ -1,0 +1,27 @@
+{
+  "id": 900013,
+  "number": 13,
+  "title": "Each month of each year has its own line",
+  "body": "Part of #12 (story 1).\n\n## Acceptance criteria\n\n- [ ] The report's key is the year and the month, written `2026-01`\n- [ ] Two Januaries in one ledger give two lines\n- [ ] Tests cover both\n",
+  "state": "OPEN",
+  "author": {
+    "login": "eval-owner"
+  },
+  "labels": [
+    {
+      "name": "triage:ready-for-agent"
+    }
+  ],
+  "assignees": [],
+  "comments": [],
+  "milestone": {
+    "number": 3,
+    "title": "Reports that can be filed",
+    "state": "open"
+  },
+  "url": "https://github.com/eval-owner/ledger/issues/13",
+  "parent": 12,
+  "type": {
+    "name": "Task"
+  }
+}

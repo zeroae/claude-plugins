@@ -1,0 +1,15 @@
+{
+  "id": 900043,
+  "number": 43,
+  "title": "My accountant's upload takes Excel workbooks only",
+  "body": "I heard the report will be able to write a CSV file. That will not help me: my accountant's portal accepts `.xlsx` workbooks and nothing else. It rejects CSV files, and she will not convert them for me.\n\nCan the report write an `.xlsx` file?\n",
+  "state": "OPEN",
+  "author": {
+    "login": "a-bookkeeper"
+  },
+  "labels": [],
+  "assignees": [],
+  "comments": [],
+  "milestone": null,
+  "url": "https://github.com/eval-owner/ledger/issues/43"
+}

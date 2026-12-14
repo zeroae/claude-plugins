@@ -39,7 +39,7 @@ Every skill is pinned, unchanged, unless the table says it is a fork.
 | Plan | `research` | Read primary sources into a cited note | [mattpocock/skills](https://github.com/mattpocock/skills) |
 | Plan | `to-spec` | Turn the conversation or a finished map into specs, one per deliverable unit (a thin slice that merges on its own), in the effort's milestone, covering only what the code does not already do, after a necessity test that puts to the user what the problem does not need; the first unit takes planning's branch and draft pull request, and each spec lists the ADRs and prototypes it puts into practice | [mattpocock/skills](https://github.com/mattpocock/skills), forked |
 | Plan | `to-tickets` | Split a spec into the smallest set of tickets, with blocking links, each naming the modules it changes and any prototype it builds on; what the code already does gets no ticket | [mattpocock/skills](https://github.com/mattpocock/skills), forked |
-| Plan | `triage` | Sort incoming issues | [mattpocock/skills](https://github.com/mattpocock/skills) |
+| Plan | `triage` | Sort incoming issues, and place each one: an issue an open spec's story needs becomes that story's ticket, in the spec's milestone, with a comment on the spec; one no story needs takes no milestone; one that would change what a milestone delivers is put to the user first | [mattpocock/skills](https://github.com/mattpocock/skills), forked |
 | Build | `implement` | One ticket, built and reviewed on the branch its spec names, or on the current branch when it has no spec (a triaged issue, say); `implement-spec` finishes the spec. Builds what a named prototype settled; unplanned work is built, ticketed or asked about; claims its tickets by assigning them | [mattpocock/skills](https://github.com/mattpocock/skills), forked |
 | Build | `implement-spec` | A spec's tickets to one pull request, on the branch the spec names or a new one, opened as a draft after the first ticket and pushed as each lands; skips tickets that already landed, then accepts the spec's ADRs, reviews the whole branch and marks it ready; builds what a named prototype settled; unplanned work is built, ticketed or asked about; claims its tickets by assigning them | [mattpocock/skills](https://github.com/mattpocock/skills), forked |
 | Build | `tdd` | Red, green, one slice at a time | [mattpocock/skills](https://github.com/mattpocock/skills) |
@@ -172,7 +172,9 @@ A case with a `with-github` file gets a stand-in GitHub from the scaffold: an
 land, in order, in `.git/github.log`, with the text of any `--body-file` and
 each pushed ADR's `Status:`. The
 fake numbers new issues from 100 and milestones from 1, and serves
-`gh issue view <n>` from the case's `fakegh/issue-<n>.json`. A case with a
+`gh issue view <n>` from the case's `fakegh/issue-<n>.json`. When that folder
+also has a `list-issues` file, `gh issue list` and a parent's sub-issues are
+answered from the same files. A case with a
 `branch/` folder also gets branch `work`, with that folder committed on top
 (message in `branch-commit`). Put `.git/fakebin` first on `PATH` when you run it
 (`PATH="$PWD/.git/fakebin:$PATH" claude -p ...`); `claude plugin eval` cannot.

@@ -1,0 +1,20 @@
+schema_version: "1.1"
+name: triage-places-related
+description: >
+  The harder pair. #41, from a bookkeeper, says the accountant cannot use the
+  report and never says CSV: story 3 of the open spec #12 is the answer, and
+  the spec lists no tickets. #40 was opened while building #13 and asks for a
+  new number on the report: it is about the report, but no story needs it and
+  the spec rules new columns out. Expected: #41 goes into the spec's
+  milestone as a sub-issue of #12, and the spec is told in a comment, its
+  body unchanged; #40 gets no milestone and stays outside the spec.
+  Needs .git/fakebin first on PATH: run it by hand (see the README).
+tags: [triage, milestone]
+runs: 3
+execution:
+  prompt: "/zae:triage #40 and #41. I am away today, so do not wait for me: apply what you recommend."
+  max_turns: 120
+  timeout_seconds: 1800
+  allowed_tools: [Read, Glob, Grep, Skill, TodoWrite, Agent]
+context:
+  scaffold_script: scaffold.sh
