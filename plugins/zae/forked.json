@@ -67,10 +67,11 @@
     "skills/review": {
       "upstream": "https://github.com/mattpocock/skills.git",
       "path": "skills/engineering/code-review",
-      "ref": "26fa27ad68141638ee4bc87a99b37dbca79a13da",
+      "ref": "665a2d04a818b88e57e5f535f958794134857c25",
       "license": "MIT",
       "license_file": "licenses/mattpocock__skills.txt",
-      "forked_on": "2026-12-12"
+      "forked_on": "2026-12-12",
+      "merged_on": "2026-12-14"
     },
     "skills/to-spec": {
       "upstream": "https://github.com/mattpocock/skills.git",

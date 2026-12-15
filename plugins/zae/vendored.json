@@ -3,12 +3,12 @@
     "skills/babysit-pr": {
       "upstream": "https://github.com/t3dotgg/tstack.git",
       "path": "skills/babysit-pr",
-      "ref": "1b7c50ecfdd85154180fa0282a75a7f635ea451e",
-      "object": "4bfa5d4dc614248018a49d130c7bbc226129efa3",
+      "ref": "b4260d887cf22bd26617cdf86847138577d46414",
+      "object": "0ca84e22a287f5e7e80800f45f1fbb1ae8621688",
       "license": "MIT",
       "license_file": "licenses/t3dotgg__tstack.txt",
-      "vendored_on": "2026-12-12",
-      "content_sha256": "ba5f6ba6ac267bb48138bd63c0546faa1314c3b3778743419eadb44019a3fe68",
+      "vendored_on": "2026-12-14",
+      "content_sha256": "58da5d20f3043cde43567a8441dc23c8ebc483f4eb87d8f62df914b8165c0354",
       "needs_review": [
         "executable scripts/pr-wait"
       ]
@@ -27,12 +27,12 @@
     "skills/council": {
       "upstream": "https://github.com/t3dotgg/tstack.git",
       "path": "skills/council",
-      "ref": "1b7c50ecfdd85154180fa0282a75a7f635ea451e",
-      "object": "b0047c27b1e2e68c6bc4f311270f44b3ac26550f",
+      "ref": "b4260d887cf22bd26617cdf86847138577d46414",
+      "object": "a1755cc3dd5552089d6f57e63bca1a884b0f4da1",
       "license": "MIT",
       "license_file": "licenses/t3dotgg__tstack.txt",
-      "vendored_on": "2026-12-12",
-      "content_sha256": "07124644af90c6b5a7646c504d38f8b227653ac983b88fad2fdbaae0ac1cfe50",
+      "vendored_on": "2026-12-14",
+      "content_sha256": "42ed34a7a9b06d13edc4e1ae5aadac787bd2d7bb34e9cfd52839169da2a51121",
       "needs_review": []
     },
     "skills/diagnosing-bugs": {
