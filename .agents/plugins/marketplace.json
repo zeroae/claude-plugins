@@ -1,0 +1,12 @@
+{
+  "name": "zeroae",
+  "plugins": [
+    {
+      "name": "zae",
+      "source": {
+        "source": "local",
+        "path": "./plugins/zae"
+      }
+    }
+  ]
+}

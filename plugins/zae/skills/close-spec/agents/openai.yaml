@@ -1,0 +1,5 @@
+interface:
+  display_name: "Close Spec"
+  short_description: "Verify user stories and close the spec on owner sign-off"
+policy:
+  allow_implicit_invocation: false
