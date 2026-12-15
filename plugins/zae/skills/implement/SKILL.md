@@ -16,7 +16,7 @@ Otherwise, when the repo has a GitHub remote (`gh repo view` answers) and you ar
 
 When the ticket or its spec names a prototype's branch, read the branch before writing code (`git fetch`, then `git diff <default branch>...<prototype branch>`). Build the parts to keep as the prototype settled them, rewritten properly for production, and leave its scaffolding behind. Building a part to keep differently is a decision the spec did not make: ask, as below.
 
-Use `zae:tdd` where possible, at pre-agreed seams.
+Use `zae:tdd` where possible. The seams were agreed when the ticket was written: test at the public interface its acceptance criteria name, and do not stop to confirm them with the user.
 
 Run typechecking regularly, single test files regularly, and the full test suite once at the end.
 
@@ -37,7 +37,7 @@ Once done, commit your work to the current branch.
 
 Then use `zae:review` to review the work. It fixes what it finds and reviews the fixes, round after round, without asking.
 
-Then, when the repo has a GitHub remote and the work is not on a spec's branch, call the Skill tool with "full-stop": it opens the pull request, watches it through CI and review bots, and stops when it is ready to merge. When the user said "full send", call it with "full-send" instead, which goes on to merge. On a spec's branch, the spec's draft pull request carries the work and `implement-spec` finishes it.
+Then, when the repo has a GitHub remote and the work is not on a spec's branch, use `zae:full-stop`: it opens the pull request, watches it through CI and review bots, and stops when it is ready to merge. When the user said "full send", use `zae:full-send` instead, which goes on to merge. On a spec's branch, the spec's draft pull request carries the work and `implement-spec` finishes it.
 
 If you open a pull request, assign it to whoever drives the work and request no reviewers.
 

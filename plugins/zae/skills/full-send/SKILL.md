@@ -34,19 +34,19 @@ Start from what is already there:
 2. **Prove it:** Verify every change directly (repro before/after, repo checks,
    or running the app for UI/runtime work). Delete temporary repro tests unless
    they clear the repo's testing bar.
-3. **Open the PR:** Rebase onto the latest default branch. Call the Skill tool
-   with "pr" for the title and the body, and open a real PR (not a draft),
+3. **Open the PR:** Rebase onto the latest default branch. Use `zae:pr`
+   for the title and the body, and open a real PR (not a draft),
    assigned to you, with no reviewers requested:
    `gh pr create --assignee @me`. Attach screenshots when they help and you
    have a way to upload them.
-4. **Babysit to green:** Once the PR is filed, call the Skill tool with
-   "babysit-pr" to stay active through CI and review bots. Prove any fixes
+4. **Babysit to green:** Once the PR is filed, use `zae:babysit-pr`
+   to stay active through CI and review bots. Prove any fixes
    before pushing.
    Where it waits with `pr-wait`, pass `--until green` unless Greptile or
    Macroscope reviews this repo's pull requests: the default, `ready`, waits
    for one of them and never ends in a repo that has neither.
 5. **Merge:** When the merge gate passes, squash-merge, unless the repo's
-   `CLAUDE.md` names another method:
+   `AGENTS.md` or `CLAUDE.md` names another method:
    `gh pr merge <n> --squash --match-head-commit <sha>`, never `--admin`. If a merge queue or auto-merge is used, wait until GitHub
    shows the PR as merged.
 6. **Report:** Share the PR link, merge commit, proof, and decisions made.
