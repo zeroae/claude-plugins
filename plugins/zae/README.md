@@ -5,9 +5,22 @@ skills, tstack's pull request shepherding and a few others, each pinned to an
 upstream commit, and changes them one at a time where we work differently.
 The plan is in
 [the design](../../docs/superpowers/specs/2026-12-11-own-skill-stack-design.md).
-Call a skill as `/zae:<name>`.
+Call a skill as `$zae:<name>` in Codex or `/zae:<name>` in Claude Code.
 
 ## Install
+
+### Codex CLI
+
+```bash
+codex plugin marketplace add zeroae/skills
+codex plugin add zae@zeroae
+```
+
+Open `/hooks` in Codex, review and trust zae's SessionStart hook, then start
+a new session. Try `$zae:what-now`. For a local checkout, replace
+`zeroae/skills` with the absolute path to the repository root.
+
+### Claude Code
 
 ```
 /plugin marketplace add zeroae/skills
@@ -42,7 +55,7 @@ Every skill is pinned, unchanged, unless the table says it is a fork.
 | Plan | `triage` | Sort incoming issues, and place each one: an issue an open spec's story needs becomes that story's ticket, in the spec's milestone, with a comment on the spec; one no story needs takes no milestone; one that would change what a milestone delivers is put to the user first | [mattpocock/skills](https://github.com/mattpocock/skills), forked |
 | Build | `implement` | One ticket, built and reviewed on the branch its spec names, or on the current branch when it has no spec (a triaged issue, say); `implement-spec` finishes the spec. Builds what a named prototype settled; unplanned work is built, ticketed or asked about; claims its tickets by assigning them | [mattpocock/skills](https://github.com/mattpocock/skills), forked |
 | Build | `implement-spec` | A spec's tickets to one pull request, on the branch the spec names or a new one, opened as a draft after the first ticket and pushed as each lands; skips tickets that already landed, then accepts the spec's ADRs, reviews the whole branch and marks it ready; builds what a named prototype settled; unplanned work is built, ticketed or asked about; claims its tickets by assigning them | [mattpocock/skills](https://github.com/mattpocock/skills), forked |
-| Build | `tdd` | Red, green, one slice at a time | [mattpocock/skills](https://github.com/mattpocock/skills) |
+| Build | `tdd` | Red, green, one slice at a time | [mattpocock/skills](https://github.com/mattpocock/skills), forked |
 | Build | `diagnosing-bugs` | A hard bug, with a tight feedback loop first | [mattpocock/skills](https://github.com/mattpocock/skills) |
 | Build | `codebase-design` | The deep-module vocabulary | [mattpocock/skills](https://github.com/mattpocock/skills) |
 | Review | `review` | Review a branch, sized to the change: one reviewer for a small change, council for a large or risky one; fixes what it finds and reviews again until clean, stuck or round 5, without asking | [mattpocock/skills](https://github.com/mattpocock/skills) `code-review`, forked |
@@ -54,7 +67,7 @@ Every skill is pinned, unchanged, unless the table says it is a fork.
 | Close | `close-spec` | After a spec's tickets merge: get evidence that each user story works in the real app, write it as a table on the spec, open a ticket for a story that fails, and close the spec (and the milestone, after its last spec) only when the owner signs off | Our own |
 | Helper | `what-now` | The map of zae's skills, from idea to a closed spec: which one to call next, and whether the user must type it | Our own, after foresight's |
 | Helper | `wait-what` | Re-pitch a message that did not land | [mattpocock/skills](https://github.com/mattpocock/skills) |
-| Helper | `handoff` | A portable note for another session | [mattpocock/skills](https://github.com/mattpocock/skills) |
+| Helper | `handoff` | A portable note for another session | [mattpocock/skills](https://github.com/mattpocock/skills), forked |
 | Helper | `wizard` | A script for steps only a human can take | [mattpocock/skills](https://github.com/mattpocock/skills) |
 | Helper | `writing-for-agents` | Writing skills and agent documents; a document that has the agent write for people tells it to write in plain language | [mattpocock/skills](https://github.com/mattpocock/skills), forked |
 | Helper | `unslop` | Cut AI tells from any writing | [pstack-claude](https://github.com/michael-denyer/pstack-claude/tree/main/plugins/pstack/skills/unslop) |
@@ -76,13 +89,13 @@ command to type and stops, so the work goes through the skill:
 - [`conventions.md`](references/conventions.md): titles, merging, labels and issue types
 
 So no repo needs setting up. A repo with its own `docs/agents/<file>` gets
-that file instead. In a repo whose settings enable foresight, the hook stays
-quiet.
+that file instead. In Claude Code, enabling foresight in the repo silences
+the hook. Codex ignores Claude settings.
 
-Last, the hook checks the tools. For each language it finds at the repo root
+In Claude Code, for each language the hook finds at the repo root
 or one folder down (Rust, Python, TypeScript, Go), it checks that the
 language-server plugin of `claude-plugins-official` is enabled and that its
-server is on `PATH`; in a repo with tags, it checks that `git-cliff` or `uvx`
+server is on `PATH`. In a repo with tags, both hosts check that `git-cliff` or `uvx`
 is there for the release notes. When something is missing, the session tells
 you once, with the command that fixes it, and installs nothing. When nothing
 is missing, the hook prints nothing about tools.
@@ -162,6 +175,21 @@ upstream's changes again; it then loses its link to upstream. Keep its
 license file in `licenses/` and say where it came from in the table above.
 
 ## Testing skills
+
+### Codex CLI
+
+`uv run pytest tests/test_codex.py tests/test_session_start.py` checks a
+temporary install, the skills Codex can select automatically, and the hook
+output. The install test skips when the Codex CLI is absent.
+
+For live evaluations, install this checkout as above and trust its hook.
+Codex caches a copy, so reinstall after edits. From the repo root, run
+`uv run pytest -q plugins/zae/evals/codex.py`. This uses three read-only
+Codex sessions on your account in throwaway ledger repos. They check the
+command for a build request, the next step after a merge, and an explicit
+`$zae:close-spec` request with an open ticket.
+
+### Claude Code
 
 `evals/` holds [`claude plugin eval`](https://code.claude.com/docs/en/plugin-evals)
 cases for the skills we changed: `evals/<skill>/<case>/`, each with a

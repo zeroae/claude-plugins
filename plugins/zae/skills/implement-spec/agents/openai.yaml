@@ -1,5 +1,5 @@
 interface:
   display_name: "Implement Spec"
-  short_description: "Implement the result of /to-spec and /to-tickets in code."
+  short_description: "Build the tickets of a spec on one integration branch."
 policy:
   allow_implicit_invocation: false

@@ -46,17 +46,6 @@
       "content_sha256": "d4de1fd8b4d9f069e2711e71372eedf1d431e0ef3c1d9ffccfac8d88b40eb00f",
       "needs_review": []
     },
-    "skills/handoff": {
-      "upstream": "https://github.com/mattpocock/skills.git",
-      "path": "skills/productivity/handoff",
-      "ref": "26fa27ad68141638ee4bc87a99b37dbca79a13da",
-      "object": "44fecd2acde867438e5373f50921487af6313a83",
-      "license": "MIT",
-      "license_file": "licenses/mattpocock__skills.txt",
-      "vendored_on": "2026-12-12",
-      "content_sha256": "a9d9f0621b3f2a920863c6224058d7be482e05cc11a4dd68fcd1762507580e26",
-      "needs_review": []
-    },
     "skills/leaving-pr-comments": {
       "upstream": "https://github.com/t3dotgg/tstack.git",
       "path": "skills/leaving-pr-comments",
@@ -77,17 +66,6 @@
       "license_file": "licenses/mattpocock__skills.txt",
       "vendored_on": "2026-12-12",
       "content_sha256": "696606faa085e6a66bac3b5205c8855c12e2b2f98ebb17f5ab88a6c6398ad82f",
-      "needs_review": []
-    },
-    "skills/tdd": {
-      "upstream": "https://github.com/mattpocock/skills.git",
-      "path": "skills/engineering/tdd",
-      "ref": "26fa27ad68141638ee4bc87a99b37dbca79a13da",
-      "object": "c1721392e602fd19c205036c1e79a375ffca7690",
-      "license": "MIT",
-      "license_file": "licenses/mattpocock__skills.txt",
-      "vendored_on": "2026-12-12",
-      "content_sha256": "24e482a6a7e065284272d8f5f73c7c6c80f303e26cdd47626e53af6b6b4f0808",
       "needs_review": []
     },
     "skills/unslop": {

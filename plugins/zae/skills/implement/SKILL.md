@@ -14,7 +14,7 @@ When the ticket's spec names a `Branch:`, build on that branch and push it when 
 
 When the ticket or its spec names a prototype's branch, read the branch before writing code (`git fetch`, then `git diff <default branch>...<prototype branch>`). Build the parts to keep as the prototype settled them, rewritten properly for production, and leave its scaffolding behind. Building a part to keep differently is a decision the spec did not make: ask, as below.
 
-Call the Skill tool with "tdd" where possible, at pre-agreed seams.
+Use `zae:tdd` where possible, at pre-agreed seams.
 
 Run typechecking regularly, single test files regularly, and the full test suite once at the end.
 
@@ -33,7 +33,7 @@ The first three need nobody's answer. Do not ask about them, and do not leave on
 
 Once done, commit your work to the current branch.
 
-Then call the Skill tool with "review" to review the work. It fixes what it finds and reviews the fixes, round after round, without asking.
+Then use `zae:review` to review the work. It fixes what it finds and reviews the fixes, round after round, without asking.
 
 If you open a pull request, assign it to whoever drives the work and request no reviewers.
 

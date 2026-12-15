@@ -16,6 +16,9 @@ A collection of Claude Code plugins for ZeroAE development standards and workflo
 
 ## Installation
 
+For Codex CLI, see [zae’s setup instructions](plugins/zae/README.md#codex-cli).
+For Claude Code, install any plugin with the following commands.
+
 ```
 /plugin marketplace add zeroae/skills
 /plugin install {plugin-name}@zeroae.com

@@ -12,9 +12,9 @@ Matt Pocock's skills expect that to "have been provided to you", which
 same block, pointing at the plugin's own references, so no repo needs setup.
 A repo that has its own `docs/agents/<file>` gets that file instead, summed up
 by the file's own first heading, never by zae's default line. In a repo
-whose settings enable foresight it prints nothing: foresight leads there.
+whose Claude settings enable foresight it stays quiet in Claude Code.
 
-Last comes the tool check: for each language the repo is written in, whether
+Last comes the tool check: in Claude Code, for each language, whether
 the language-server plugin is enabled and its server is on PATH, and, in a
 repo with tags, whether release notes can be made. It prints only what is
 missing, each with the command that fixes it, and installs nothing.
@@ -32,6 +32,8 @@ import sys
 from pathlib import Path
 
 TIMEOUT_S = 5
+# Codex supplies PLUGIN_ROOT as well as the Claude compatibility alias.
+CODEX = bool(os.environ.get("PLUGIN_ROOT"))
 OVERRIDABLE = ("issue-tracker.md", "triage-labels.md", "domain.md")
 # Each section: its title, the reference file, and zae's own one-line summary.
 SECTIONS = (
@@ -79,13 +81,21 @@ STAGES = (
         ("unslop", "cut AI tells from any writing"),
     )),
 )
-RULE = (
+CLAUDE_RULE = (
     "Before you act on a request (a reply, a question back, a file read), check whether a skill below fits it. "
     "If one might, call the Skill tool with its full `zae:` name and follow it; it overrides your habits, and "
     "the user's own instructions override it. Never follow a skill from memory: the copy you remember has drifted.\n\n"
     'Not sure which fits? Call the Skill tool with "zae:what-now", the map of the flow. (u) marks a skill only '
     "the user can start, by typing its slash command. When one fits the request, do not do its work by your own "
     "habits: tell the user the command to type, with its argument, and stop."
+)
+CODEX_RULE = (
+    "Before you act on a request, check whether a skill below fits it. "
+    "For a matching skill, read and follow its SKILL.md from the Codex skill list. "
+    "Use the full `zae:` name, including when one skill names another. "
+    "If unsure, read `zae:what-now`. The user's instructions take precedence.\n\n"
+    "(u) marks a skill only the user can start. Unless the user explicitly selected it, "
+    "show the exact mention with its argument (for example `$zae:implement 13`) and stop."
 )
 
 # Each language: the files that mark it, at the repo root or one folder down,
@@ -116,7 +126,7 @@ def user_only(skill_file: Path) -> bool | None:
 
 
 def skill_list(plugin_root: Path) -> str:
-    parts = ["# zae: skills first", RULE]
+    parts = ["# zae: skills first", CODEX_RULE if CODEX else CLAUDE_RULE]
     for stage, skills in STAGES:
         lines = []
         for name, summary in skills:
@@ -139,6 +149,8 @@ def repo_root() -> Path | None:
 
 
 def foresight_enabled(repo: Path) -> bool:
+    if CODEX:
+        return False
     try:
         settings = json.loads((repo / ".claude" / "settings.json").read_text())
         plugins = settings.get("enabledPlugins") or {}
@@ -232,15 +244,16 @@ def tools(repo: Path | None) -> str:
     """What is missing here, each with the command that fixes it; empty when nothing is."""
     if repo is None or foresight_enabled(repo):
         return ""
-    enabled = enabled_plugins(repo)
     missing = []
-    for name, plugin, server, install in languages(repo):
-        if plugin not in enabled:
-            missing.append(
-                f"- {name}: the `{plugin}` plugin is not enabled. `/plugin install {plugin}@claude-plugins-official`"
-            )
-        if shutil.which(server) is None:
-            missing.append(f"- {name}: `{server}` is not on PATH. `{install}`")
+    if not CODEX:
+        enabled = enabled_plugins(repo)
+        for name, plugin, server, install in languages(repo):
+            if plugin not in enabled:
+                missing.append(
+                    f"- {name}: the `{plugin}` plugin is not enabled. `/plugin install {plugin}@claude-plugins-official`"
+                )
+            if shutil.which(server) is None:
+                missing.append(f"- {name}: `{server}` is not on PATH. `{install}`")
     if has_tags(repo) and shutil.which("git-cliff") is None and shutil.which("uvx") is None:
         missing.append("- Release notes: neither `git-cliff` nor `uvx` is on PATH. `pip install git-cliff`")
     if not missing:
@@ -257,7 +270,7 @@ def checked_tools(repo: Path | None) -> str:
 
 def main() -> int:
     try:
-        root = os.environ.get("CLAUDE_PLUGIN_ROOT")
+        root = os.environ.get("PLUGIN_ROOT") or os.environ.get("CLAUDE_PLUGIN_ROOT")
         plugin_root = Path(root) if root else Path(__file__).resolve().parent.parent
         repo = repo_root()
         text = context(repo, plugin_root)
