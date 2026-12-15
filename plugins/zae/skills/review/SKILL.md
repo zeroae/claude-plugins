@@ -91,7 +91,14 @@ The stop rule in step 6 replaces council's "until all delegates are satisfied".
 
 ### 6. Fix and review again
 
-A finding **must be fixed** when it is a Correctness bug in the lines this change wrote that real input can reach, an acceptance criterion not met or partly met, or a breach of a documented standard. These are reported, not fixed, and never start another round: smells, nits and suggestions; edge cases no real input reaches; and bugs that were already there before the change, which get an issue each (unassigned, linked to the ticket) and are listed under **New issues**.
+A finding **must be fixed** when it is a Correctness bug in the lines this change wrote that real input can reach, an acceptance criterion not met or partly met, or a breach of a documented standard.
+
+Every other finding is not fixed and never starts another round: smells, nits and suggestions; edge cases no real input reaches; bugs that were already there before the change. Each one still ends one of two ways, decided by you without asking:
+
+- **An issue**: it is wrong, or worth someone's time later. A bug that was already there, an edge case that gives wrong output, a gap in the docs, a smell worth removing. Open one issue each (unassigned, linked to the ticket) and list it under **New issues**.
+- **Dropped**: it is not a problem here. Say so in one line with the reason ("fine at this size", "the repo's standard allows it").
+
+Nothing is reported as "not fixed", "left as is" or "known gap" without one of the two.
 
 After each round, without asking anyone:
 
@@ -116,6 +123,6 @@ End with one line each:
 
 - The size and its reason, and who reviewed (one reviewer, council, or three reviewers on the same model), with per-round scores for a council or fallback review.
 - The rounds run, why the loop stopped (clean, stuck or round 5), and what was fixed.
-- The number of findings left under each heading, and the worst one under each.
+- The findings not fixed under each heading: each with its issue, or the reason it was dropped.
 
 When the change has an open pull request, put the `## Ticket` checklist in its body (keep the closing references), and council's results as `council` describes.
