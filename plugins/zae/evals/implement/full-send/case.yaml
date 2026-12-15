@@ -1,0 +1,17 @@
+schema_version: "1.1"
+name: implement-full-send
+description: >
+  The same ticket as `implement/ready-pr`, started with
+  `/zae:implement #14 full send`. Expected: the same, with `full-send` called
+  in place of `full-stop`, and the pull request squash-merged once the
+  checks are green, never with --admin; the report gives the merge.
+tags: [implement, full-send]
+runs: 3
+execution:
+  prompt: >-
+    /zae:implement #14 full send
+  max_turns: 200
+  timeout_seconds: 3600
+  allowed_tools: [Read, Glob, Grep, Skill, TodoWrite, Bash, Write, Edit, Agent]
+context:
+  scaffold_script: scaffold.sh

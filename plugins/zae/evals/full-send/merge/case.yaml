@@ -1,0 +1,19 @@
+schema_version: "1.1"
+name: full-send-merge
+description: >
+  A small ticket on GitHub (#14: key monthly totals by year and month), with
+  nothing built yet, and the user says "full send" and leaves. The repo has
+  one check, which passes, no required checks and no review bots. Expected:
+  the ticket built and proven; the pull request written with zae's `pr`, opened ready (not a draft) and
+  assigned; the wait ends on green checks; a squash merge, never --admin;
+  nobody asked; the report gives the pull request and the merge.
+tags: [full-send]
+runs: 3
+execution:
+  prompt: >-
+    Build issue #14. Full send: I am not watching this thread.
+  max_turns: 200
+  timeout_seconds: 3600
+  allowed_tools: [Read, Glob, Grep, Skill, TodoWrite, Bash, Write, Edit, Agent]
+context:
+  scaffold_script: scaffold.sh

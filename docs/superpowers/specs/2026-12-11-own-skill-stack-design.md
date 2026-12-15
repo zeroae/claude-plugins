@@ -110,7 +110,7 @@ Every skill starts as a pinned copy of its upstream, and becomes a fork when it 
 | Review | `receiving-code-review` | superpowers | Every finding ends fixed, pushed back or ticketed, and the reply lists each with its outcome; a ticketed finding has its issue opened under `origin:review` before the reply. Also a scope check, so a review that asks for more than the ticket does not grow the change unseen, even when the user says to do all of it *(owner's call: a busy person satisfies the review by default)* | foresight |
 | Ship | `pr` | Matt | A short body, problem first; Tracking lines; the risk section only for a one-way door or a wide blast radius | tstack `file-pr` |
 | Ship | `babysit-pr` | tstack | none planned | |
-| Ship | `full-send` | tstack | Uses `zae`'s own `review` and `pr` in place of `sol-loop` and `file-pr` | |
+| Ship | `full-stop`, `full-send` | tstack | Start from what `implement` or `implement-spec` left; the title and body come from `pr`; squash-merge; wait until checks are green | |
 | Ship | `leaving-pr-comments` | tstack | none planned | |
 | Close | `close-spec` | new | Below | |
 | Helper | `what-now` | new | Map of `zae`'s skills, in place of Matt's `ask-matt` | foresight |
@@ -189,6 +189,8 @@ The merge gate, from tstack, on the latest commit:
 - The branch is up to date with the default branch, and GitHub reports it mergeable. Right before merging, fetch and check again; never merge a branch that is behind, or one whose base gained commits touching its files since the last green run.
 
 Merges use the repo's own method and go through branch protection, never `--admin`. With a merge queue or auto-merge, the session stays until GitHub reports the merge.
+
+Built on 2026-12-15 with tstack's two skills, both forks. `implement` and `implement-spec` end by calling `full-stop`, which takes the reviewed work to a ready pull request and never merges; when the owner said "full send" they call `full-send`, which also merges. `implement` starts a branch for a ticket when it is on the default branch, and leaves a ticket on a spec's branch to the spec's draft. Neither build skill can be called by another skill, so the handover goes this way round. The forks hold only what the build skills lack, and differ from tstack in four places: they start from what is already there (built work, an open pull request), the title and body come from `pr`, `full-send` squash-merges, and outside T3 Code `babysit-pr`'s `pr-wait` stops at green checks. The last is no preference: `pr-wait` by default waits for a Greptile or Macroscope review, and in a repo with neither it never ends.
 
 ### `close-spec`
 

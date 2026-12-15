@@ -43,7 +43,7 @@ Communication to and from subagents should be sparse. Communicate primarily thro
 
    Then use `zae:review` on the integration branch. It fixes what it finds and reviews the fixes, round after round, without asking; each round's fixes go to one fresh **implementer subagent**.
 
-8. If a draft PR exists, push the review fixes, rewrite its body (keeping the closing references), comment the review's reports on it, and only then mark it ready for review. Otherwise, resolve each ticket the way the issue tracker closes work, and report the integration branch. End the PR body and your report with the **Also built** and **New issues** headings below.
+8. If a draft PR exists, push the review fixes, rewrite its body (keeping the closing references), comment the review's reports on it, and only then mark it ready for review. Then call the Skill tool with "full-stop", which watches it through CI and review bots and stops when it is ready to merge; when the user said "full send", call it with "full-send" instead, which goes on to merge. Otherwise, resolve each ticket the way the issue tracker closes work, and report the integration branch. End the PR body and your report with the **Also built** and **New issues** headings below.
 
 9. Clean up all **implementer subagent** worktrees.
 

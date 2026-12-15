@@ -69,6 +69,8 @@ STAGES = (
         ("receiving-code-review", "give each review finding one outcome"),
         ("pr", "a pull request's title and body"),
         ("babysit-pr", "watch a pull request through CI and review bots"),
+        ("full-stop", "take built work to a pull request that is ready to merge"),
+        ("full-send", "the same, and merge it, when the user says full send"),
         ("leaving-pr-comments", "format a comment posted on GitHub"),
         ("close-spec", "check a built spec's stories in the real app, and close it on sign-off"),
     )),
