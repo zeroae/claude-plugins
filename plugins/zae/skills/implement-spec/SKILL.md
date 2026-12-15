@@ -33,7 +33,7 @@ Communication to and from subagents should be sparse. Communicate primarily thro
    - sorts any work the ticket did not plan by the rule below, and reports what it built and what issues it opened;
    - merges the integration branch tip into its own branch before reporting done
 
-   Give each implementer the rule below, word for word, in its brief.
+   Give each implementer the absolute path of the rule's file (below) in its brief, to read before it builds.
 
 5. Once an **implementer subagent** completes, merge its work to the integration branch with a **merger subagent**. Then push the integration branch and open or update the draft pull request (below).
 
@@ -43,7 +43,7 @@ Communication to and from subagents should be sparse. Communicate primarily thro
 
    Then use `zae:review` on the integration branch. It fixes what it finds and reviews the fixes, round after round, without asking; each round's fixes go to one fresh **implementer subagent**.
 
-8. If a draft PR exists, push the review fixes, rewrite its body (keeping the closing references), comment the review's reports on it, and only then mark it ready for review. Then use `zae:full-stop`, which watches it through CI and review bots and stops when it is ready to merge; when the user said "full send", use `zae:full-send` instead, which goes on to merge. Otherwise, resolve each ticket the way the issue tracker closes work, and report the integration branch. End the PR body and your report with the **Also built** and **New issues** headings below.
+8. If a draft PR exists, push the review fixes, rewrite its body (keeping the closing references), comment the review's reports on it, and only then mark it ready for review. Then use `zae:full-stop`, which watches it through CI and review bots and stops when it is ready to merge; when the user said "full send", use `zae:full-send` instead, which goes on to merge. Otherwise, resolve each ticket the way the issue tracker closes work, and report the integration branch. End the PR body and your report with the **Also built** and **New issues** headings the rule's file describes.
 
 9. Clean up all **implementer subagent** worktrees.
 
@@ -59,16 +59,7 @@ Without a GitHub remote, there is no pull request: report the integration branch
 
 ## Work the tickets did not plan
 
-Building a ticket turns up work it did not plan: a bug next to the code being touched, a missing piece, a rule the data breaks. Every one ends up in the issue tracker; what is decided is how the work gets done. Sort each by the user stories in the spec and its tickets:
+Read `../../references/unplanned-work.md` from this skill's directory (use its absolute path) before the first implementer starts: it is the rule for sorting every piece of work a ticket did not plan, and it names the headings your report ends with. In a spec's run:
 
-- **Widen: a story needs it, and it is part of this ticket's work.** Build it in this ticket, the same way as the rest. Add it to the ticket as a new acceptance criterion, ticked once built. Comment on the spec: the criterion, the story it serves, and the ticket it was added to.
-- **New ticket: a story needs it, but it is a piece of work of its own.** Open a ticket for it under the spec, unassigned, with its acceptance criteria and blocking links, and comment on the spec the same way. It joins the task graph: build it in this run once it is on the frontier.
-- **New issue: no story needs it.** Open an issue for it, unassigned: what was seen, where, and why it matters, with a link to the ticket. It does not go under the spec. Do not build it here. Carry on.
-- **Ask: a story cannot be met as written, or meeting it needs a decision the spec did not make.** Stop before writing code for that story. An implementer reports it to you instead of asking the user. You ask the user one question: what was found, the options, and the one you recommend, with the reason. Hold the tickets that depend on the answer, keep building the rest, and comment the decision on the spec once the user replies.
-
-The first three need nobody's answer. Do not ask about them, and do not leave one as a remark in a report.
-
-End your report to the user (and the pull request body, if there is one) with these headings, leaving out any that would be empty:
-
-- **Also built**: each piece of unplanned work built, the story it serves, and the ticket that now lists it.
-- **New issues**: each ticket and issue opened, with its link or path, and whether it is under the spec.
+- **A new ticket joins the task graph.** Build it in this run once it is on the frontier.
+- **An implementer reports an "ask" to you**, and you ask the user. Hold the tickets that depend on the answer, and keep building the rest.

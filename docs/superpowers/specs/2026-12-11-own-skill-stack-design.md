@@ -136,6 +136,8 @@ When building a ticket turns up work it did not plan, the work always ends up in
 3. **New issue.** No story needs it. The agent opens an issue outside the spec, linked to the ticket, and carries on. Nobody is asked.
 4. **Ask.** It changes what the milestone delivers: a story cannot be met as written, or meeting it needs a decision the spec did not make. The agent asks the owner (or the proxy) once, with its recommendation, and waits; the answer is commented on the spec.
 
+The rule is written once, in `plugins/zae/references/unplanned-work.md`; `implement` and `implement-spec` read it and each add only what differs for them.
+
 There is no "record only" outcome. The spec's body stays as planned; what changed while building is in its comments, so `close-spec` reads both.
 
 ### Sized review
