@@ -81,9 +81,11 @@ Start one sub-agent, in the foreground, with a fresh context. Its prompt holds:
 
 ### 5b. Large or risky: council
 
-Call the Skill tool with `council`. Give it the diff commands, the commit list, the ticket, the standards files and the smell baseline, and ask each member to report under the same three headings as in 5a and to give a score out of 10.
+Use `zae:council`. Give it the diff commands, the commit list, the ticket, the standards files and the smell baseline, and ask each member to report under the same three headings as in 5a and to give a score out of 10.
 
-Council needs three providers (in T3 Code, through `orchestrator_capabilities` and `delegate_task`). When three cannot be reached, or a member named in `CLAUDE.md` is unavailable, do not stop and do not ask: run three Claude reviewers instead, as sub-agents in parallel, each with a fresh context and the same material. One reviews Correctness, one the Ticket, one Standards (with the smell baseline); each gives a score out of 10. The report and the pull request say that the three reviewers were all Claude, and why.
+Council needs three providers. In T3 Code, check `orchestrator_capabilities` before using `delegate_task`. If a requested member is unavailable, report that and respect the caller's model choices and the host's rules on substitutions.
+
+When fewer than three providers are available and the host and caller allow a fallback, run three fresh, parallel sub-agents on the current model. Give each the same material. One reviews Correctness, one the Ticket, and one Standards (including the smell baseline). Each gives a score out of 10. Say in the report and pull request which model actually ran and why. If the host cannot run the three reviewers, report the gap.
 
 The stop rule in step 6 replaces council's "until all delegates are satisfied".
 
@@ -94,7 +96,7 @@ A finding **must be fixed** when it is a Correctness bug in the lines this chang
 After each round, without asking anyone:
 
 1. **Fix** every finding that must be fixed, test-first where a test can show it, and commit. An orchestrator that writes no code itself (`implement-spec`) gives the round's fixes to one fresh implementer sub-agent. A finding you judge wrong is not fixed: write down why; it is reported with your reason, and does not count as left.
-2. **Review again** only the fix's own lines (`git diff <last reviewed commit>`), with the same kind of reviewer as round 1 (one reviewer, council, or the same three Claude reviewers). Do not size the change again. Give the reviewers the earlier rounds' findings and your reasons for any you did not fix.
+2. **Review again** only the fix's own lines (`git diff <last reviewed commit>`), with the same kind of reviewer as round 1 (one reviewer, council, or three fresh reviewers on the same model). Do not size the change again. Give the reviewers the earlier rounds' findings and your reasons for any you did not fix.
 
 Stop when any of these holds:
 
@@ -112,7 +114,7 @@ Present the last state of the findings under `## Correctness`, `## Ticket` and `
 
 End with one line each:
 
-- The size and its reason, and who reviewed (one reviewer, council, or three Claude reviewers), with council's scores per round.
+- The size and its reason, and who reviewed (one reviewer, council, or three reviewers on the same model), with per-round scores for a council or fallback review.
 - The rounds run, why the loop stopped (clean, stuck or round 5), and what was fixed.
 - The number of findings left under each heading, and the worst one under each.
 

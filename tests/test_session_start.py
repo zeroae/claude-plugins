@@ -264,6 +264,23 @@ def test_main_puts_the_missing_tools_last(repo, machine):
     assert text.index("## Agent skills (zae)") < text.index("## Tools missing here")
 
 
+def test_codex_routes_skills_without_claude_tools(repo, machine):
+    (repo / "go.mod").write_text("")
+    git("-c", "user.name=t", "-c", "user.email=t@example.com", "commit", "-q", "--allow-empty", "-m", "x", cwd=repo)
+    git("tag", "v1", cwd=repo)
+    machine.enable(repo / ".claude", "foresight@foresight-vendored")
+    # Codex supplies both names for compatibility with Claude plugins.
+    run = subprocess.run(
+        [sys.executable, str(HOOK)], cwd=repo, capture_output=True, text=True, check=True,
+        env={**os.environ, "PLUGIN_ROOT": str(PLUGIN), "CLAUDE_PLUGIN_ROOT": str(PLUGIN)},
+    )
+    text = json.loads(run.stdout)["hookSpecificOutput"]["additionalContext"]
+    assert "$zae:implement" in text and "`zae:close-spec` (u)" in text
+    assert "SKILL.md" in text and "Skill tool" not in text
+    assert "gopls" not in text and "/plugin install" not in text
+    assert "git-cliff" in text
+
+
 def test_foresight_repo_gets_no_tool_check(repo, machine):
     (repo / "go.mod").write_text("")
     machine.enable(repo / ".claude", "foresight@foresight-vendored")

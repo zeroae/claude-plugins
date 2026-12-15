@@ -31,7 +31,8 @@ Two things work well and must stay:
 - Large milestones split into several specs, each one `implement-spec` batch.
 - A step after building that checks a spec's user stories and closes it.
 - A proxy model can stand in for the owner in wayfinder.
-- Language servers that match the repo, checked at the start of each session.
+- Support Claude Code and Codex CLI with the same skills. Both use T3 Code tools when available.
+- In Claude Code, check the repo's language servers at the start of each session.
 - Each skill records which upstream file it came from, and we can see upstream's later changes to it.
 - Every change to a skill is tested: it fails before the change and passes after.
 
@@ -39,7 +40,6 @@ Two things work well and must stay:
 
 - **Foresight and the FINsight repo do not change.** Other people use foresight, and the owner does not want to retrain them yet. A later move of FINsight onto `zae` is a separate project.
 - No support for trackers other than GitHub. All of the owner's repos use GitHub issues, with native sub-issues and dependencies.
-- No support for harnesses other than Claude Code. Where T3 Code offers a tool (`delegate_task`, `watch_pull_request`), skills use it and fall back to Claude Code's own tools.
 - pstack's principles (`poteto-mode` and the `principle-*` skills) are left out for now; the owner does not know them well yet. `unslop` already lives in `zae`.
 
 ## Anti-goals
@@ -102,11 +102,11 @@ Every skill starts as a pinned copy of its upstream, and becomes a fork when it 
 | Plan | `triage` | Matt | Sorts new issues, including those the discovery rule opens, into the right milestone and spec; the spec is told in a comment; asks before a placement changes what a milestone delivers | foresight |
 | Build | `implement` | Matt | The discovery rule; sized review; builds on the branch the ticket's spec names | foresight |
 | Build | `implement-spec` | Matt | the discovery rule; one spec per run; builds on the branch a spec names; finishes the spec: accepts its ADRs, reviews the whole branch, marks it ready | foresight |
-| Build | `tdd` | Matt | none planned | foresight |
+| Build | `tdd` | Matt | Names zae's design and review skills on either host | foresight |
 | Build | `diagnosing-bugs` | Matt | none planned | |
 | Build | `codebase-design` | Matt | none planned | |
 | Review | `code-review` (renamed `review` when it becomes a fork) | Matt | sized review | foresight |
-| Review | `council` | tstack | Three Claude reviewers when other providers cannot be reached | |
+| Review | `council` | tstack | The review skill handles the single-provider fallback | |
 | Review | `receiving-code-review` | superpowers | Every finding ends fixed, pushed back or ticketed, and the reply lists each with its outcome; a ticketed finding has its issue opened under `origin:review` before the reply. Also a scope check, so a review that asks for more than the ticket does not grow the change unseen, even when the user says to do all of it *(owner's call: a busy person satisfies the review by default)* | foresight |
 | Ship | `pr` | Matt | A short body, problem first; Tracking lines; the risk section only for a one-way door or a wide blast radius | tstack `file-pr` |
 | Ship | `babysit-pr` | tstack | none planned | |
@@ -115,7 +115,7 @@ Every skill starts as a pinned copy of its upstream, and becomes a fork when it 
 | Close | `close-spec` | new | Below | |
 | Helper | `what-now` | new | Map of `zae`'s skills, in place of Matt's `ask-matt` | foresight |
 | Helper | `wait-what` | Matt | none planned | |
-| Helper | `handoff` | Matt | none planned | |
+| Helper | `handoff` | Matt | Names skills the next session can use on either host | |
 | Helper | `wizard` | Matt | none planned | |
 | Helper | `writing-for-agents` | Matt | The line that makes what the agent writes for people plain | |
 
@@ -143,7 +143,7 @@ There is no "record only" outcome. The spec's body stays as planned; what change
 `review` runs once per pull request, after the work is done:
 
 - **Small change**: one reviewer on the same model. It checks correctness, and that the change meets the ticket's acceptance criteria. Tickets keep their criteria, and the pull request ticks them. When the repo has written coding standards, the same reviewer checks those too. *(Builder's call, made in place of foresight's separate Correctness, Standards and Spec reviewers.)*
-- **Large or risky change**: `council`, three reviewers from three model providers, each giving a score. When three providers cannot be reached (outside T3 Code, say), it runs three Claude reviewers instead, one each for correctness, the ticket and standards, and the pull request says so. *(Builder's call.)* Council members default to the latest flagship model from each provider; naming them in `CLAUDE.md` is optional, not a setup step.
+- **Large or risky change**: `council`, three reviewers from three model providers, each giving a score. When three providers cannot be reached and the host and caller permit it, review runs three reviewers on the current model, one each for correctness, the ticket and standards. The pull request names the model and explains the fallback. *(Builder's call.)* Council members default to the latest flagship model from each provider; naming them in `CLAUDE.md` is optional, not a setup step.
 
 `review` fixes what must be fixed (bugs, unmet criteria, breaches of written standards; not smells or nits) and reviews only the fix's lines again, round after round, without asking the owner. It stops when a round is clean, when a finding an earlier fix aimed at comes back, or after round 5; what is left becomes issues. Building something under rule 1 does not restart the review. *(The owner's call: a fixed two-round cap would have them approving each round.)*
 
@@ -242,7 +242,7 @@ At `startup`, `clear` and `compact`, the hook prints:
 1. The skill list, grouped by stage, and the rule to check it before acting, as foresight's hook does. When a skill only the user can start fits the request, the session does not do its work by its own habits: it tells the user the command to type and stops. *(Owner's call, 2026-12-14: measured, a softer rule left the session building a ticket itself, outside `implement`.)*
 2. **Where the conventions and the tracker are**: one line each, with the absolute path under `${CLAUDE_PLUGIN_ROOT}` of the reference file. This is what Matt's skills mean by "the issue tracker should have been provided to you", so they need neither `setup-matt-pocock-skills` nor a fork to drop it. A repo that already has `docs/agents/issue-tracker.md` from an earlier setup gets that path instead.
 3. **Where the work stands**, as beads' `bd prime` does: this branch's pull request, its ticket and spec, and the next ready ticket in that spec, so a new session picks up without asking. Foresight's hook already prints the first three. *(Built, measured and left out, 2026-12-14: asked where the work stands and which ticket is next, a session answered right in 3 of 3 runs with the section and in 3 of 3 without it, since it looks the pull request and the tickets up itself either way. The section cost two GitHub calls at every session start and saved none.)*
-4. **The tool check.** It looks for project files (`Cargo.toml`, `pyproject.toml`, `package.json` with TypeScript, `go.mod`, and so on). For each language found, it checks that the matching plugin from `claude-plugins-official` (`rust-analyzer-lsp`, `pyright-lsp`, `typescript-lsp`, `gopls-lsp`, ...) is enabled and its server is on `PATH`. It also checks `git-cliff` in a repo with tags. It lists what is missing and the command that fixes it. As built: four languages (Rust, Python, TypeScript, Go), found at the repo root or one folder down; a plugin of the same name from any marketplace counts as enabled; `git-cliff` counts as present when `uvx` is, since the `changelog` script falls back to it; when nothing is missing the hook prints nothing about tools; the session is told to pass the list to the user once and to install nothing itself.
+4. **The tool check.** In Claude Code, the hook looks for project files (`Cargo.toml`, `pyproject.toml`, `package.json` with TypeScript, `go.mod`, and so on). For each language found, it checks that the matching plugin from `claude-plugins-official` (`rust-analyzer-lsp`, `pyright-lsp`, `typescript-lsp`, `gopls-lsp`, ...) is enabled and its server is on `PATH`. On both hosts it checks `git-cliff` in a repo with tags. It lists what is missing and the command that fixes it. As built: four languages (Rust, Python, TypeScript, Go), found at the repo root or one folder down; a plugin of the same name from any marketplace counts as enabled; `git-cliff` counts as present when `uvx` is, since the `changelog` script falls back to it; when nothing is missing the hook prints nothing about tools; the session is told to pass the list to the user once and to install nothing itself.
 
 The hook reports and never installs: installing touches the network and the owner's settings, which a hook should not do on every session start. It must never fail a session: a slow or failed check reads as "not checked" and the hook exits 0.
 

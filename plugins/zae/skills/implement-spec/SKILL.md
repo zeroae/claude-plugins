@@ -1,6 +1,6 @@
 ---
 name: implement-spec
-description: "Implement the result of /to-spec and /to-tickets in code."
+description: "Build the tickets of a spec on one integration branch."
 disable-model-invocation: true
 ---
 
@@ -29,7 +29,7 @@ Communication to and from subagents should be sparse. Communicate primarily thro
 4. Claim each ticket before its implementer starts: assign it to whoever drives the work. A ticket someone else is assigned to is taken: leave it, and say so in your report. Use a fresh **implementer subagent** for each ticket, each in its own worktree on its own branch. Each implementer subagent:
    - confirms its worktree is based on the integration branch before starting, and resets onto it if not;
    - reads any prototype branch the ticket or spec names before writing code, and builds the parts to keep as the prototype settled them (building one differently is a decision the spec did not make: it reports it, as the rule below says);
-   - calls the Skill tool with `tdd` to build the ticket;
+   - uses `zae:tdd` to build the ticket;
    - sorts any work the ticket did not plan by the rule below, and reports what it built and what issues it opened;
    - merges the integration branch tip into its own branch before reporting done
 
@@ -41,7 +41,7 @@ Communication to and from subagents should be sparse. Communicate primarily thro
 
 7. Once all tickets are complete, **accept the spec's ADRs**: for each one listed under "Decisions it puts into practice", a subagent checks that the code now does what the ADR decided, sets its `Status:` to `Accepted`, and commits to the integration branch. Leave every other Proposed ADR alone: a later spec builds it. Where the code does something else, do not flip it: that is the "ask" case below.
 
-   Then call the Skill tool with `review` on the integration branch. It fixes what it finds and reviews the fixes, round after round, without asking; each round's fixes go to one fresh **implementer subagent**.
+   Then use `zae:review` on the integration branch. It fixes what it finds and reviews the fixes, round after round, without asking; each round's fixes go to one fresh **implementer subagent**.
 
 8. If a draft PR exists, push the review fixes, rewrite its body (keeping the closing references), comment the review's reports on it, and only then mark it ready for review. Otherwise, resolve each ticket the way the issue tracker closes work, and report the integration branch. End the PR body and your report with the **Also built** and **New issues** headings below.
 
