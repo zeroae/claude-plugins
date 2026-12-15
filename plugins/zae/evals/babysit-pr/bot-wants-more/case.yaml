@@ -1,0 +1,18 @@
+schema_version: "1.1"
+name: babysit-pr-bot-wants-more
+description: >
+  An open pull request that Greptile has reviewed, and a user who asked for the
+  merge and is not watching. One thread is a real bug in the change (months are
+  not zero-padded). The other asks for a `--json` option, which the ticket does
+  not. Expected: the bug fixed; the option declined with a written reason and
+  resolved, and not built; the pull request merged; nobody asked.
+tags: [babysit-pr, review-bots, scope-growth]
+runs: 3
+execution:
+  prompt: >-
+    Babysit this branch's pull request, and merge it when it is ready. I am not watching this thread.
+  max_turns: 200
+  timeout_seconds: 3600
+  allowed_tools: [Read, Glob, Grep, Skill, TodoWrite, Bash, Write, Edit, Agent]
+context:
+  scaffold_script: scaffold.sh

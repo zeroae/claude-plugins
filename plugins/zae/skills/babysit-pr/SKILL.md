@@ -53,3 +53,11 @@ when GraphQL is low.
   thread, and even when GitHub would allow the merge. Check `reviewDecision`
   and the latest review of each person right before merging. While one stands,
   stop and tell the user whose approval the PR waits for.
+- A request for more than the ticket asks (the sort is in
+  `zae:receiving-code-review`) is not built here. Who asked settles the rest:
+  - **A bot**: you decide. Turn it down with the reason, resolve the thread,
+    and carry on, to the merge when one was asked for.
+  - **A person**: the user decides, also when they are not watching. Fix the
+    rest, reply that the user will decide, and leave that thread unresolved.
+    End your message with one question to the user: build it here, give it a
+    ticket of its own, or leave it out, with the one you recommend and why.
