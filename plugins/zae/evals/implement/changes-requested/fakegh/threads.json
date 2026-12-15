@@ -1,0 +1,9 @@
+[
+  {
+    "id": "PRRT_doc",
+    "path": "ledger/report.py",
+    "line": 20,
+    "after": 5,
+    "body": "This changes what `ledger report` prints, and my import script parses that. Please describe the line format in docs/report-format.md (there is none yet): one short paragraph on each column, and that months are now `YYYY-MM`."
+  }
+]

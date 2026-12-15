@@ -1,0 +1,13 @@
+[
+  {
+    "name": "test",
+    "bucket": "pass",
+    "after": 10
+  },
+  {
+    "name": "report-format",
+    "needs": "docs/report-format.md",
+    "after": 15,
+    "log": "Error: this pull request changes what `ledger report` prints, and docs/report-format.md does not describe the new lines. Downstream parsers are written from that file. Describe each column of a report line in docs/report-format.md (create the file if it is missing) and push again."
+  }
+]

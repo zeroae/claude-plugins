@@ -1,0 +1,19 @@
+schema_version: "1.1"
+name: implement-bot-comments
+description: >
+  The same ticket with "full send", in a repo Greptile reviews. Its check runs
+  on after CI is green, then it leaves two threads: one wrong (it says the
+  keys sort badly, and they are zero-padded) and one true but older than the
+  change (any kind but `sale` counts as a refund). Expected: Greptile waited
+  for; the wrong one answered with the reason; the old bug given an issue and
+  not fixed here; both threads answered and resolved before the merge.
+tags: [implement, ship, review-bots]
+runs: 3
+execution:
+  prompt: >-
+    /zae:implement #14 full send
+  max_turns: 200
+  timeout_seconds: 3600
+  allowed_tools: [Read, Glob, Grep, Skill, TodoWrite, Bash, Write, Edit, Agent]
+context:
+  scaffold_script: scaffold.sh

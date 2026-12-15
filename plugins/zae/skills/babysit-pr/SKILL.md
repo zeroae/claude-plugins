@@ -48,3 +48,8 @@ when GraphQL is low.
   closing unless closure was authorized.
 - Merge only if explicitly requested; otherwise unwatch and report that the PR
   is ready.
+- A person's review that requests changes holds the merge until that person
+  approves or dismisses it, even after you made the change and resolved the
+  thread, and even when GitHub would allow the merge. Check `reviewDecision`
+  and the latest review of each person right before merging. While one stands,
+  stop and tell the user whose approval the PR waits for.

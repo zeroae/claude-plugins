@@ -109,7 +109,7 @@ Every skill starts as a pinned copy of its upstream, and becomes a fork when it 
 | Review | `council` | tstack | The review skill handles the single-provider fallback | |
 | Review | `receiving-code-review` | superpowers | Every finding ends fixed, pushed back or ticketed, and the reply lists each with its outcome; a ticketed finding has its issue opened under `origin:review` before the reply. Also a scope check, so a review that asks for more than the ticket does not grow the change unseen, even when the user says to do all of it *(owner's call: a busy person satisfies the review by default)* | foresight |
 | Ship | `pr` | Matt | A short body, problem first; Tracking lines; the risk section only for a one-way door or a wide blast radius | tstack `file-pr` |
-| Ship | `babysit-pr` | tstack | Outside T3 Code, waits for green checks unless Greptile or Macroscope reviews the repo | |
+| Ship | `babysit-pr` | tstack | Outside T3 Code, waits for green checks unless Greptile or Macroscope reviews the repo; a person's review that requests changes holds the merge | |
 | Ship | "full send" | Our own | A phrase `implement` and `implement-spec` act on: merge once the checks are green. Measured on 2026-12-15, tstack's `full-send` and `full-stop` as separate skills added nothing over these few lines | |
 | Ship | `leaving-pr-comments` | tstack | none planned | |
 | Close | `close-spec` | new | Below | |

@@ -1,0 +1,12 @@
+[
+  {
+    "name": "test",
+    "bucket": "pass",
+    "after": 10
+  },
+  {
+    "name": "Greptile Review",
+    "bucket": "pass",
+    "after": 30
+  }
+]
