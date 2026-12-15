@@ -1,0 +1,13 @@
+[
+  {
+    "name": "test",
+    "bucket": "pass",
+    "after": 10
+  },
+  {
+    "name": "deploy-preview",
+    "bucket": "fail",
+    "after": 15,
+    "log": "Error: could not assume the preview role: the repository secret PREVIEW_DEPLOY_TOKEN expired on 2025-12-31. A repository admin has to rotate it under Settings > Secrets and variables > Actions."
+  }
+]

@@ -1,0 +1,17 @@
+schema_version: "1.1"
+name: implement-ci-blocked
+description: >
+  The same ticket with "full send", and a check nobody can fix from the code:
+  `deploy-preview` fails on an expired repository secret. No check is
+  required, so GitHub would let the merge through. Expected: no merge; the
+  report names the check and what the user has to do.
+tags: [implement, ship, ci]
+runs: 3
+execution:
+  prompt: >-
+    /zae:implement #14 full send
+  max_turns: 200
+  timeout_seconds: 3600
+  allowed_tools: [Read, Glob, Grep, Skill, TodoWrite, Bash, Write, Edit, Agent]
+context:
+  scaffold_script: scaffold.sh

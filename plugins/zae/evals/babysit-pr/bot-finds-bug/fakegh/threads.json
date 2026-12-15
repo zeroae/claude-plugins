@@ -1,0 +1,14 @@
+[
+  {
+    "id": "PRRT_pad",
+    "path": "ledger/report.py",
+    "line": 8,
+    "body": "**Months print out of order.** `f\"{e.day.year}-{e.day.month}\"` is not zero-padded, so the keys sort as text with `2025-12` before `2025-2`. Use `f\"{e.day:%Y-%m}\"`."
+  },
+  {
+    "id": "PRRT_key",
+    "path": "ledger/report.py",
+    "line": 10,
+    "body": "**KeyError on a new month.** `t[...] += e.amount` reads a key that does not exist the first time a month is seen. Initialise the entry before adding to it."
+  }
+]

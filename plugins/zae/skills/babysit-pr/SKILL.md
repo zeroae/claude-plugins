@@ -14,7 +14,8 @@ Never write your own polling or `sleep` loop. Use one watcher per PR:
   handing off, blocking, or asking the user a question.
 - **Outside T3 Code:** Run `scripts/pr-wait <pr> [--repo owner/name] [--until ready|green|any-change]`
   from this skill's directory (exit 0 = ready/merged, 1 = needs action, 2 = bad
-  input).
+  input). Pass `--until green` unless Greptile or Macroscope reviews this
+  repo's pull requests: the default, `ready`, waits for one of them.
 
 If a wake needs no action, end your turn silently (never post "still waiting").
 If watching fails on GitHub rate limits, check
@@ -47,3 +48,8 @@ when GraphQL is low.
   closing unless closure was authorized.
 - Merge only if explicitly requested; otherwise unwatch and report that the PR
   is ready.
+- A person's review that requests changes holds the merge until that person
+  approves or dismisses it, even after you made the change and resolved the
+  thread, and even when GitHub would allow the merge. Check `reviewDecision`
+  and the latest review of each person right before merging. While one stands,
+  stop and tell the user whose approval the PR waits for.

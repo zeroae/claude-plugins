@@ -1,5 +1,13 @@
 {
   "components": {
+    "skills/babysit-pr": {
+      "upstream": "https://github.com/t3dotgg/tstack.git",
+      "path": "skills/babysit-pr",
+      "ref": "b4260d887cf22bd26617cdf86847138577d46414",
+      "license": "MIT",
+      "license_file": "licenses/t3dotgg__tstack.txt",
+      "forked_on": "2026-12-15"
+    },
     "skills/domain-modeling": {
       "upstream": "https://github.com/mattpocock/skills.git",
       "path": "skills/engineering/domain-modeling",
