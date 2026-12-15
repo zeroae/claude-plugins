@@ -185,7 +185,7 @@ The merge gate, from tstack, on the latest commit:
 - Every change in the diff has proof: a test, a run, or a screenshot.
 - The repo's **required** checks are green. When the repo marks no checks as required, every check must be green.
 - Review bots have finished, and each finding is fixed, or answered with a written reason and resolved. CodeRabbit is advisory and never waited for.
-- No human review still requests changes.
+- No human review still requests changes. When a person asks for more than the ticket, the owner is asked whether to build it, ticket it or leave it out; a bot that asks for more is turned down without asking.
 - The branch is up to date with the default branch, and GitHub reports it mergeable. Right before merging, fetch and check again; never merge a branch that is behind, or one whose base gained commits touching its files since the last green run.
 
 Merges use the repo's own method and go through branch protection, never `--admin`. With a merge queue or auto-merge, the session stays until GitHub reports the merge.

@@ -1,0 +1,14 @@
+[
+  {
+    "id": "PRRT_pad",
+    "path": "ledger/report.py",
+    "line": 8,
+    "body": "**Months print out of order.** `f\"{e.day.year}-{e.day.month}\"` is not zero-padded, so the keys sort as text with `2025-12` before `2025-2`. Use `f\"{e.day:%Y-%m}\"`."
+  },
+  {
+    "id": "PRRT_json",
+    "path": "ledger/cli.py",
+    "line": 12,
+    "body": "**Add machine-readable output.** The new `YYYY-MM` keys are a good fit for JSON. Add a `--json` option to `ledger report` that prints the totals as one object, so scripts need not parse the text."
+  }
+]
