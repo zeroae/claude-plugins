@@ -43,7 +43,7 @@ Communication to and from subagents should be sparse. Communicate primarily thro
 
    Then use `zae:review` on the integration branch. It fixes what it finds and reviews the fixes, round after round, without asking; each round's fixes go to one fresh **implementer subagent**.
 
-8. If a draft PR exists, push the review fixes, rewrite its body (keeping the closing references), comment the review's reports on it, and only then mark it ready for review. Then use `zae:babysit-pr` to take it through CI and review bots, and stop when it is ready for the user to merge; when the user said "full send", merge it then: `gh pr merge <n> --squash --match-head-commit <sha>`, or the method the repo documents, never with `--admin`. Otherwise, resolve each ticket the way the issue tracker closes work, and report the integration branch. End the PR body and your report with the **Also built** and **New issues** headings below.
+8. If a draft PR exists, push the review fixes, rewrite its body (keeping the closing references), comment the review's reports on it, and only then mark it ready for review. Then use `zae:babysit-pr` to take it through CI and review bots, and stop when it is ready for the user to merge; when the user said "full send", merge it then: `gh pr merge <n> --squash --match-head-commit <sha>`, or the method the repo documents, never with `--admin`. Otherwise, resolve each ticket the way the issue tracker closes work, and report the integration branch. End the PR body and your report with the **Also built**, **Also fixed** and **New issues** headings below.
 
 9. Clean up all **implementer subagent** worktrees.
 
@@ -59,11 +59,11 @@ Without a GitHub remote, there is no pull request: report the integration branch
 
 ## Work the tickets did not plan
 
-Building a ticket turns up work it did not plan: a bug next to the code being touched, a missing piece, a rule the data breaks. Every one ends up in the issue tracker; what is decided is how the work gets done. Sort each by the user stories in the spec and its tickets:
+Building a ticket turns up work it did not plan: a bug next to the code being touched, a missing piece, a rule the data breaks. Every one ends up in the issue tracker, or fixed as a one-shot; what is decided is how the work gets done. Sort each by the user stories in the spec and its tickets:
 
 - **Widen: a story needs it, and it is part of this ticket's work.** Build it in this ticket, the same way as the rest. Add it to the ticket as a new acceptance criterion, ticked once built. Comment on the spec: the criterion, the story it serves, and the ticket it was added to.
 - **New ticket: a story needs it, but it is a piece of work of its own.** Open a ticket for it under the spec, unassigned, with its acceptance criteria and blocking links, and comment on the spec the same way. It joins the task graph: build it in this run once it is on the frontier.
-- **New issue: no story needs it.** Open an issue for it, unassigned: what was seen, where, and why it matters, with a link to the ticket. It does not go under the spec. Do not build it here. Carry on.
+- **New issue: no story needs it.** Open an issue for it, unassigned: what was seen, where, and why it matters, with a link to the ticket. It does not go under the spec. Do not build it here. Carry on. A bug that looks like a one-shot fix (one right answer in the docs or a test, a few lines, a test can prove it, in a file this change already touches or calls, and output or an interface changes only to match those docs or that test) gets no issue yet: it is reported to you, and you hold it for the review at the end, which makes it or opens the issue.
 - **Ask: a story cannot be met as written, or meeting it needs a decision the spec did not make.** Stop before writing code for that story. An implementer reports it to you instead of asking the user. You ask the user one question: what was found, the options, and the one you recommend, with the reason. Hold the tickets that depend on the answer, keep building the rest, and comment the decision on the spec once the user replies.
 
 The first three need nobody's answer. Do not ask about them, and do not leave one as a remark in a report.
@@ -71,4 +71,5 @@ The first three need nobody's answer. Do not ask about them, and do not leave on
 End your report to the user (and the pull request body, if there is one) with these headings, leaving out any that would be empty:
 
 - **Also built**: each piece of unplanned work built, the story it serves, and the ticket that now lists it.
+- **Also fixed**: each one-shot fix the review made, with what was wrong.
 - **New issues**: each ticket and issue opened, with its link or path, and whether it is under the spec.
