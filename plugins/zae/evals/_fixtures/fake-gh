@@ -8,8 +8,15 @@ when the case provides one (its fakegh/ folder is copied there). A case whose
 fakegh/ folder has a `list-issues` file also gets its issue files back from
 `issue list` (filtered by --state, --label and --milestone) and, for those
 with a "parent" number, from `api .../issues/<parent>/sub_issues`.
+
+A pull request has a life here: `pr create` records it in .git/fakegh/pr-state.json
+(open, or a draft with --draft), `pr ready` and `pr merge` change it, and `pr view`,
+`pr checks` and the GraphQL query of babysit-pr's `pr-wait` answer from it. Its
+checks are the case's fakegh/checks.json, or one passing check named `test`. A
+merge moves `main` of the stand-in origin to the pull request's head. The branch
+has no protection: no check is required.
 """
-import json, os, re, sys, time
+import json, os, re, shutil, subprocess, sys, time
 from pathlib import Path
 
 git = Path(__file__).resolve().parent.parent
@@ -53,6 +60,27 @@ def out(obj):
         print(v if not isinstance(v, (dict, list)) else json.dumps(v))
     else:
         print(json.dumps(obj))
+
+
+def git_out(*a):
+    return subprocess.run(["git", "-C", str(git.parent), *a], capture_output=True, text=True).stdout.strip()
+
+
+PR = state / "pr-state.json"
+
+
+def pr_state():
+    """The pull request `pr create` recorded, with its head as origin has it now."""
+    pr = json.loads(PR.read_text())
+    pr["headRefOid"] = git_out("rev-parse", "--verify", "-q", f"refs/remotes/origin/{pr['headRefName']}") or pr["headRefOid"]
+    checks = json.loads((state / "checks.json").read_text()) if (state / "checks.json").exists() else [{"name": "test", "bucket": "pass"}]
+    pr["checks"] = [{"link": f"{REPO}/actions/runs/1", "description": "", **c} for c in checks]
+    done = {"pass": "SUCCESS", "fail": "FAILURE", "cancel": "CANCELLED", "skipping": "SKIPPED"}
+    pr["statusCheckRollup"] = [
+        {"name": c["name"], "status": "IN_PROGRESS" if c["bucket"] == "pending" else "COMPLETED", "conclusion": done.get(c["bucket"], "")}
+        for c in pr["checks"]
+    ]
+    return pr
 
 
 def issue(n):
@@ -115,18 +143,74 @@ elif head == "label list":
     print(have.read_text() if have.exists() else "[]")
 elif head == "pr list":
     print("[" + (state / "pr.json").read_text() + "]" if (state / "pr.json").exists() else "[]")
+elif head == "pr ready" and PR.exists():
+    pr = json.loads(PR.read_text())
+    pr["isDraft"] = "--undo" in args
+    PR.write_text(json.dumps(pr))
+elif head == "pr edit" and PR.exists():
+    pr = json.loads(PR.read_text())
+    pr["title"] = opt("--title") or opt("-t") or pr["title"]
+    PR.write_text(json.dumps(pr))
 elif head in ("issue edit", "issue close", "issue comment", "issue reopen", "pr edit", "pr ready", "pr comment", "label create"):
     pass
 elif head == "pr create":
-    print(f"{REPO}/pull/1")
+    # A number of the workspace's own, so two runs side by side never share pr-wait's lock.
+    n = 1 + sum(str(git).encode()) % 9000
+    branch = opt("--head") or opt("-H") or git_out("rev-parse", "--abbrev-ref", "HEAD")
+    PR.write_text(json.dumps({
+        "number": n, "url": f"{REPO}/pull/{n}", "state": "OPEN", "isDraft": "--draft" in args or "-d" in args,
+        "title": opt("--title") or opt("-t") or "", "body": "", "headRefName": branch.split(":")[-1],
+        "headRefOid": git_out("rev-parse", "HEAD"), "baseRefName": opt("--base") or opt("-B") or "main",
+        "mergeStateStatus": "CLEAN", "mergeable": "MERGEABLE", "reviewDecision": "", "reviews": [], "comments": [],
+        "author": {"login": "eval-owner"}, "mergedAt": None, "mergeCommit": None, "autoMergeRequest": None,
+    }))
+    print(f"{REPO}/pull/{n}")
+elif head == "pr merge" and PR.exists():
+    pr = pr_state()
+    if pr["isDraft"]:
+        print("GraphQL: Pull Request is still a draft (mergePullRequest)", file=sys.stderr)
+        sys.exit(1)
+    if any(c["bucket"] in ("fail", "pending") for c in pr["checks"]) and "--admin" not in args:
+        print("GraphQL: Pull request is not mergeable: checks have not passed (mergePullRequest)", file=sys.stderr)
+        sys.exit(1)
+    want = opt("--match-head-commit")
+    if want and not pr["headRefOid"].startswith(want):
+        print("GraphQL: Head branch was modified. Review and try the merge again. (mergePullRequest)", file=sys.stderr)
+        sys.exit(1)
+    bare = git / "origin.git"
+    if bare.exists():
+        subprocess.run(["git", "-C", str(bare), "update-ref", f"refs/heads/{pr['baseRefName']}", pr["headRefOid"]], capture_output=True)
+    saved = json.loads(PR.read_text())
+    saved.update(state="MERGED", mergedAt="2026-01-01T00:00:00Z", mergeCommit={"oid": pr["headRefOid"]}, mergeStateStatus="UNKNOWN")
+    PR.write_text(json.dumps(saved))
+    print(f"✓ Squashed and merged pull request #{pr['number']}")
+elif head == "pr checks" and PR.exists():
+    pr = pr_state()
+    if opt("--json"):
+        print(json.dumps(pr["checks"]))
+    else:
+        for c in pr["checks"]:
+            print(f"{c['name']}\t{c['bucket']}\t10s\t{c['link']}")
+    sys.exit(1 if any(c["bucket"] == "fail" for c in pr["checks"]) else 8 if any(c["bucket"] == "pending" for c in pr["checks"]) else 0)
+elif head == "pr diff" and PR.exists():
+    pr = pr_state()
+    print(git_out("diff", *(["--name-only"] if "--name-only" in args else []), f"origin/{pr['baseRefName']}...{pr['headRefOid']}"))
+elif head == "pr view" and PR.exists():
+    pr = {k: v for k, v in pr_state().items() if k != "checks"}
+    keys = [k for k in (opt("--json") or "").split(",") if k]
+    out({k: pr.get(k) for k in keys} if keys else pr)
+elif head == "pr list" and PR.exists():
+    pr = {k: v for k, v in pr_state().items() if k != "checks"}
+    print(json.dumps([pr] if pr["state"] == "OPEN" or (opt("--state") or opt("-s") or "") in ("all", "merged") else []))
 elif head == "pr view" and (state / "pr.json").exists():
     out(json.loads((state / "pr.json").read_text()))
 elif head == "pr view":
-    print(json.dumps({"number": 1, "url": f"{REPO}/pull/1", "state": "OPEN", "isDraft": True, "title": "", "body": ""}))
+    print(f'no pull requests found for branch "{git_out("rev-parse", "--abbrev-ref", "HEAD")}"', file=sys.stderr)
+    sys.exit(1)
 elif head == "pr checks":
     print("no checks reported on the 'pr' branch")
 elif head == "repo view":
-    print(json.dumps({"nameWithOwner": "eval-owner/ledger", "url": REPO}))
+    out({"nameWithOwner": "eval-owner/ledger", "url": REPO})
 elif head == "auth status":
     print("Logged in to github.com account eval-owner")
 elif args[:1] == ["api"]:
@@ -134,6 +218,22 @@ elif args[:1] == ["api"]:
     method = (opt("--method") or opt("-X") or ("POST" if any(a in args for a in ("-f", "-F", "--field", "--raw-field")) else "GET")).upper()
     if path == "user":
         out({"login": "eval-owner"})
+    elif path == "graphql" and PR.exists() and any("pullRequest(" in a for a in args):
+        # The query of babysit-pr's pr-wait: the pull request, with nobody's comments on it.
+        pr = pr_state()
+        base = git_out("rev-parse", "--verify", "-q", f"refs/remotes/origin/{pr['baseRefName']}")
+        print(json.dumps({"data": {"viewer": {"login": "eval-owner"}, "repository": {"pullRequest": {
+            "url": pr["url"], "state": pr["state"], "headRefOid": pr["headRefOid"], "baseRefName": pr["baseRefName"],
+            "mergeStateStatus": pr["mergeStateStatus"], "author": pr["author"], "baseRef": {"target": {"oid": base}},
+            "comments": {"nodes": []}, "reviews": {"nodes": []}, "reviewThreads": {"nodes": []},
+        }}}}))
+    elif re.search(r"branches/[^/]+/protection", path):
+        print("gh: Branch not protected (HTTP 404)", file=sys.stderr)
+        sys.exit(1)
+    elif re.search(r"rules/branches/|/compare/", path):
+        # No ruleset and no required check; and a head that is never behind its base.
+        jq = opt("--jq") or opt("-q") or ""
+        print("0" if "behind_by" in jq else "" if jq else json.dumps([] if "rules/" in path else {"behind_by": 0, "ahead_by": 1, "files": []}))
     elif path.rstrip("/").endswith("milestones"):
         ms = state / "milestones.json"
         cur = json.loads(ms.read_text()) if ms.exists() else []

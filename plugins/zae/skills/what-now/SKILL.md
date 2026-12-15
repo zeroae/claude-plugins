@@ -37,7 +37,7 @@ Work lives in the issue tracker: an **effort** is a milestone, a **spec** is an 
 2. **Answer what talk cannot.** A question that needs running code goes to `zae:prototype`, on a `prototype/` branch of its own; one that needs reading goes to `zae:research`, which leaves a cited note. `zae:handoff` (u) carries the thread to another session and back.
 3. **Plan.** `zae:to-spec` (u) turns the conversation or the finished map into specs, one per unit that can merge on its own, in the effort's milestone. `zae:to-tickets` (u) splits a spec into tickets with blocking links.
 4. **Build.** `zae:implement` (u) takes one ticket to a reviewed change: `zae:tdd` to build, `zae:review` to review, each finding through `zae:receiving-code-review`. `zae:implement-spec` (u) takes all of a spec's tickets to one pull request.
-5. **Ship.** `zae:pr` writes the pull request's title and body. `zae:babysit-pr` watches it through CI and review bots, and `zae:leaving-pr-comments` formats any comment posted on it.
+5. **Ship.** On GitHub, `zae:implement` and `zae:implement-spec` end at a pull request that is ready to merge; add "full send" when starting either one and it is merged too. `zae:pr` writes the pull request's title and body. `zae:babysit-pr` watches it through CI and review bots, and `zae:leaving-pr-comments` formats any comment posted on it.
 6. **Close.** `zae:close-spec` (u), once the spec's tickets are merged: evidence that each user story works in the real app, written on the spec, and the spec closed on the owner's sign-off. The milestone closes after its last spec.
 
 `zae:tdd`, `zae:review` and `zae:pr` also stand alone: a behaviour built test-first with no ticket, a review of any branch, a pull request body.

@@ -1,18 +1,5 @@
 {
   "components": {
-    "skills/babysit-pr": {
-      "upstream": "https://github.com/t3dotgg/tstack.git",
-      "path": "skills/babysit-pr",
-      "ref": "b4260d887cf22bd26617cdf86847138577d46414",
-      "object": "0ca84e22a287f5e7e80800f45f1fbb1ae8621688",
-      "license": "MIT",
-      "license_file": "licenses/t3dotgg__tstack.txt",
-      "vendored_on": "2026-12-14",
-      "content_sha256": "58da5d20f3043cde43567a8441dc23c8ebc483f4eb87d8f62df914b8165c0354",
-      "needs_review": [
-        "executable scripts/pr-wait"
-      ]
-    },
     "skills/codebase-design": {
       "upstream": "https://github.com/mattpocock/skills.git",
       "path": "skills/engineering/codebase-design",

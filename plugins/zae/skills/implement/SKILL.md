@@ -12,9 +12,11 @@ Claim the ticket before any work: assign it to whoever drives the work (you, as 
 
 When the ticket's spec names a `Branch:`, build on that branch and push it when done.
 
+Otherwise, when the repo has a GitHub remote (`gh repo view` answers) and you are on the default branch, start a branch for the ticket before any work.
+
 When the ticket or its spec names a prototype's branch, read the branch before writing code (`git fetch`, then `git diff <default branch>...<prototype branch>`). Build the parts to keep as the prototype settled them, rewritten properly for production, and leave its scaffolding behind. Building a part to keep differently is a decision the spec did not make: ask, as below.
 
-Use `zae:tdd` where possible, at pre-agreed seams.
+Use `zae:tdd` where possible. The seams were agreed when the ticket was written: test at the public interface its acceptance criteria name, and do not stop to confirm them with the user.
 
 Run typechecking regularly, single test files regularly, and the full test suite once at the end.
 
@@ -35,7 +37,9 @@ Once done, commit your work to the current branch.
 
 Then use `zae:review` to review the work. It fixes what it finds and reviews the fixes, round after round, without asking.
 
-If you open a pull request, assign it to whoever drives the work and request no reviewers.
+Then, when the repo has a GitHub remote and the work is not on a spec's branch, push the branch and open a pull request that is ready for review, with the title and body from `zae:pr`. Use `zae:babysit-pr` to take it through CI and review bots, and stop when it is ready for the user to merge. When the user said "full send", merge it then: `gh pr merge <n> --squash --match-head-commit <sha>`, or the method the repo documents, never with `--admin`.
+
+Assign the pull request to whoever drives the work (`gh pr create --assignee @me`) and request no reviewers.
 
 End your report to the user (and the pull request body, if there is one) with these headings, leaving out any that would be empty:
 
