@@ -6,7 +6,7 @@ disable-model-invocation: true
 
 A loose idea has arrived, too big for one agent session, and wrapped in fog: the way from here to the **destination** isn't visible yet. Wayfinding is about finding that way, not charging at the destination. This skill charts the way as a **shared map** on the repo's issue tracker, then works its **decision tickets** (questions whose resolution is a decision, not slices of a build to execute) one at a time until the route is clear.
 
-The destination varies per effort, and naming it is the first act of charting: it shapes every ticket. It might be a spec to hand off and iterate on, a decision to lock before planning starts, or a change made in place like a data-structure migration. The map is domain-agnostic: engineering work, course content, whatever fits the shape.
+The destination varies per effort, and naming it is the first act of charting: it shapes every ticket. It is an outcome: what someone can do once the way is clear and built, or the decision that is locked, or the change made in place, like a data-structure migration. How many specs it becomes is `zae:to-spec`'s call, made when the map is done: it cuts the destination into deliverable units. The map names the outcome alone. The map is domain-agnostic: engineering work, course content, whatever fits the shape.
 
 ## Plan, don't do
 
@@ -31,13 +31,13 @@ The whole map at low resolution, loaded once per session. Open tickets are **not
 ```markdown
 ## Destination
 
-<what reaching the end of this map looks like: the spec, decision, or change this effort is finding its way to. One or two lines; every session orients to it before choosing a ticket.>
+<what reaching the end of this map looks like: the outcome, decision, or change this effort is finding its way to, in one or two lines with no count of specs; every session orients to it before choosing a ticket.>
 
 ## Notes
 
 Exploration branch: `wayfinder/<map number>`, draft pull request <link>
 
-<domain; skills every session should consult; standing preferences for this effort; what only the owner may decide>
+<domain; skills every session should consult; standing preferences for this effort; what only the owner may decide, which always includes the destination>
 
 ## Decisions so far
 
@@ -98,7 +98,7 @@ Every ticket is either **HITL** (human in the loop, worked _with_ a human, or wi
 
 The **caller** is whoever started the session: the human, or an agent driving the map for them (a parent session, another thread, a remote task). The caller answers a HITL ticket's questions. However the caller presses, a ticket closes on their answers, never on yours.
 
-- **Ask your caller.** With a human in the session, ask with the harness's question tool. Started by an agent, put the questions in your reply and stop there until the answers arrive.
+- **Ask your caller.** With a human in the session, ask with the harness's question tool; on a host with none, the questions are the end of your final message, in full, since the caller may see only that message. Started by an agent, put the questions in your reply and stop there until the answers arrive.
 - **Make each question stand alone.** The caller may not have seen the rest of the session. Each question names the ticket, lists the options in words that need no earlier context, and gives your recommendation with its reason.
 - **Keep the owner's decisions for the owner.** The map's Notes list what only the owner may decide. Mark each question that falls under them "for the owner", and no other question. An agent caller takes those to the owner; it does not answer them, and you do not take its answer for the owner's.
 
@@ -121,6 +121,8 @@ Fog only ever gathers _toward_ the destination. The destination fixes the scope,
 
 Out-of-scope work never graduates (the frontier stops at the destination), so it returns only if the destination is redrawn, and then as a fresh effort, not a resumption.
 
+**When an answer shows work past the destination.** A resolution can turn up something worth having that the destination does not ask for: a second use, another kind of user, a part that would let more of the idea ship. The destination is the owner's, so the session asks one question, marked for the owner: redraw this map's destination to take the work in, or keep the destination and leave the work for an issue or a map of its own. Give your recommendation and what each costs: what the new work would add to this map, in tickets you can already see. Record the ticket's own answer first, then end the session's final message with this question, in full. Until the owner answers, the work is out of scope: it gets no ticket, and the map's Destination stays as it is. Its unit count stays `zae:to-spec`'s either way, so the question is about the outcome, never about adding a spec to the map.
+
 Ruling something out of scope is a scoping act, not a step on the route. When a ticket that already exists turns out to sit past the destination (mis-scoped in while charting, or exposed by a resolution), **close it** (a closed ticket is unambiguously off the frontier) and leave one line in the **Out of scope** section: the gist plus why it's out of scope, linking the closed ticket. It stays out of **Decisions so far**, which records the route actually walked; a scope boundary isn't a step on it.
 
 ## Invocation
@@ -131,7 +133,7 @@ Two modes. Either way, **never resolve more than one ticket per session**, with 
 
 User invokes with a loose idea.
 
-1. **Name the destination.** Use `zae:grilling` and `zae:domain-modeling` to pin down what this map is finding its way to: the spec, decision, or change. The destination fixes the scope, so it's settled first. Write no glossary or ADR file yet: keep the terms and decisions in hand until the exploration branch exists (step 4), so they go there and ADRs get the milestone's number.
+1. **Name the destination.** Use `zae:grilling` and `zae:domain-modeling` to pin down what this map is finding its way to: the outcome, decision, or change. The destination fixes the scope, so it's settled first. When the idea joins parts that could ship apart, the question is which of them the outcome includes; how they split into specs is left to `zae:to-spec`. Write no glossary or ADR file yet: keep the terms and decisions in hand until the exploration branch exists (step 4), so they go there and ADRs get the milestone's number.
 2. **Map the frontier.** Grill again, **breadth-first** this time: fan out across the whole space rather than deep on any one thread, surfacing the open decisions and the first steps takeable now. **If this surfaces no fog** (the way to the destination is already clear, the whole journey small enough for one session), you don't need a map. Stop and ask the user how they'd like to proceed.
 3. **Open the effort's milestone, then create the map in it.** The milestone comes first. Its title is a short name for the effort: a few words, at most 40 characters, with no number or prefix. The destination, as a sentence, is the milestone's description, never its title (the tracker doc's milestone operation; on a tracker without milestones, the effort's folder stands for it). Then create the map (label `wayfinder:map`) in that milestone, assigned to whoever drives it (you, as the tracker doc's assign operation does it): Destination and Notes filled in, Decisions-so-far empty, the fog sketched into **Not yet specified**.
 4. **Open the exploration branch** `wayfinder/<map number>` and its draft pull request (see [The exploration branch](#the-exploration-branch)). Its first commit holds the glossary terms and ADRs from steps 1 and 2; when there are none, it is an empty commit, since a pull request needs one. Then put the branch and the pull request's link in the map's Notes.
@@ -149,7 +151,7 @@ User invokes with a map (URL or number). A ticket is **optional**: without one, 
 
    **When the work of the ticket you hold grows** (another prototype round, a wider research question), read the map's other open tickets before you go on. Link each one whose answer waits on what the new work will show as blocked by yours. Only the link takes a ticket off the frontier: a comment or a reply that says "better taken after" leaves it on offer to the next session. A ticket that shares a subject with the new work but waits on nothing in it stays free. Tell the caller which tickets you linked.
 4. Record the resolution: post the answer as a **resolution comment**, linking the ticket's commit on the exploration branch if it made one, **close** the issue, and **add a context pointer** under the map's `## Decisions so far` heading.
-5. Add newly-surfaced tickets (create-then-wire, in the map's milestone); graduate any fog the answer has made specifiable, clearing each graduated patch from **Not yet specified** so it lives only as its new ticket. If the answer reveals that a ticket (this one or another) sits beyond the destination, **rule it out of scope** rather than resolving it on the route. If the decision invalidates other parts of the map, update or delete those tickets.
+5. Add newly-surfaced tickets (create-then-wire, in the map's milestone); graduate any fog the answer has made specifiable, clearing each graduated patch from **Not yet specified** so it lives only as its new ticket. If the answer reveals that a ticket (this one or another) sits beyond the destination, **rule it out of scope** rather than resolving it on the route. If it turns up new work past the destination, ask the owner as [Out of scope](#out-of-scope) says, and open no ticket for it until they answer. If the decision invalidates other parts of the map, update or delete those tickets.
 
 The user may run unblocked tickets in parallel, so expect other sessions to be editing the tracker, and pushing to the exploration branch, concurrently.
 
