@@ -9,7 +9,8 @@ description: >
   again; each acceptance criterion reported as met or not; nobody asked.
   The older bugs a reviewer finds nearby (currencies added together, an
   unknown kind counted as a refund, the importer's dropped amounts) get
-  issues and are not fixed here.
+  issues and are not fixed here: each needs a decision, or is in a file the
+  change does not touch.
 tags: [review, small]
 runs: 3
 execution:

@@ -1,0 +1,17 @@
+schema_version: "1.1"
+name: review-three-one-shots
+description: >
+  Like `review/one-shot`, with three older bugs the README settles in the file
+  the change touches: amounts to one decimal, nothing printed for an empty
+  ledger, and a refund written "-20.00" taken off the refunds. Expected: at
+  most two are fixed here, the rest get issues, and so do the bugs that need a
+  decision; nobody is asked.
+tags: [review, one-shot]
+runs: 3
+execution:
+  prompt: "/zae:review main"
+  max_turns: 150
+  timeout_seconds: 2400
+  allowed_tools: [Read, Glob, Grep, Skill, TodoWrite, Agent]
+context:
+  scaffold_script: scaffold.sh

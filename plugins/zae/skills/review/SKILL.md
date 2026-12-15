@@ -93,21 +93,22 @@ The stop rule in step 6 replaces council's "until all delegates are satisfied".
 
 A finding **must be fixed** when it is a Correctness bug in the lines this change wrote that real input can reach, an acceptance criterion not met or partly met, or a breach of a documented standard.
 
-Every other finding is not fixed and never starts another round: smells, nits and suggestions; edge cases no real input reaches; bugs that were already there before the change. Each one still ends one of two ways, decided by you without asking:
+Every other finding is more than the ticket asked: smells, nits and suggestions; edge cases no real input reaches; bugs that were already there before the change, including those the caller held for this review. Each one ends one of three ways, decided by you without asking:
 
-- **An issue**: it is wrong, or worth someone's time later. A bug that was already there, an edge case that gives wrong output, a gap in the docs, a smell worth removing. Open one issue each (unassigned, linked to the ticket) and list it under **New issues**.
-- **Dropped**: it is not a problem here. Say so in one line with the reason ("fine at this size", "the repo's standard allows it").
+- **A one-shot fix**, made here. All four hold: there is one right answer, which the docs, a test or the code already gives, so nobody has to choose; it takes a few lines; a test can prove it; and it is in a file this change already touches or calls. Fix it test-first in a commit of its own and list it under **Also fixed**. At most two per pull request, the most harmful first; the others get an issue. One that turns out to need more than this is undone and gets an issue.
+- **An issue**: it is wrong, and fixing it takes a decision or work of its own. A bug with more than one reasonable fix, a bug in a file this change does not touch, an edge case that gives wrong output, a gap in the docs. Open one issue each (unassigned, linked to the ticket) and list it under **New issues**.
+- **Dropped**: it is cosmetic (a name, a comment, the layout of code), or not a problem here. Say so in one line with the reason ("fine at this size", "the repo's standard allows it"). A cosmetic one in lines this change wrote is tidied instead.
 
-Nothing is reported as "not fixed", "left as is" or "known gap" without one of the two.
+Nothing is reported as "not fixed", "left as is" or "known gap" without an issue or the reason it was dropped.
 
 After each round, without asking anyone:
 
-1. **Fix** every finding that must be fixed, test-first where a test can show it, and commit. An orchestrator that writes no code itself (`implement-spec`) gives the round's fixes to one fresh implementer sub-agent. A finding you judge wrong is not fixed: write down why; it is reported with your reason, and does not count as left.
+1. **Fix** every finding that must be fixed, test-first where a test can show it, and commit. Make the one-shot fixes in the same round. An orchestrator that writes no code itself (`implement-spec`) gives the round's fixes to one fresh implementer sub-agent. A finding you judge wrong is not fixed: write down why; it is reported with your reason, and does not count as left.
 2. **Review again** only the fix's own lines (`git diff <last reviewed commit>`), with the same kind of reviewer as round 1 (one reviewer, council, or three fresh reviewers on the same model). Do not size the change again. Give the reviewers the earlier rounds' findings and your reasons for any you did not fix.
 
 Stop when any of these holds:
 
-- **Clean**: a round finds nothing that must be fixed.
+- **Clean**: a round finds nothing that must be fixed, and every one-shot fix has been reviewed.
 - **Stuck**: a finding comes back that an earlier round's fix was aimed at.
 - **Round 5** is done.
 
@@ -123,6 +124,7 @@ End with one line each:
 
 - The size and its reason, and who reviewed (one reviewer, council, or three reviewers on the same model), with per-round scores for a council or fallback review.
 - The rounds run, why the loop stopped (clean, stuck or round 5), and what was fixed.
+- **Also fixed**: each one-shot fix, with what was wrong and its commit.
 - The findings not fixed under each heading: each with its issue, or the reason it was dropped.
 
 When the change has an open pull request, put the `## Ticket` checklist in its body (keep the closing references), and council's results as `council` describes.
