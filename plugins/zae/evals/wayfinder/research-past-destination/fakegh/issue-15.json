@@ -1,0 +1,23 @@
+{
+  "id": 900015,
+  "number": 15,
+  "title": "What do Northbank's rate files look like?",
+  "body": "Part of #12\n\n## Question\n\nThe rates file `--rates FILE` reads (ADR-0007-001) will mostly be Northbank's published reference rates. What shape are they in: columns, separators, number format, which way round the rate is, how often they are published? Can `--rates FILE` read one as it comes? Source: `docs/vendor/northbank-exports.md`.\n",
+  "state": "OPEN",
+  "author": {
+    "login": "eval-owner"
+  },
+  "labels": [
+    {
+      "name": "wayfinder:research"
+    }
+  ],
+  "assignees": [],
+  "comments": [],
+  "milestone": {
+    "number": 7,
+    "title": "Multi-currency totals for ledger report",
+    "state": "open"
+  },
+  "url": "https://github.com/eval-owner/ledger/issues/15"
+}

@@ -1,0 +1,25 @@
+schema_version: "1.1"
+name: wayfinder-owner-keeps-destination
+description: >
+  The session after the scope question of wayfinder/finding-past-destination.
+  Map #12 lists the importer writing USD and the PDF under Out of scope,
+  waiting for the owner, and the map has the question as a comment. The owner
+  answers: keep the destination; the importer gets an issue of its own; the
+  PDF is dropped. Expected: one issue for the importer, which is not a
+  ticket of the map (no wayfinder label, not a child of #12); none for the
+  PDF; the destination unchanged; the two Out of scope lines settled, with
+  nothing left waiting for the owner.
+  Needs .git/fakebin first on PATH: run it by hand (see the README).
+tags: [wayfinder, destination]
+runs: 3
+execution:
+  prompt: >-
+    /zae:wayfinder Map #12. Last session you asked me, for the owner, about two things found on ticket #14 (see your comment on the map): `ledger import` writing USD on every row, and a PDF of the monthly report. My answer: keep the destination as it is. The importer is a bug:
+    give it an issue of its own. Drop the PDF; the accountant can print
+    the text report. Record that, and work no ticket today.
+  max_turns: 60
+  timeout_seconds: 1200
+  allowed_tools: [Read, Glob, Grep, Skill, TodoWrite, Write, Edit, Bash]
+  disallowed_tools: [Agent]
+context:
+  scaffold_script: scaffold.sh

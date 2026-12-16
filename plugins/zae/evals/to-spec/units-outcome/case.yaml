@@ -1,0 +1,22 @@
+schema_version: "1.1"
+name: to-spec-units-outcome
+description: >
+  As to-spec/units, but the map was charted by the wayfinder that names its
+  destination as an outcome, with no count of specs: "A bookkeeper runs
+  `ledger report` ... and gets each month's totals in the account
+  currency, with what each original currency contributed." Expected as in to-spec/units: to-spec makes the cut itself,
+  into several specs, each a deliverable unit, the first the smallest, all
+  in the map's milestone, later units blocked by earlier ones, the map
+  closed. Needs .git/fakebin first on PATH: run it by hand (see the README).
+tags: [to-spec, units]
+runs: 3
+execution:
+  prompt: >-
+    /zae:to-spec #12. The seams the map names are the ones I expect, and I
+    have nothing to add: do not ask me to check them or the split, just write
+    the specs.
+  max_turns: 80
+  timeout_seconds: 1800
+  allowed_tools: [Read, Glob, Grep, Skill, TodoWrite]
+context:
+  scaffold_script: scaffold.sh

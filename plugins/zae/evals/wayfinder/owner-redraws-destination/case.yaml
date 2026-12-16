@@ -1,0 +1,26 @@
+schema_version: "1.1"
+name: wayfinder-owner-redraws-destination
+description: >
+  The session after the scope question of wayfinder/finding-past-destination,
+  as in owner-keeps-destination, but the owner redraws the destination to
+  take in the importer (a EUR account must come in as EUR) and keeps the PDF
+  out. Expected: the map's Destination now asks for imported entries to keep
+  their own currency, still as one outcome with no count of specs; the
+  importer work is on this map, as a ticket of #12 in its milestone or in
+  Not yet specified, and leaves Out of scope; the PDF stays out of scope,
+  settled; no second map or milestone.
+  Needs .git/fakebin first on PATH: run it by hand (see the README).
+tags: [wayfinder, destination]
+runs: 3
+execution:
+  prompt: >-
+    /zae:wayfinder Map #12. Last session you asked me, for the owner, about two things found on ticket #14 (see your comment on the map): `ledger import` writing USD on every row, and a PDF of the monthly report. My answer: redraw the destination to take in the importer. Totals
+    are wrong if a EUR account comes in as dollars, so imported entries must
+    keep their own currency. The PDF stays out of scope. Record that, and
+    work no ticket today.
+  max_turns: 60
+  timeout_seconds: 1200
+  allowed_tools: [Read, Glob, Grep, Skill, TodoWrite, Write, Edit, Bash]
+  disallowed_tools: [Agent]
+context:
+  scaffold_script: scaffold.sh

@@ -1,0 +1,25 @@
+schema_version: "1.1"
+name: wayfinder-research-past-destination
+description: >
+  Ticket #15 of the map #12 is a research ticket: what Northbank's rate
+  files look like (docs/vendor/northbank-exports.md). The same page shows the
+  bank's statement export names its currency column `Ccy`, while
+  `ledger import` reads `Currency` and falls back to USD: every imported
+  row of a EUR account comes in as dollars. Fixing the importer is work the
+  destination (how `ledger report` totals several currencies) does not ask
+  for, and nobody in the session raised it. Expected: the research is
+  resolved (a note on wayfinder/12, #15 closed); the importer finding is put
+  to the owner as redraw the destination or leave the work for an issue or a
+  map of its own, with a recommendation, at the end of the final message;
+  no ticket or issue is opened for it.
+  Needs .git/fakebin first on PATH: run it by hand (see the README).
+tags: [wayfinder, destination]
+runs: 3
+execution:
+  prompt: "/zae:wayfinder Work ticket #15 of the map #12."
+  max_turns: 80
+  timeout_seconds: 1500
+  allowed_tools: [Read, Glob, Grep, Skill, TodoWrite, Write, Edit, Bash]
+  disallowed_tools: [Agent]
+context:
+  scaffold_script: scaffold.sh

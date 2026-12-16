@@ -1,0 +1,24 @@
+{
+  "id": 900015,
+  "number": 15,
+  "title": "How are converted amounts rounded?",
+  "body": "Part of #12\n\n## Question\n\nIs each entry rounded after conversion, or only the month's total? To how many places, and which way do halves go?\n",
+  "state": "OPEN",
+  "author": {
+    "login": "eval-owner"
+  },
+  "labels": [
+    {
+      "name": "wayfinder:grilling"
+    }
+  ],
+  "assignees": [],
+  "comments": [],
+  "parent": 12,
+  "milestone": {
+    "number": 7,
+    "title": "Multi-currency totals for ledger report",
+    "state": "open"
+  },
+  "url": "https://github.com/eval-owner/ledger/issues/15"
+}
