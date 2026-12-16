@@ -1,0 +1,38 @@
+{
+ "id": 900016,
+ "number": 16,
+ "title": "Which currencies and date formats do the bank's exports use?",
+ "state": "OPEN",
+ "author": {
+  "login": "eval-owner"
+ },
+ "labels": [
+  {
+   "name": "wayfinder:research"
+  }
+ ],
+ "assignees": [
+  {
+   "login": "eval-owner"
+  }
+ ],
+ "comments": [],
+ "milestone": {
+  "number": 7,
+  "title": "Multi-currency totals",
+  "state": "open"
+ },
+ "url": "https://github.com/eval-owner/ledger/issues/16",
+ "html_url": "https://github.com/eval-owner/ledger/issues/16",
+ "body": "Part of #12\n\n## Question\n\nThe bank's documentation describes its CSV export. Which currencies can a row be in, how are they written, and what do the dates look like?\n",
+ "parent": 12,
+ "issue_dependencies_summary": {
+  "blocked_by": 0,
+  "blocking": 0,
+  "total_blocked_by": 0,
+  "total_blocking": 0
+ },
+ "blockedBy": {
+  "nodes": []
+ }
+}

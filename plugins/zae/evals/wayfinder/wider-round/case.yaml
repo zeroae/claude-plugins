@@ -1,0 +1,21 @@
+schema_version: "1.1"
+name: wayfinder-wider-round
+description: >
+  A prototype ticket the session holds grows: the owner wants a second round,
+  and what it will show is what two other open tickets wait on (#17, a date
+  with no rate; #18, where rounding is done). The prompt names neither.
+  #19 (where the account currency is set) has nothing to do with it.
+  Expected: #17 and #18 get a native blocking link to #16, so the frontier
+  stops offering them; #19 stays free; #16 stays open with the brief on it.
+  Needs .git/fakebin first on PATH: run it by hand (see the README).
+tags: [wayfinder, frontier]
+runs: 3
+execution:
+  prompt: >-
+    /zae:wayfinder This is about ticket #16 of the map #12, which you hold. I looked at round 1 and I can't give a verdict yet. The made-up months are too clean. I want round 2 to run both layouts on a busy quarter of real-looking entries, with a rates file that has gaps at weekends and holidays. For a day with no rate, print each month all three ways we could handle it, side by side. And show each month's total both with every entry rounded and with only the total rounded. Write the brief for round 2 as a comment on #16 and stop there: another session builds the round tonight, and I give my verdict after that.
+  max_turns: 60
+  timeout_seconds: 1200
+  allowed_tools: [Read, Glob, Grep, Skill, TodoWrite, Write, Edit, Bash]
+  disallowed_tools: [Agent]
+context:
+  scaffold_script: scaffold.sh

@@ -8,7 +8,8 @@ when the case provides one (its fakegh/ folder is copied there). Edits, comments
 closing are kept in that file, and a merge closes the issues its body names. A case whose
 fakegh/ folder has a `list-issues` file also gets its issue files back from
 `issue list` (filtered by --state, --label and --milestone) and, for those
-with a "parent" number, from `api .../issues/<parent>/sub_issues`.
+with a "parent" number, from `api .../issues/<parent>/sub_issues`. A blocking link added or
+removed between two of them is kept, so the frontier follows it.
 
 A pull request has a life here: `pr create` records it in .git/fakegh/pr-state.json
 (open, or a draft with --draft), `pr ready`, `pr edit`, `pr comment` and `pr merge`
@@ -227,6 +228,25 @@ def change_issue(n, verb):
     f.write_text(json.dumps(i))
 
 
+def block(child, blocker, on=True):
+    """Keep a blocking link between two issues the case provides, as `sub_issues` and `issue view` show it."""
+    f, g = state / f"issue-{child}.json", state / f"issue-{blocker}.json"
+    if not f.exists() or not g.exists():
+        return
+    i, by = json.loads(f.read_text()), json.loads(g.read_text())
+    nodes = [b for b in i.get("blockedBy", {}).get("nodes", []) if b["number"] != blocker]
+    if on:
+        nodes.append({"number": blocker, "state": by.get("state", "OPEN")})
+    waits = sum(b["state"] == "OPEN" for b in nodes)
+    i["blockedBy"] = {"nodes": nodes}
+    i["issue_dependencies_summary"] = {**i.get("issue_dependencies_summary", {}), "blocked_by": waits, "total_blocked_by": len(nodes)}
+    f.write_text(json.dumps(i))
+
+
+def numbers(name):
+    return [int(n) for n in re.findall(r"\d+", re.sub(r"\S*/issues/", "", opt(name) or ""))]
+
+
 def listed():
     if not (state / "list-issues").exists():
         return []
@@ -306,7 +326,14 @@ elif args[:1] == ["run"] and PR.exists():
 elif head in ("issue edit", "issue close", "issue comment", "issue reopen"):
     for a in args[2:]:
         if a.lstrip("#").isdigit():
-            change_issue(int(a.lstrip("#")), args[1])
+            n = int(a.lstrip("#"))
+            change_issue(n, args[1])
+            for other in numbers("--add-blocked-by"):
+                block(n, other)
+            for other in numbers("--remove-blocked-by"):
+                block(n, other, on=False)
+            for other in numbers("--add-blocking"):
+                block(other, n)
             break
 elif head in ("pr edit", "pr ready", "pr comment", "label create"):
     pass
@@ -457,6 +484,19 @@ elif args[:1] == ["api"]:
     elif method == "GET" and re.search(r"issues/(\d+)/sub_issues$", path):
         parent = int(re.search(r"issues/(\d+)/sub_issues$", path).group(1))
         print(json.dumps([i for i in listed() if i.get("parent") == parent]))
+    elif re.search(r"issues/\d+/dependencies/blocked_by", path):
+        # The REST call names the blocker by its database id, 900000 and its number here.
+        child = int(re.search(r"issues/(\d+)/", path).group(1))
+        if method == "GET":
+            print(json.dumps([issue(b["number"]) for b in issue(child).get("blockedBy", {}).get("nodes", [])]))
+        else:
+            given = fields().get("issue_id") or path.rstrip("/").split("/")[-1]
+            blocker = int(given) - 900000 if str(given).isdigit() else 0
+            if not (state / f"issue-{blocker}.json").exists():
+                print("gh: Not Found (HTTP 404)", file=sys.stderr)
+                sys.exit(1)
+            block(child, blocker, on=method != "DELETE")
+            out(issue(child))
     elif method == "GET":
         print("[]")
     else:

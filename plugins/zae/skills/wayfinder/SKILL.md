@@ -70,6 +70,8 @@ A session **claims** a ticket by assigning it to the dev driving the map, **firs
 
 Blocking uses the tracker's **native** dependency relationship: essential because it renders the frontier _visually_ in the tracker's own UI, so the human sees what's takeable without opening the map. Only a tracker that lacks native blocking falls back to a body convention. A ticket is **unblocked** when every ticket blocking it is closed; the **frontier** is the open, unblocked, unclaimed children, the edge of the known.
 
+Blocking changes while the map is worked, not only when tickets are created. When an open ticket's work grows to cover a fact that another open ticket waits on, that other ticket is now blocked by it: add the link then.
+
 The answer isn't part of the body; it's recorded on resolution (see [Work through the map](#work-through-the-map)). Assets created while resolving a ticket are linked from the issue, not pasted in.
 
 ## The exploration branch
@@ -144,6 +146,8 @@ User invokes with a map (URL or number). A ticket is **optional**: without one, 
 1. Load the **map**: the low-res view, not every ticket body.
 2. Choose the ticket and **claim it** before any work. If the user named one, assign it to yourself. Otherwise, on GitHub, run `../../scripts/frontier <map number> --claim` from this skill's directory (use its absolute path): it assigns you the first frontier ticket and prints it, or prints `null` when nothing is takeable. On another tracker, take the first frontier ticket as the tracker doc describes and assign it to yourself.
 3. Resolve it as the type its `wayfinder:<type>` label names (see [Ticket Types](#ticket-types)). Read the label, not just the body: the body never states the type. **Zoom as needed**: fetch the full body of any related or closed ticket on demand; use the skills the `## Notes` block names. If in doubt, use `zae:grilling` and `zae:domain-modeling`. Glossary terms, ADRs and research notes go on the map's **exploration branch** (named in its Notes), never the default branch: work in a checkout of it, commit with the ticket's title in the message, pull with rebase, and push.
+
+   **When the work of the ticket you hold grows** (another prototype round, a wider research question), read the map's other open tickets before you go on. Link each one whose answer waits on what the new work will show as blocked by yours. Only the link takes a ticket off the frontier: a comment or a reply that says "better taken after" leaves it on offer to the next session. A ticket that shares a subject with the new work but waits on nothing in it stays free. Tell the caller which tickets you linked.
 4. Record the resolution: post the answer as a **resolution comment**, linking the ticket's commit on the exploration branch if it made one, **close** the issue, and **add a context pointer** under the map's `## Decisions so far` heading.
 5. Add newly-surfaced tickets (create-then-wire, in the map's milestone); graduate any fog the answer has made specifiable, clearing each graduated patch from **Not yet specified** so it lives only as its new ticket. If the answer reveals that a ticket (this one or another) sits beyond the destination, **rule it out of scope** rather than resolving it on the route. If the decision invalidates other parts of the map, update or delete those tickets.
 

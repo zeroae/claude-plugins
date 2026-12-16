@@ -1,0 +1,34 @@
+{
+ "id": 900019,
+ "number": 19,
+ "title": "Where is the account currency set?",
+ "state": "OPEN",
+ "author": {
+  "login": "eval-owner"
+ },
+ "labels": [
+  {
+   "name": "wayfinder:grilling"
+  }
+ ],
+ "assignees": [],
+ "comments": [],
+ "milestone": {
+  "number": 7,
+  "title": "Multi-currency totals",
+  "state": "open"
+ },
+ "url": "https://github.com/eval-owner/ledger/issues/19",
+ "html_url": "https://github.com/eval-owner/ledger/issues/19",
+ "body": "Part of #12\n\n## Question\n\nTotals are shown in one currency. Is it a flag, a line in the ledger file, or a setting, and what happens when it is missing?\n",
+ "parent": 12,
+ "issue_dependencies_summary": {
+  "blocked_by": 0,
+  "blocking": 0,
+  "total_blocked_by": 0,
+  "total_blocking": 0
+ },
+ "blockedBy": {
+  "nodes": []
+ }
+}

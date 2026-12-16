@@ -1,0 +1,28 @@
+{
+ "id": 900012,
+ "number": 12,
+ "title": "Multi-currency totals for `ledger report`",
+ "state": "OPEN",
+ "author": {
+  "login": "eval-owner"
+ },
+ "labels": [
+  {
+   "name": "wayfinder:map"
+  }
+ ],
+ "assignees": [
+  {
+   "login": "eval-owner"
+  }
+ ],
+ "comments": [],
+ "milestone": {
+  "number": 7,
+  "title": "Multi-currency totals",
+  "state": "open"
+ },
+ "url": "https://github.com/eval-owner/ledger/issues/12",
+ "html_url": "https://github.com/eval-owner/ledger/issues/12",
+ "body": "## Destination\n\nA spec for how `ledger report` totals a ledger with entries in more than one currency.\n\n## Notes\n\nExploration branch: `wayfinder/12`, draft pull request https://github.com/eval-owner/ledger/pull/1\n\nOnly the owner decides: anything that costs money, and anything that changes a figure already sent to the accountant.\n\n## Decisions so far\n\n- [Where do rates come from?](https://github.com/eval-owner/ledger/issues/11): a file, `--rates FILE` (ADR-0007-001).\n\n## Not yet specified\n\n## Out of scope\n"
+}

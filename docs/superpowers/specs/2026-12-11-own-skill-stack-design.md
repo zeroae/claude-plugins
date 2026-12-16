@@ -255,6 +255,8 @@ Wayfinder, `implement-spec` and `triage` all need the frontier: the open, unbloc
 
 It can be tested, and `--claim` settles two sessions claiming the same ticket: the login that sorts first keeps it. It does not use fewer GitHub API calls than the prose: wayfinder's prose already lists the frontier in one call, and `--claim` makes three (list, assign, read back). Measured on `wayfinder/next-ticket`, the right ticket was claimed 3 of 3 times with the script and 3 of 3 without. So far only `wayfinder` runs it.
 
+The frontier is only as true as the blocking links, and a ticket's work can grow after the links are made. When it does (another prototype round, a wider research question), the `wayfinder` session that holds the ticket links every open ticket that now waits on it, then and there. Saying "better taken after" in prose left both waiting tickets on offer in 10 of 10 runs (#55).
+
 Skills never need a setup step. A skill that needs a label or a milestone creates it the first time, and creating it again does no harm.
 
 ### Scripts work wherever the plugin is installed

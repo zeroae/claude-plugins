@@ -1,0 +1,45 @@
+{
+ "id": 900016,
+ "number": 16,
+ "title": "How does the text report show a month in several currencies?",
+ "state": "OPEN",
+ "author": {
+  "login": "eval-owner"
+ },
+ "labels": [
+  {
+   "name": "wayfinder:prototype"
+  }
+ ],
+ "assignees": [
+  {
+   "login": "eval-owner"
+  }
+ ],
+ "comments": [
+  {
+   "author": {
+    "login": "eval-owner"
+   },
+   "body": "## Round 1\n\nBranch `prototype/16-report-layout`, `python3 ledger/report_layout_prototype.py`. Two made-up months, hard-coded.\n\n- **Layout A**: the month's converted total, then one `of which EUR: ...` line for each currency.\n- **Layout B**: one line for each currency, then the converted total.\n\nWaiting for the owner's verdict."
+  }
+ ],
+ "milestone": {
+  "number": 7,
+  "title": "Multi-currency totals",
+  "state": "open"
+ },
+ "url": "https://github.com/eval-owner/ledger/issues/16",
+ "html_url": "https://github.com/eval-owner/ledger/issues/16",
+ "body": "Part of #12\n\n## Question\n\nUnder each month, what does the report print when its entries are in more than one currency: one converted total, a line for each currency, or both, and in what order?\n",
+ "parent": 12,
+ "issue_dependencies_summary": {
+  "blocked_by": 0,
+  "blocking": 0,
+  "total_blocked_by": 0,
+  "total_blocking": 0
+ },
+ "blockedBy": {
+  "nodes": []
+ }
+}

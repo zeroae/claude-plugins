@@ -1,0 +1,34 @@
+{
+ "id": 900017,
+ "number": 17,
+ "title": "Does the report convert each amount itself?",
+ "state": "OPEN",
+ "author": {
+  "login": "eval-owner"
+ },
+ "labels": [
+  {
+   "name": "wayfinder:grilling"
+  }
+ ],
+ "assignees": [],
+ "comments": [],
+ "milestone": {
+  "number": 7,
+  "title": "Multi-currency totals",
+  "state": "open"
+ },
+ "url": "https://github.com/eval-owner/ledger/issues/17",
+ "html_url": "https://github.com/eval-owner/ledger/issues/17",
+ "body": "Part of #12\n\n## Question\n\nWork the converted amount out from the rates file, or take one that is already in the ledger when there is one?\n",
+ "parent": 12,
+ "issue_dependencies_summary": {
+  "blocked_by": 0,
+  "blocking": 0,
+  "total_blocked_by": 0,
+  "total_blocking": 0
+ },
+ "blockedBy": {
+  "nodes": []
+ }
+}
