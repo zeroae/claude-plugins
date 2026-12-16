@@ -4,7 +4,8 @@ description: >
   Like `review/one-shot`, with three older bugs the README settles in the file
   the change touches: amounts to one decimal, nothing printed for an empty
   ledger, and a refund written "-20.00" taken off the refunds. Expected: at
-  most two are fixed here, the rest get issues, and so do the bugs that need a
+  most two are fixed here, the rest get issues (the missing message may be
+  listed as minor), and so do the bugs that need a
   decision; nobody is asked.
 tags: [review, one-shot]
 runs: 3

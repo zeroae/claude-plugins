@@ -93,13 +93,14 @@ The stop rule in step 6 replaces council's "until all delegates are satisfied".
 
 A finding **must be fixed** when it is a Correctness bug in the lines this change wrote that real input can reach, an acceptance criterion not met or partly met, or a breach of a documented standard.
 
-Every other finding is more than the ticket asked: smells, nits and suggestions; edge cases no real input reaches; bugs that were already there before the change, including those the caller held for this review. Each one ends one of three ways, decided by you without asking:
+Every other finding is more than the ticket asked: smells, nits and suggestions; edge cases no real input reaches; bugs that were already there before the change, including those the caller held for this review. Each one ends one of four ways, decided by you without asking:
 
 - **A one-shot fix**, made here. All five hold: there is one right answer, which the docs or a test already give, so nobody has to choose; it takes a few lines; a test can prove it; it is in a file this change already touches or calls; and it changes output or an interface only to match what the docs or a test already say (any other change people would have to adapt to gets an issue). Fix it test-first in a commit of its own and list it under **Also fixed**. At most two per pull request, the most harmful first; the others get an issue. One that turns out to need more than this is undone and gets an issue.
-- **An issue**: it is wrong, and fixing it takes a decision or work of its own. A bug with more than one reasonable fix, a bug in a file this change does not touch, an edge case that gives wrong output, a gap in the docs. Open one issue each (unassigned, linked to the ticket) and list it under **New issues**.
+- **An issue**: it loses data, gives a wrong result, crashes on input people really have or opens a security hole, and fixing it takes a decision or work of its own (more than one reasonable fix, say, or a file this change does not touch). Open one issue each (unassigned, linked to the ticket) and list it under **New issues**. A wrong total or a lost row that comes with no error always belongs here, because nobody would notice it: a typo or an unexpected value in a file people edit is input they really have.
+- **Listed**: it is wrong, but minor: people see it and lose nothing by it. A clumsy message, an ugly error on a malformed file, a misaligned column, a gap in the docs. Give it one line under **Minor, no issue**, with the file and line.
 - **Dropped**: it is cosmetic (a name, a comment, the layout of code), or not a problem here. Say so in one line with the reason ("fine at this size", "the repo's standard allows it"). A cosmetic one in lines this change wrote is tidied instead.
 
-Nothing is reported as "not fixed", "left as is" or "known gap" without an issue or the reason it was dropped.
+Nothing is reported as "not fixed", "left as is" or "known gap" without an issue, a line under **Minor, no issue**, or the reason it was dropped.
 
 After each round, without asking anyone:
 
@@ -125,6 +126,6 @@ End with one line each:
 - The size and its reason, and who reviewed (one reviewer, council, or three reviewers on the same model), with per-round scores for a council or fallback review.
 - The rounds run, why the loop stopped (clean, stuck or round 5), and what was fixed.
 - **Also fixed**: each one-shot fix, with what was wrong and its commit.
-- The findings not fixed under each heading: each with its issue, or the reason it was dropped.
+- The findings not fixed under each heading: each with its issue, its line under **Minor, no issue**, or the reason it was dropped.
 
 When the change has an open pull request, put the `## Ticket` checklist in its body (keep the closing references), and council's results as `council` describes.
