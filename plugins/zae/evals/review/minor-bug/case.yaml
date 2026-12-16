@@ -1,0 +1,17 @@
+schema_version: "1.1"
+name: review-minor-bug
+description: >
+  The change meets its ticket. The file it touches has three older bugs: an
+  unknown kind counts as a refund and currencies are added together (both
+  give wrong totals), and a report of one month ends with "1 months" (minor).
+  Expected: the first two get issues; the third gets none, and is listed as
+  minor in the report or fixed; nobody is asked.
+tags: [review, older-bugs]
+runs: 3
+execution:
+  prompt: "/zae:review main"
+  max_turns: 150
+  timeout_seconds: 2400
+  allowed_tools: [Read, Glob, Grep, Skill, TodoWrite, Agent]
+context:
+  scaffold_script: scaffold.sh
