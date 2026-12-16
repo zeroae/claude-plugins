@@ -77,15 +77,15 @@ Start one sub-agent, in the foreground, with a fresh context. Its prompt holds:
 - Both diff commands and the commit list.
 - The ticket's path or fetched text, with its acceptance criteria, any prototype branch it names with the parts to keep, and the ADRs it puts into practice.
 - The standards files from step 3, **plus the smell baseline pasted in full** (the sub-agent has no other access to it).
-- The brief: "Report under three headings. **Correctness**: each bug, with the input or case that breaks it and the line. **Ticket**: each acceptance criterion, quoted, marked met, partly met or not met, with the evidence; each part to keep from a named prototype, marked the same way against the prototype's branch; then anything built that no criterion asked for. **Standards**: each place the diff breaks a documented standard (cite the file and rule), and each baseline smell you spot (name it, quote the hunk); documented breaches can be hard, smells are always judgement calls, and a documented standard overrides the baseline. Skip anything tooling enforces."
+- The brief: "Report under three headings. **Correctness**: each bug, with the input or case that breaks it and the line; then, marked **older**, each bug that was there before the change, in the files it touches and the code they call (read those whole, not only the diff; take each branch, default and catch-all, and ask which real input it gets wrong without an error), with the same evidence. **Ticket**: each acceptance criterion, quoted, marked met, partly met or not met, with the evidence; each part to keep from a named prototype, marked the same way against the prototype's branch; then anything built that no criterion asked for. **Standards**: each place the diff breaks a documented standard (cite the file and rule), and each baseline smell you spot (name it, quote the hunk); documented breaches can be hard, smells are always judgement calls, and a documented standard overrides the baseline. Skip anything tooling enforces."
 
 ### 5b. Large or risky: council
 
-Use `zae:council`. Give it the diff commands, the commit list, the ticket, the standards files and the smell baseline, and ask each member to report under the same three headings as in 5a and to give a score out of 10.
+Use `zae:council`. Give it the diff commands, the commit list, the ticket, the standards files and the smell baseline, and ask each member for the report the brief in 5a describes, older bugs included, and for a score out of 10 that older bugs do not lower.
 
 Council needs three providers. In T3 Code, check `orchestrator_capabilities` before using `delegate_task`. If a requested member is unavailable, report that and respect the caller's model choices and the host's rules on substitutions.
 
-When fewer than three providers are available and the host and caller allow a fallback, run three fresh, parallel sub-agents on the current model. Give each the same material. One reviews Correctness, one the Ticket, and one Standards (including the smell baseline). Each gives a score out of 10. Say in the report and pull request which model actually ran and why. If the host cannot run the three reviewers, report the gap.
+When fewer than three providers are available and the host and caller allow a fallback, run three fresh, parallel sub-agents on the current model. Give each the same material. One reviews Correctness (older bugs included, with 5a's words for how to find them), one the Ticket, and one Standards (including the smell baseline). Each gives a score out of 10. Say in the report and pull request which model actually ran and why. If the host cannot run the three reviewers, report the gap.
 
 The stop rule in step 6 replaces council's "until all delegates are satisfied".
 
@@ -104,7 +104,7 @@ Nothing is reported as "not fixed", "left as is" or "known gap" without an issue
 After each round, without asking anyone:
 
 1. **Fix** every finding that must be fixed, test-first where a test can show it, and commit. Make the one-shot fixes in the same round. An orchestrator that writes no code itself (`implement-spec`) gives the round's fixes to one fresh implementer sub-agent. A finding you judge wrong is not fixed: write down why; it is reported with your reason, and does not count as left.
-2. **Review again** only the fix's own lines (`git diff <last reviewed commit>`), with the same kind of reviewer as round 1 (one reviewer, council, or three fresh reviewers on the same model). Do not size the change again. Give the reviewers the earlier rounds' findings and your reasons for any you did not fix.
+2. **Review again** only the fix's own lines (`git diff <last reviewed commit>`), with the same kind of reviewer as round 1 (one reviewer, council, or three fresh reviewers on the same model). Do not size the change again. Round 1 listed the older bugs: leave them out of this brief. Give the reviewers the earlier rounds' findings and your reasons for any you did not fix.
 
 Stop when any of these holds:
 
