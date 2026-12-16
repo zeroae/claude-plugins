@@ -1,0 +1,22 @@
+{
+ "id": 900438,
+ "number": 438,
+ "title": "How does a page name a tunnel and a service in a URL that the service worker catches?",
+ "body": "## Question\n\nHow does a page name a tunnel and a service in a URL that the service worker catches?\n\nA same-origin prefix, not a made-up hostname, is the starting point. To decide: what follows the prefix (a tunnel's name and a service's name, or a name the page binds to them beforehand); who chooses the prefix, the page or the package; how a tunnel of a second broker is named, since a `Client` is of one broker; and what an absolute path inside a response from the device (`/api/x`) resolves to.\n\nToday's nearest thing is `Client.service` in `packages/zae-tunnel/src/client.ts`, which gives a page the stand-ins of one service of one tunnel.\n",
+ "state": "CLOSED",
+ "created_at": "2026-12-14T20:34:04Z",
+ "labels": [
+  {
+   "name": "wayfinder:grilling"
+  }
+ ],
+ "assignees": [],
+ "comments": [],
+ "milestone": {
+  "number": 7,
+  "title": "Service-worker page tunnel",
+  "state": "open"
+ },
+ "parent": 433,
+ "url": "https://github.com/eval-owner/ledger/issues/438"
+}

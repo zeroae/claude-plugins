@@ -1,0 +1,22 @@
+{
+ "id": 900452,
+ "number": 452,
+ "title": "How does a page turn on the service worker, beside a worker the app may have already?",
+ "body": "## Question\n\nHow does a page turn on the service worker, beside a worker the app may have already?\n\nIt is turned on apart from the shared session and needs it ([Where does the shared session live: a SharedWorker, the service worker or a leader tab?](https://github.com/zeroae/zae-tunnel/issues/440)). To decide: what the page calls, and what file the package ships for the app to serve, at what path and scope; how a page names another tunnel prefix than `/_zaet/`, which has to be in the worker's own file or its script URL, and how it says which broker the prefix is of; whether the package gives a function that builds a URL under the prefix; where a page listens for the event that tells it of a failure; and how an app that has a service worker of its own takes ours into it, since a page has one controlling worker.\n\nFrom [Does one shared session serve streams from two tabs and from a service worker, in Chromium?](https://github.com/zeroae/zae-tunnel/issues/439): a scope of `/` worked, with the SharedWorker's own requests passing through the worker. What a page sent from `pagehide` on a reload was lost (0 of 5) when the worker let it pass and arrived (5 of 5) when the worker sent it, so the worker answers for the page's own requests where leaving them alone loses them: what that means inside an app's own worker is this ticket's.\n",
+ "state": "CLOSED",
+ "created_at": "2026-12-15T12:59:25Z",
+ "labels": [
+  {
+   "name": "wayfinder:grilling"
+  }
+ ],
+ "assignees": [],
+ "comments": [],
+ "milestone": {
+  "number": 7,
+  "title": "Service-worker page tunnel",
+  "state": "open"
+ },
+ "parent": 433,
+ "url": "https://github.com/eval-owner/ledger/issues/452"
+}

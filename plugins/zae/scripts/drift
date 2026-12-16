@@ -1,0 +1,140 @@
+#!/usr/bin/env python3
+"""How far a wayfinder map on GitHub has drifted from where it was charted.
+
+    drift <map>     print a JSON report, with one line for the owner
+
+It counts the map's tickets against the number charted, and the changes to its
+Destination against the ones the owner is recorded to have made. It reports
+drift when the tickets reach twice the number at the last check (at charting,
+until the owner has answered one), or when the Destination changed more often
+than the owner is recorded to have changed it.
+
+The map's Notes give it its numbers, in lines wayfinder writes:
+
+    Charted with <n> tickets.
+    Destination redrawn by the owner, <date>: <what changed>.
+    Drift checked at <n> tickets, <date>: <the owner's answer>.
+
+A map charted before those lines counts as charted with the tickets created in
+the first burst after it (each within 5 minutes of the one before). The
+Destination's changes are read from the map's edit history. When GitHub cannot
+be read, it says so in the line and reports no drift.
+
+Run it from inside the repo: `gh` finds the repository from the current
+directory.
+"""
+from __future__ import annotations
+
+import argparse
+import json
+import re
+import subprocess
+import sys
+from datetime import datetime, timedelta
+
+BURST = timedelta(minutes=5)
+
+
+class Unreadable(Exception):
+    pass
+
+
+def gh(*args: str) -> str:
+    done = subprocess.run(["gh", *args], capture_output=True, text=True)
+    if done.returncode != 0:
+        raise Unreadable(f"gh {' '.join(args[:2])} failed: {done.stderr.strip()[:200]}")
+    return done.stdout
+
+
+def when(stamp: str) -> datetime:
+    return datetime.fromisoformat(stamp.replace("Z", "+00:00"))
+
+
+def section(body: str, heading: str) -> str:
+    m = re.search(rf"^## {heading}[ \t]*\n(.*?)(?=^## |\Z)", body or "", re.S | re.M)
+    return m.group(1).strip() if m else ""
+
+
+def times(n: int) -> str:
+    return "once" if n == 1 else f"{n} times"
+
+
+def charted_in_burst(created_at: str, tickets: list[dict]) -> int:
+    dated = sorted((t for t in tickets if t.get("created_at")), key=lambda t: t["created_at"])
+    if not dated or len(dated) < len(tickets):
+        return len(tickets)
+    last, count = when(created_at or dated[0]["created_at"]), 0
+    for t in dated:
+        at = when(t["created_at"])
+        if at - last > BURST:
+            break
+        last, count = at, count + 1
+    return count
+
+
+def assess(body: str, created_at: str, tickets: list[dict], bodies: list[str] | None) -> dict:
+    """The drift report for a map: its body now, when it was made, its child
+    tickets ({created_at, body}), and its body at each edit, oldest first
+    (None when the history could not be read)."""
+    notes = section(body, "Notes")
+    m = re.search(r"Charted with (\d+) tickets", notes)
+    charted, source = (int(m.group(1)), "notes") if m else (charted_in_burst(created_at, tickets), "first burst")
+    checks = [int(n) for n in re.findall(r"Drift checked at (\d+) tickets", notes)]
+    base = max([charted, *checks])
+    redrawn = len(re.findall(r"Destination redrawn by the owner", notes))
+    found_on = sum(1 for t in tickets if re.search(r"Found on:?\s*#\d+", t.get("body") or ""))
+
+    changes = None
+    if bodies is not None:
+        versions = [section(b, "Destination") for b in bodies]
+        changes = sum(1 for a, b in zip(versions, versions[1:]) if a and b and a != b)
+
+    reasons = []
+    if base and len(tickets) >= 2 * base:
+        reasons.append(f"{len(tickets)} tickets, against {base} " + ("at the last check" if checks else "at charting"))
+    if changes is not None and changes > redrawn:
+        reasons.append(f"the Destination changed {times(changes)} since charting, {redrawn} of them recorded as the owner's")
+
+    parts = [f"{len(tickets)} tickets, charted with {charted}" + ("" if source == "notes" else " (the first burst)")]
+    if found_on:
+        parts.append(f"{found_on} found on other tickets")
+    parts.append("the Destination's history could not be read" if changes is None
+                 else f"the Destination changed {times(changes)}, {redrawn} recorded as the owner's")
+    line = ("Drift: " if reasons else "No drift: ") + "; ".join(parts) + "."
+    return {
+        "tickets": len(tickets), "charted": charted, "charted_from": source, "last_check": max(checks) if checks else None,
+        "found_on": found_on, "destination_changes": changes, "redrawn_by_owner": redrawn,
+        "drift": bool(reasons), "reasons": reasons, "line": line,
+    }
+
+
+def read(number: int) -> tuple[str, str, list[dict], list[str] | None]:
+    issue = json.loads(gh("api", f"repos/{{owner}}/{{repo}}/issues/{number}") or "{}")
+    pages = json.loads(gh("api", "--paginate", "--slurp", f"repos/{{owner}}/{{repo}}/issues/{number}/sub_issues") or "[]")
+    tickets = [i for p in pages for i in p] if pages and isinstance(pages[0], list) else pages
+    try:
+        query = ("query($owner:String!,$repo:String!,$n:Int!){repository(owner:$owner,name:$repo){issue(number:$n)"
+                 "{userContentEdits(first:100){nodes{editedAt diff}}}}}")
+        out = json.loads(gh("api", "graphql", "-f", f"query={query}", "-F", "owner={owner}", "-F", "repo={repo}", "-F", f"n={number}"))
+        nodes = out["data"]["repository"]["issue"]["userContentEdits"]["nodes"]
+        bodies = [n["diff"] or "" for n in sorted(nodes, key=lambda n: n["editedAt"])] or [issue.get("body") or ""]
+    except (Unreadable, KeyError, TypeError, ValueError):
+        bodies = None
+    return issue.get("body") or "", issue.get("created_at") or "", tickets, bodies
+
+
+def main() -> int:
+    parser = argparse.ArgumentParser(prog="drift", description=__doc__.split("\n\n")[0])
+    parser.add_argument("map", help="the map's issue number")
+    number = int(parser.parse_args().map.lstrip("#"))
+    try:
+        body, created_at, tickets, bodies = read(number)
+    except (Unreadable, ValueError) as e:
+        print(json.dumps({"drift": False, "line": f"Drift unknown: the map #{number} could not be read ({e})."}, indent=2))
+        return 0
+    print(json.dumps(assess(body, created_at, tickets, bodies), indent=2))
+    return 0
+
+
+if __name__ == "__main__":
+    sys.exit(main())

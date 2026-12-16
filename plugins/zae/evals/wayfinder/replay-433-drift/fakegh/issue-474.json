@@ -1,0 +1,22 @@
+{
+ "id": 900474,
+ "number": 474,
+ "title": "How does a page learn how a tag's request was encrypted?",
+ "body": "## Question\n\nHow does a page learn how a tag's request was encrypted?\n\nA `WebSocket` stand-in says it: `encryption` is `{ protocol, hybrid }` from its `open` event, so a page that needs a hybrid key exchange reads it before it sends anything (`docs/client.md`, `packages/zae-tunnel/src/websocket.ts`). A client has no setting that requires one. A tag under the tunnel prefix gives a page no such moment: an `<img>` asks at once, and the page's own `fetch` of such a URL sends its request before it hears anything.\n\nTo decide: whether the worker says it on each answer, as in a header beside `zae-tunnel-error` (ADR-0004-002), which only the page's own `fetch` can read; whether the client says it for a tunnel before the page adds its tags; whether a page can have requests refused where the session has no hybrid key exchange; or whether the handbook says only that a page which needs to know uses a stand-in.\n\nWhat is known: one session carries every stream to a tunnel, and its encryption is settled as it starts, so a tag's request is encrypted as every other stream of that session is. The `fetch` stand-in says nothing of it today either.\n",
+ "state": "CLOSED",
+ "created_at": "2026-12-15T17:13:23Z",
+ "labels": [
+  {
+   "name": "wayfinder:grilling"
+  }
+ ],
+ "assignees": [],
+ "comments": [],
+ "milestone": {
+  "number": 7,
+  "title": "Service-worker page tunnel",
+  "state": "open"
+ },
+ "parent": 433,
+ "url": "https://github.com/eval-owner/ledger/issues/474"
+}

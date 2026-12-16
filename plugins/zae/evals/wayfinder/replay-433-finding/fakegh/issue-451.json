@@ -1,0 +1,22 @@
+{
+ "id": 900451,
+ "number": 451,
+ "title": "How does a page turn on the shared session, and what does its app serve for it?",
+ "body": "## Question\n\nHow does a page turn on the shared session, and what does its app serve for it?\n\n[Where does the shared session live: a SharedWorker, the service worker or a leader tab?](https://github.com/zeroae/zae-tunnel/issues/440) decided that a SharedWorker holds it, that the stand-ins of a page that turns it on use it, and that turning it on fails where there is no SharedWorker. To decide: what the page calls, and how that sits beside `new Client(\u2026)` and `Client.service` (`packages/zae-tunnel/src/client.ts`); what script the package ships for the SharedWorker and how an app serves it from its own origin, with a bundler and without; which of a `Client`'s options still mean something when several tabs give different ones, the idle limit and the rate cap among them; and what a tab running a newer release of the package than the SharedWorker does.\n\nFrom the prototype: a SharedWorker takes no import map, so it loaded the package by URL as a module, and `core.wasm` was found with no change.\n",
+ "state": "CLOSED",
+ "created_at": "2026-12-15T12:59:22Z",
+ "labels": [
+  {
+   "name": "wayfinder:grilling"
+  }
+ ],
+ "assignees": [],
+ "comments": [],
+ "milestone": {
+  "number": 7,
+  "title": "Service-worker page tunnel",
+  "state": "open"
+ },
+ "parent": 433,
+ "url": "https://github.com/eval-owner/ledger/issues/451"
+}

@@ -1,0 +1,22 @@
+{
+ "id": 900450,
+ "number": 450,
+ "title": "How long does the service worker let a request wait, and what is the error called when it waited too long?",
+ "body": "## Question\n\nHow long does the service worker let a request wait, and what is the error called when it waited too long?\n\n[What does a tag or a frame get when the tunnel refuses or fails?](https://github.com/zeroae/zae-tunnel/issues/443) decided that a request waits while the session is starting and is answered 504 when it waited too long. To decide: the limit, and whether one limit covers a session that is starting, a holder of the session that does not answer, and a service that is slow to answer, as a long poll is; what happens to a request given up before its answer; and the 504's name, since the client has no such error and a new one is a name in every language (`packages/zae-tunnel/src/errors.ts`, `crates/zae-tunnel-client/src/error.rs`).\n\nWhat is known: Chromium fails a `fetch` event that is unsettled for 5 minutes. After a start that failed, the client waits up to a minute before the next. And from [Does one shared session serve streams from two tabs and from a service worker, in Chromium?](https://github.com/zeroae/zae-tunnel/issues/439): the worker hears that a request was given up only once the service answers, so a service that never answers leaves the stream held.\n",
+ "state": "CLOSED",
+ "created_at": "2026-12-15T12:48:03Z",
+ "labels": [
+  {
+   "name": "wayfinder:grilling"
+  }
+ ],
+ "assignees": [],
+ "comments": [],
+ "milestone": {
+  "number": 7,
+  "title": "Service-worker page tunnel",
+  "state": "open"
+ },
+ "parent": 433,
+ "url": "https://github.com/eval-owner/ledger/issues/450"
+}

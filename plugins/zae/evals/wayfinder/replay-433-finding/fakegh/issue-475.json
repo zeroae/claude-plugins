@@ -1,0 +1,29 @@
+{
+ "id": 900475,
+ "number": 475,
+ "title": "Does anything decided on this map shut out T3 Code's web client?",
+ "body": "## Question\n\nDoes anything decided on this map shut out T3 Code's web client?\n\nIt is not a requirement (owner, 2026-12-14), and the map asks for one check that nothing decided here makes it impossible. To find out, from T3 Code's source: how its web client names the server that it talks to and loads its parts; whether it has a service worker or a SharedWorker of its own, and of what kind; which of its requests are tags, frames, `fetch` and `WebSocket`; whether it signs in by a cookie; and, for each, what this map's decision records would ask of it (ADR-0004-001 to ADR-0004-006, on the exploration branch).\n\nThe answer is a list of what would work as it is, what would need a change in its code, and what cannot work, with where each was read. It changes no decision by itself: what cannot work goes to the owner.\n",
+ "state": "OPEN",
+ "created_at": "2026-12-15T17:13:25Z",
+ "labels": [
+  {
+   "name": "wayfinder:research"
+  }
+ ],
+ "assignees": [],
+ "comments": [
+  {
+   "author": {
+    "login": "eval-owner"
+   },
+   "body": "> [!NOTE]\n> \ud83e\udd16 **Claude Fable 5.2 responding on behalf of sodre**\n\nFacts for this question, from [What does the service worker do with a service's cookies?](https://github.com/zeroae/zae-tunnel/issues/445): no cookie of a service's is kept or sent under the tunnel prefix. A first look at T3 Code's server (`apps/server/src/auth/http.ts`, `authenticateMediaRequest`) says that its media routes take a cookie from a browser session, or a short-lived `wsTicket` in the URL from a client with a bearer or DPoP token. So the second way is the one to follow here. That was read in one place only.\n\n"
+  }
+ ],
+ "milestone": {
+  "number": 7,
+  "title": "Service-worker page tunnel",
+  "state": "open"
+ },
+ "parent": 433,
+ "url": "https://github.com/eval-owner/ledger/issues/475"
+}

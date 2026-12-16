@@ -1,0 +1,22 @@
+{
+ "id": 900442,
+ "number": 442,
+ "title": "What may a frame loaded from the device reach?",
+ "body": "## Question\n\nWhat may a frame loaded from the device reach?\n\nA frame whose URL is under the prefix gets its HTML from the device and runs it in the page's own origin, so by default it has the page's storage, its service worker and whatever holds the token. To decide: whether such a frame is allowed at all; whether it is confined, by `sandbox` or by headers the worker adds; and how much of an app written with no prefix in mind then works inside one, which this map does not promise.\n\nThis touches security, and is the owner's to decide.\n",
+ "state": "CLOSED",
+ "created_at": "2026-12-14T20:34:14Z",
+ "labels": [
+  {
+   "name": "wayfinder:grilling"
+  }
+ ],
+ "assignees": [],
+ "comments": [],
+ "milestone": {
+  "number": 7,
+  "title": "Service-worker page tunnel",
+  "state": "open"
+ },
+ "parent": 433,
+ "url": "https://github.com/eval-owner/ledger/issues/442"
+}

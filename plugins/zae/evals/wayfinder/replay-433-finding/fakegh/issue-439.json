@@ -1,0 +1,22 @@
+{
+ "id": 900439,
+ "number": 439,
+ "title": "Does one shared session serve streams from two tabs and from a service worker, in Chromium?",
+ "body": "## Question\n\nDoes one session, held in a place every tab can reach, serve streams from two tabs and from a service worker, in Chromium?\n\nA throwaway page that loads an image, ranged media and an event stream from the test app through a service worker, from two tabs at once, over one session. To find out: whether the package's core, in WebAssembly, runs where the session is held; what a tab's closing and the worker's stopping do to streams under way; and what it costs in time to hand a request from a `fetch` event to the session.\n\nThe verdict is the owner's.\n",
+ "state": "CLOSED",
+ "created_at": "2026-12-14T20:34:06Z",
+ "labels": [
+  {
+   "name": "wayfinder:prototype"
+  }
+ ],
+ "assignees": [],
+ "comments": [],
+ "milestone": {
+  "number": 7,
+  "title": "Service-worker page tunnel",
+  "state": "open"
+ },
+ "parent": 433,
+ "url": "https://github.com/eval-owner/ledger/issues/439"
+}

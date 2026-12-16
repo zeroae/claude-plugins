@@ -1,0 +1,22 @@
+{
+ "id": 900443,
+ "number": 443,
+ "title": "What does a tag or a frame get when the tunnel refuses or fails?",
+ "body": "## Question\n\nWhat does a tag or a frame get when the tunnel refuses or fails?\n\nA page that calls a stand-in catches a `TunnelError` by its name. An `<img>`, a `<video>` or a frame cannot. To decide: what the worker answers for each of the errors a client has, `sign-in needed`, `cap reached` and `busy` among them; whether a page is told another way; and what a request gets while the session is still starting.\n",
+ "state": "CLOSED",
+ "created_at": "2026-12-14T20:34:16Z",
+ "labels": [
+  {
+   "name": "wayfinder:grilling"
+  }
+ ],
+ "assignees": [],
+ "comments": [],
+ "milestone": {
+  "number": 7,
+  "title": "Service-worker page tunnel",
+  "state": "open"
+ },
+ "parent": 433,
+ "url": "https://github.com/eval-owner/ledger/issues/443"
+}

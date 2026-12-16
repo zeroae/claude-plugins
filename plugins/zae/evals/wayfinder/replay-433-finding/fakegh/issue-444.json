@@ -1,0 +1,22 @@
+{
+ "id": 900444,
+ "number": 444,
+ "title": "What does a page do about the requests its service worker does not catch?",
+ "body": "## Question\n\nWhat does a page do about the requests its service worker does not catch?\n\n[Which of a page's requests does its service worker not catch?](https://github.com/zeroae/zae-tunnel/issues/437) found the cases: a page is not controlled on its first load until the worker claims it, a hard reload bypasses the worker, an update leaves the old worker in place, and `embed`, `object` and downloads never reach it. A missed request goes to the page's own server, which knows nothing of the device. To decide: whether the package holds a page's tags back until it is controlled, or tells the page and leaves it to the page; what it does after a hard reload; what happens to a stream under way when the worker updates; and what the page's own server is asked to answer for a request under the prefix that reaches it.\n",
+ "state": "CLOSED",
+ "created_at": "2026-12-14T20:41:28Z",
+ "labels": [
+  {
+   "name": "wayfinder:grilling"
+  }
+ ],
+ "assignees": [],
+ "comments": [],
+ "milestone": {
+  "number": 7,
+  "title": "Service-worker page tunnel",
+  "state": "open"
+ },
+ "parent": 433,
+ "url": "https://github.com/eval-owner/ledger/issues/444"
+}

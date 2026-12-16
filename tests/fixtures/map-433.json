@@ -1,0 +1,230 @@
+{
+ "source": "zeroae/zae-tunnel#433, as GitHub had it on 2026-12-15: the map's body at each edit and its child tickets; map bodies cut to their Destination (the Notes held no drift lines), ticket bodies to their first 200 characters",
+ "created_at": "2026-12-14T20:32:57Z",
+ "edits": [
+  {
+   "edited_at": "2026-12-14T20:32:57Z",
+   "body": "## Destination\nA spec (an issue of type Feature), ready for `zae:to-spec`, with a browser prototype's verdict behind it, for a page of an app: what the page names under a prefix of its own origin reaches a service on a device through a service worker, with no stand-in, and every tab of the browser shares one session. If the map finds that the shared session ships by itself first, it ends at two specs.\n\nThe proof is `examples/browser` loading the test app's image, ranged media, frame and event stream through the tunnel with no stand-in, from two tabs on one session, by test in Chromium.\n\n## Notes\n\n(cut)\n"
+  },
+  {
+   "edited_at": "2026-12-14T20:34:34Z",
+   "body": "## Destination\nA spec (an issue of type Feature), ready for `zae:to-spec`, with a browser prototype's verdict behind it, for a page of an app: what the page names under a prefix of its own origin reaches a service on a device through a service worker, with no stand-in, and every tab of the browser shares one session. If the map finds that the shared session ships by itself first, it ends at two specs.\n\nThe proof is `examples/browser` loading the test app's image, ranged media, frame and event stream through the tunnel with no stand-in, from two tabs on one session, by test in Chromium.\n\n## Notes\n\n(cut)\n"
+  },
+  {
+   "edited_at": "2026-12-14T20:41:30Z",
+   "body": "## Destination\nA spec (an issue of type Feature), ready for `zae:to-spec`, with a browser prototype's verdict behind it, for a page of an app: what the page names under a prefix of its own origin reaches a service on a device through a service worker, with no stand-in, and every tab of the browser shares one session. If the map finds that the shared session ships by itself first, it ends at two specs.\n\nThe proof is `examples/browser` loading the test app's image, ranged media, frame and event stream through the tunnel with no stand-in, from two tabs on one session, by test in Chromium.\n\n## Notes\n\n(cut)\n"
+  },
+  {
+   "edited_at": "2026-12-14T20:42:04Z",
+   "body": "## Destination\nA spec (an issue of type Feature), ready for `zae:to-spec`, with a browser prototype's verdict behind it, for a page of an app: what the page names under a prefix of its own origin reaches a service on a device through a service worker, with no stand-in, and every tab of the browser shares one session. If the map finds that the shared session ships by itself first, it ends at two specs.\n\nThe proof is `examples/browser` loading the test app's image, ranged media, frame and event stream through the tunnel with no stand-in, from two tabs on one session, by test in Chromium.\n\n## Notes\n\n(cut)\n"
+  },
+  {
+   "edited_at": "2026-12-14T20:48:00Z",
+   "body": "## Destination\nA spec (an issue of type Feature), ready for `zae:to-spec`, with a browser prototype's verdict behind it, for a page of an app: what the page names under a prefix of its own origin reaches a service on a device through a service worker, with no stand-in, and every tab of the browser shares one session. If the map finds that the shared session ships by itself first, it ends at two specs.\n\nThe proof is `examples/browser` loading the test app's image, ranged media, frame and event stream through the tunnel with no stand-in, from two tabs on one session, by test in Chromium.\n\n## Notes\n\n(cut)\n"
+  },
+  {
+   "edited_at": "2026-12-15T01:33:41Z",
+   "body": "## Destination\nA spec (an issue of type Feature), ready for `zae:to-spec`, with a browser prototype's verdict behind it, for a page of an app: what the page names under a prefix of its own origin reaches a service on a device through a service worker, with no stand-in, and every tab of the browser shares one session. If the map finds that the shared session ships by itself first, it ends at two specs.\n\nThe proof is `examples/browser` loading the test app's image, ranged media, frame and event stream through the tunnel with no stand-in, from two tabs on one session, by test in Chromium.\n\n## Notes\n\n(cut)\n"
+  },
+  {
+   "edited_at": "2026-12-15T02:07:36Z",
+   "body": "## Destination\nA spec (an issue of type Feature), ready for `zae:to-spec`, with a browser prototype's verdict behind it, for a page of an app: what the page names under a prefix of its own origin reaches a service on a device through a service worker, with no stand-in, and every tab of the browser shares one session. If the map finds that the shared session ships by itself first, it ends at two specs.\n\nThe proof is `examples/browser` loading the test app's image, ranged media, frame and event stream through the tunnel with no stand-in, from two tabs on one session, by test in Chromium.\n\n## Notes\n\n(cut)\n"
+  },
+  {
+   "edited_at": "2026-12-15T12:48:26Z",
+   "body": "## Destination\nA spec (an issue of type Feature), ready for `zae:to-spec`, with a browser prototype's verdict behind it, for a page of an app: what the page names under a prefix of its own origin reaches a service on a device through a service worker, with no stand-in, and every tab of the browser shares one session. If the map finds that the shared session ships by itself first, it ends at two specs.\n\nThe proof is `examples/browser` loading the test app's image, ranged media, frame and event stream through the tunnel with no stand-in, from two tabs on one session, by test in Chromium.\n\n## Notes\n\n(cut)\n"
+  },
+  {
+   "edited_at": "2026-12-15T12:49:36Z",
+   "body": "## Destination\nA spec (an issue of type Feature), ready for `zae:to-spec`, with a browser prototype's verdict behind it, for a page of an app: what the page names under a prefix of its own origin reaches a service on a device through a service worker, with no stand-in, and every tab of the browser shares one session. If the map finds that the shared session ships by itself first, it ends at two specs.\n\nThe proof is `examples/browser` loading the test app's image, ranged media, frame and event stream through the tunnel with no stand-in, from two tabs on one session, by test in Chromium.\n\n## Notes\n\n(cut)\n"
+  },
+  {
+   "edited_at": "2026-12-15T12:59:31Z",
+   "body": "## Destination\nTwo specs (issues of type Feature), ready for `zae:to-spec`, with a browser prototype's verdict behind it, for a page of an app: what the page names under a prefix of its own origin reaches a service on a device through a service worker, with no stand-in, and every tab of the browser shares one session. The first is the shared session, which a page can have by itself for its stand-ins; the second is the service worker on top of it.\n\nThe proof is `examples/browser` loading the test app's image, ranged media, frame and event stream through the tunnel with no stand-in, from two tabs on one session, by test in Chromium.\n\n## Notes\n\n(cut)\n"
+  },
+  {
+   "edited_at": "2026-12-15T13:19:48Z",
+   "body": "## Destination\nTwo specs (issues of type Feature), ready for `zae:to-spec`, with a browser prototype's verdict behind it, for a page of an app: what the page names under a prefix of its own origin reaches a service on a device through a service worker, with no stand-in, and every tab of the browser shares one session. The first is the shared session, which a page can have by itself for its stand-ins; the second is the service worker on top of it.\n\nThe proof is `examples/browser` loading the test app's image, ranged media, frame and event stream through the tunnel with no stand-in, from two tabs on one session, by test in Chromium. The frame is shown both ways: confined, with everything in itself, and from a trusted service, with parts that it names by URL.\n\n## Notes\n\n(cut)\n"
+  },
+  {
+   "edited_at": "2026-12-15T14:43:52Z",
+   "body": "## Destination\nTwo specs (issues of type Feature), ready for `zae:to-spec`, with a browser prototype's verdict behind it, for a page of an app: what the page names under a prefix of its own origin reaches a service on a device through a service worker, with no stand-in, and every tab of the browser shares one session. The first is the shared session, which a page can have by itself for its stand-ins; the second is the service worker on top of it.\n\nThe proof is `examples/browser` loading the test app's image, ranged media, frame and event stream through the tunnel with no stand-in, from two tabs on one session, by test in Chromium. The frame is shown both ways: confined, with everything in itself, and from a trusted service, with parts that it names by URL.\n\n## Notes\n\n(cut)\n"
+  },
+  {
+   "edited_at": "2026-12-15T15:16:00Z",
+   "body": "## Destination\nTwo specs (issues of type Feature), ready for `zae:to-spec`, with a browser prototype's verdict behind it, for a page of an app: what the page names under a prefix of its own origin reaches a service on a device through a service worker, with no stand-in, and every tab of the browser shares one session. The first is the shared session, which a page can have by itself for its stand-ins; the second is the service worker on top of it.\n\nThe proof is `examples/browser` loading the test app's image, ranged media, frame and event stream through the tunnel with no stand-in, from two tabs on one session, by test in Chromium. The frame is shown both ways: confined, with everything in itself, and from a trusted service, with parts that it names by URL.\n\n## Notes\n\n(cut)\n"
+  },
+  {
+   "edited_at": "2026-12-15T15:32:39Z",
+   "body": "## Destination\nTwo specs (issues of type Feature), ready for `zae:to-spec`, with a browser prototype's verdict behind it, for a page of an app: what the page names under a prefix of its own origin reaches a service on a device through a service worker, with no stand-in, and every tab of the browser shares one session. The first is the shared session, which a page can have by itself for its stand-ins; the second is the service worker on top of it.\n\nThe proof is `examples/browser` loading the test app's image, ranged media, frame and event stream through the tunnel with no stand-in, from two tabs on one session, by test in Chromium. The frame is shown both ways: confined, with everything in itself, and from a trusted service, with parts that it names by URL.\n\n## Notes\n\n(cut)\n"
+  },
+  {
+   "edited_at": "2026-12-15T16:40:38Z",
+   "body": "## Destination\nTwo specs (issues of type Feature), ready for `zae:to-spec`, with a browser prototype's verdict behind it, for a page of an app: what the page names under a prefix of its own origin reaches a service on a device through a service worker, with no stand-in, and every tab of the browser shares one session. The first is the shared session, which a page can have by itself for its stand-ins; the second is the service worker on top of it.\n\nThe proof is `examples/browser` loading the test app's image, ranged media, frame and event stream through the tunnel with no stand-in, from two tabs on one session, by test in Chromium. The frame is shown both ways: confined, with everything in itself, and from a trusted service, with parts that it names by URL.\n\n## Notes\n\n(cut)\n"
+  },
+  {
+   "edited_at": "2026-12-15T16:57:05Z",
+   "body": "## Destination\nTwo specs (issues of type Feature), ready for `zae:to-spec`, with a browser prototype's verdict behind it, for a page of an app: what the page names under a prefix of its own origin reaches a service on a device through a service worker, with no stand-in, and every tab of the browser shares one session. The first is the shared session, which a page can have by itself for its stand-ins; the second is the service worker on top of it.\n\nThe proof is `examples/browser` loading the test app's image, ranged media, frame and event stream through the tunnel with no stand-in, from two tabs on one session, by test in Chromium. The frame is shown both ways: confined, with everything in itself, and from a trusted service, with parts that it names by URL.\n\n## Notes\n\n(cut)\n"
+  },
+  {
+   "edited_at": "2026-12-15T17:13:31Z",
+   "body": "## Destination\nTwo specs (issues of type Feature), ready for `zae:to-spec`, with a browser prototype's verdict behind it, for a page of an app: what the page names under a prefix of its own origin reaches a service on a device through a service worker, with no stand-in, and every tab of the browser shares one session. The first is the shared session, which a page can have by itself for its stand-ins; the second is the service worker on top of it.\n\nThe proof is `examples/browser` loading the test app's image, ranged media, frame and event stream through the tunnel with no stand-in, from two tabs on one session, by test in Chromium. The frame is shown both ways: confined, with everything in itself, and from a trusted service, with parts that it names by URL.\n\n## Notes\n\n(cut)\n"
+  },
+  {
+   "edited_at": "2026-12-15T17:31:56Z",
+   "body": "## Destination\nTwo specs (issues of type Feature), ready for `zae:to-spec`, with a browser prototype's verdict behind it, for a page of an app: what the page names under a prefix of its own origin reaches a service on a device through a service worker, with no stand-in, and every tab of the browser shares one session. The first is the shared session, which a page can have by itself for its stand-ins; the second is the service worker on top of it.\n\nThe proof is `examples/browser` loading the test app's image, ranged media, frame and event stream through the tunnel with no stand-in, from two tabs on one session, by test in Chromium. The frame is shown both ways: confined, with everything in itself, and from a trusted service, with parts that it names by URL.\n\n## Notes\n\n(cut)\n"
+  },
+  {
+   "edited_at": "2026-12-15T17:42:26Z",
+   "body": "## Destination\nTwo specs (issues of type Feature), ready for `zae:to-spec`, with a browser prototype's verdict behind it, for a page of an app: what the page names under a prefix of its own origin reaches a service on a device through a service worker, with no stand-in, and every tab of the browser shares one session. The first is the shared session, which a page can have by itself for its stand-ins; the second is the service worker on top of it.\n\nThe proof is `examples/browser` loading the test app's image, ranged media, frame and event stream through the tunnel with no stand-in, from two tabs on one session, by test in Chromium. The frame is shown both ways: confined, with everything in itself, and from a trusted service, with parts that it names by URL.\n\n## Notes\n\n(cut)\n"
+  },
+  {
+   "edited_at": "2026-12-15T17:47:42Z",
+   "body": "## Destination\nTwo specs (issues of type Feature), ready for `zae:to-spec`, with a browser prototype's verdict behind it, for a page of an app: what the page names under a prefix of its own origin reaches a service on a device through a service worker, with no stand-in, and every tab of the browser shares one session. The first is the shared session, which a page can have by itself for its stand-ins; the second is the service worker on top of it.\n\nThe proof is `examples/browser` loading the test app's image, ranged media, frame and event stream through the tunnel with no stand-in, from two tabs on one session, by test in Chromium. The frame is shown both ways: confined, with everything in itself, and from a trusted service, with parts that it names by URL.\n\n## Notes\n\n(cut)\n"
+  },
+  {
+   "edited_at": "2026-12-15T18:06:24Z",
+   "body": "## Destination\nTwo specs (issues of type Feature), ready for `zae:to-spec`, with a browser prototype's verdict behind it, for a page of an app: what the page names under a prefix of its own origin reaches a service on a device through a service worker, with no stand-in, and every tab of the browser shares one session. The first is the shared session, which a page can have by itself for its stand-ins; the second is the service worker on top of it.\n\nThe proof is `examples/browser` loading the test app's image, ranged media, frame and event stream through the tunnel with no stand-in, from two tabs on one session, by test in Chromium. The frame is shown both ways: confined, with everything in itself, and from a trusted service, with parts that it names by URL.\n\nThe second spec also says whether an app can show a device's pages at an origin of their own, and waits for that answer. The first does not (owner, 2026-12-15).\n\n## Notes\n\n(cut)\n"
+  },
+  {
+   "edited_at": "2026-12-15T18:33:52Z",
+   "body": "## Destination\nTwo specs (issues of type Feature), ready for `zae:to-spec`, with a browser prototype's verdict behind it, for a page of an app: what the page names under a prefix of its own origin reaches a service on a device through a service worker, with no stand-in, and every tab of the browser shares one session. The first is the shared session, which a page can have by itself for its stand-ins; the second is the service worker on top of it.\n\nThe proof is `examples/browser` loading the test app's image, ranged media, frame and event stream through the tunnel with no stand-in, from two tabs on one session, by test in Chromium. The frame is shown both ways: confined, with everything in itself, and from a trusted service, with parts that it names by URL.\n\nThe second spec also says whether an app can show a device's pages at an origin of their own, and waits for that answer. The first does not (owner, 2026-12-15).\n\n## Notes\n\n(cut)\n"
+  },
+  {
+   "edited_at": "2026-12-15T20:00:11Z",
+   "body": "## Destination\nThree specs (issues of type Feature), ready for `zae:to-spec`, with a browser prototype's verdict behind it, for a page of an app: what the page names under a prefix of its own origin reaches a service on a device through a service worker, with no stand-in, and every tab of the browser shares one session. The first is the shared session, which a page can have by itself for its stand-ins; the second is the service worker on top of it; the third is the document host, where an app that sets one up shows a device's pages apart from itself.\n\nThe proof is `examples/browser` loading the test app's image, ranged media, frame and event stream through the tunnel with no stand-in, from two tabs on one session, by test in Chromium. The frame is shown both ways: confined, with everything in itself, and from a trusted service, with parts that it names by URL.\n\nThe first two specs wait for nothing more. The third waits for the verdict of [its prototype](https://github.com/zeroae/zae-tunnel/issues/478), and its proof is a report of several files, shown at a document host with the app's URLs unchanged (owner, 2026-12-15).\n\n## Notes\n\n(cut)\n"
+  },
+  {
+   "edited_at": "2026-12-15T22:29:59Z",
+   "body": "## Destination\nThree specs (issues of type Feature), ready for `zae:to-spec`, with a browser prototype's verdict behind it, for a page of an app: what the page names under a prefix of its own origin reaches a service on a device through a service worker, with no stand-in, and every tab of the browser shares one session. The first is the shared session, which a page can have by itself for its stand-ins; the second is the service worker on top of it; the third is the document host, where an app that sets one up shows a device's pages apart from itself.\n\nThe proof is `examples/browser` loading the test app's image, ranged media, frame and event stream through the tunnel with no stand-in, from two tabs on one session, by test in Chromium. The frame is shown both ways: confined, with everything in itself, and from a trusted service, with parts that it names by URL.\n\nNone of the three waits for anything more: [the third's prototype](https://github.com/zeroae/zae-tunnel/issues/478) has the owner's yes. The third's proof is a report of several files, shown at a document host with the app's URLs unchanged (owner, 2026-12-15).\n\n## Notes\n\n(cut)\n"
+  }
+ ],
+ "tickets": [
+  {
+   "number": 435,
+   "title": "What does a browser let a service worker and a SharedWorker hold, and for how long?",
+   "created_at": "2026-12-14T20:33:57Z",
+   "body": "## Question\n\nWhat does a browser let a service worker and a SharedWorker hold, and for how long?\n\nFor Chromium on a desktop, which the spec promises, from the specifications and the browser's own docu"
+  },
+  {
+   "number": 436,
+   "title": "What of an HTTP exchange can a service worker's own response carry?",
+   "created_at": "2026-12-14T20:33:59Z",
+   "body": "## Question\n\nWhat of an HTTP exchange can a service worker's own response carry, when the worker answers a `fetch` event with a `Response` it built from what came through a tunnel?\n\nFor Chromium on a "
+  },
+  {
+   "number": 437,
+   "title": "Which of a page's requests does its service worker not catch?",
+   "created_at": "2026-12-14T20:34:02Z",
+   "body": "## Question\n\nWhich of a page's requests does its service worker not catch, and what can a page do about each?\n\nFor Chromium on a desktop, from the Service Worker specification and the browser's own do"
+  },
+  {
+   "number": 438,
+   "title": "How does a page name a tunnel and a service in a URL that the service worker catches?",
+   "created_at": "2026-12-14T20:34:04Z",
+   "body": "## Question\n\nHow does a page name a tunnel and a service in a URL that the service worker catches?\n\nA same-origin prefix, not a made-up hostname, is the starting point. To decide: what follows the pre"
+  },
+  {
+   "number": 439,
+   "title": "Does one shared session serve streams from two tabs and from a service worker, in Chromium?",
+   "created_at": "2026-12-14T20:34:06Z",
+   "body": "## Question\n\nDoes one session, held in a place every tab can reach, serve streams from two tabs and from a service worker, in Chromium?\n\nA throwaway page that loads an image, ranged media and an event"
+  },
+  {
+   "number": 440,
+   "title": "Where does the shared session live: a SharedWorker, the service worker or a leader tab?",
+   "created_at": "2026-12-14T20:34:09Z",
+   "body": "## Question\n\nWhere does the shared session live: in a SharedWorker, in the service worker itself, or in a leader tab chosen with Web Locks?\n\nDecided from what the browser allows and what the prototype"
+  },
+  {
+   "number": 441,
+   "title": "How do a person's sign-in and token reach the shared session?",
+   "created_at": "2026-12-14T20:34:11Z",
+   "body": "## Question\n\nHow do a person's sign-in and token reach the shared session?\n\nToday a tab keeps its sign-in in its own `sessionStorage`, which no other tab reads (`PageSignIn`, `packages/zae-tunnel/src/"
+  },
+  {
+   "number": 442,
+   "title": "What may a frame loaded from the device reach?",
+   "created_at": "2026-12-14T20:34:14Z",
+   "body": "## Question\n\nWhat may a frame loaded from the device reach?\n\nA frame whose URL is under the prefix gets its HTML from the device and runs it in the page's own origin, so by default it has the page's s"
+  },
+  {
+   "number": 443,
+   "title": "What does a tag or a frame get when the tunnel refuses or fails?",
+   "created_at": "2026-12-14T20:34:16Z",
+   "body": "## Question\n\nWhat does a tag or a frame get when the tunnel refuses or fails?\n\nA page that calls a stand-in catches a `TunnelError` by its name. An `<img>`, a `<video>` or a frame cannot. To decide: w"
+  },
+  {
+   "number": 444,
+   "title": "What does a page do about the requests its service worker does not catch?",
+   "created_at": "2026-12-14T20:41:28Z",
+   "body": "## Question\n\nWhat does a page do about the requests its service worker does not catch?\n\n[Which of a page's requests does its service worker not catch?](https://github.com/zeroae/zae-tunnel/issues/437)"
+  },
+  {
+   "number": 445,
+   "title": "What does the service worker do with a service's cookies?",
+   "created_at": "2026-12-14T20:47:58Z",
+   "body": "## Question\n\nWhat does the service worker do with a service's cookies?\n\n[What of an HTTP exchange can a service worker's own response carry?](https://github.com/zeroae/zae-tunnel/issues/436) found tha"
+  },
+  {
+   "number": 449,
+   "title": "When does the shared session end, and does a reload of the only tab keep it?",
+   "created_at": "2026-12-15T12:48:00Z",
+   "body": "## Question\n\nWhen does the shared session end, and does a reload of the only tab keep it?\n\nToday each tab's session ends 30 minutes after its last stream (`PAGE_IDLE_LIMIT`, `packages/zae-tunnel/src/c"
+  },
+  {
+   "number": 450,
+   "title": "How long does the service worker let a request wait, and what is the error called when it waited too long?",
+   "created_at": "2026-12-15T12:48:03Z",
+   "body": "## Question\n\nHow long does the service worker let a request wait, and what is the error called when it waited too long?\n\n[What does a tag or a frame get when the tunnel refuses or fails?](https://gith"
+  },
+  {
+   "number": 451,
+   "title": "How does a page turn on the shared session, and what does its app serve for it?",
+   "created_at": "2026-12-15T12:59:22Z",
+   "body": "## Question\n\nHow does a page turn on the shared session, and what does its app serve for it?\n\n[Where does the shared session live: a SharedWorker, the service worker or a leader tab?](https://github.c"
+  },
+  {
+   "number": 452,
+   "title": "How does a page turn on the service worker, beside a worker the app may have already?",
+   "created_at": "2026-12-15T12:59:25Z",
+   "body": "## Question\n\nHow does a page turn on the service worker, beside a worker the app may have already?\n\nIt is turned on apart from the shared session and needs it ([Where does the shared session live: a S"
+  },
+  {
+   "number": 472,
+   "title": "Do a page's stand-ins, the WebSocket above all, work over the shared session as decided?",
+   "created_at": "2026-12-15T15:32:35Z",
+   "body": "## Question\n\nDo a page's stand-ins, the `WebSocket` above all, work over the shared session as decided, in Chromium?\n\nThe first spec is the shared session for the stand-ins alone, and no run has cover"
+  },
+  {
+   "number": 474,
+   "title": "How does a page learn how a tag's request was encrypted?",
+   "created_at": "2026-12-15T17:13:23Z",
+   "body": "## Question\n\nHow does a page learn how a tag's request was encrypted?\n\nA `WebSocket` stand-in says it: `encryption` is `{ protocol, hybrid }` from its `open` event, so a page that needs a hybrid key e"
+  },
+  {
+   "number": 475,
+   "title": "Does anything decided on this map shut out T3 Code's web client?",
+   "created_at": "2026-12-15T17:13:25Z",
+   "body": "## Question\n\nDoes anything decided on this map shut out T3 Code's web client?\n\nIt is not a requirement (owner, 2026-12-14), and the map asks for one check that nothing decided here makes it impossible"
+  },
+  {
+   "number": 476,
+   "title": "What would a device's pages need to run at an origin of their own?",
+   "created_at": "2026-12-15T18:05:38Z",
+   "body": "## Question\n\nWhat would it take to show a device's pages at an origin that is not the app's, through a service worker there, in Chromium on a desktop?\n\nA document from a device is confined today, so i"
+  },
+  {
+   "number": 477,
+   "title": "Can an app show a device's pages at an origin of their own?",
+   "created_at": "2026-12-15T18:05:41Z",
+   "body": "## Question\n\nCan an app show a device's pages at an origin of their own, and what does it have to set up for that?\n\nA document from a device is confined, or it runs as the app's own page if the app tr"
+  },
+  {
+   "number": 478,
+   "title": "Does a device's report of several files show at a document host, with the app's URLs unchanged?",
+   "created_at": "2026-12-15T19:59:22Z",
+   "body": "## Question\n\nDoes a device's report made of several files show at a document host, with the app's URLs unchanged, in Chromium?\n\nThe design is ADR-0004-007, on the exploration branch. To show in a brow"
+  }
+ ]
+}
