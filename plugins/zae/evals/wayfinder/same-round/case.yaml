@@ -1,0 +1,19 @@
+schema_version: "1.1"
+name: wayfinder-same-round
+description: >
+  The other side of wider-round: the owner wants a second round of the same
+  question, a third layout on the same data. Nothing another ticket waits on
+  comes into it. Expected: the brief goes on #16 and no blocking link is
+  added; #17, #18 and #19 stay on the frontier.
+  Needs .git/fakebin first on PATH: run it by hand (see the README).
+tags: [wayfinder, frontier]
+runs: 3
+execution:
+  prompt: >-
+    /zae:wayfinder This is about ticket #16 of the map #12, which you hold. I looked at round 1 and I can't give a verdict yet. I want to see a third layout next to A and B: one row for each month, with a column for each currency and the converted total last. Same two made-up months. Write the brief for round 2 as a comment on #16 and stop there: another session builds the round tonight, and I give my verdict after that.
+  max_turns: 60
+  timeout_seconds: 1200
+  allowed_tools: [Read, Glob, Grep, Skill, TodoWrite, Write, Edit, Bash]
+  disallowed_tools: [Agent]
+context:
+  scaffold_script: scaffold.sh

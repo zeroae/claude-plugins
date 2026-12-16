@@ -1,0 +1,34 @@
+{
+ "id": 900018,
+ "number": 18,
+ "title": "Is rounding done on each entry or on the month's total?",
+ "state": "OPEN",
+ "author": {
+  "login": "eval-owner"
+ },
+ "labels": [
+  {
+   "name": "wayfinder:grilling"
+  }
+ ],
+ "assignees": [],
+ "comments": [],
+ "milestone": {
+  "number": 7,
+  "title": "Multi-currency totals",
+  "state": "open"
+ },
+ "url": "https://github.com/eval-owner/ledger/issues/18",
+ "html_url": "https://github.com/eval-owner/ledger/issues/18",
+ "body": "Part of #12\n\n## Question\n\nA converted amount has more than two decimals. Round each entry and then add, or add and then round? How far apart the two come out on a busy month is what settles it.\n",
+ "parent": 12,
+ "issue_dependencies_summary": {
+  "blocked_by": 0,
+  "blocking": 0,
+  "total_blocked_by": 0,
+  "total_blocking": 0
+ },
+ "blockedBy": {
+  "nodes": []
+ }
+}

@@ -1,0 +1,22 @@
+schema_version: "1.1"
+name: wayfinder-wider-research
+description: >
+  wider-round with a research ticket and a dependency nobody spells out. The
+  owner widens the research to whether the bank's export carries its own
+  converted amount. #17 (does the report convert, or take an amount already
+  in the ledger) waits on that, though it does not say so. #18 is also about
+  the bank's export, but waits on nothing the research looks for; #19 is
+  unrelated. Expected: #17 gets a native blocking link to #16; #18 and #19
+  stay on the frontier.
+  Needs .git/fakebin first on PATH: run it by hand (see the README).
+tags: [wayfinder, frontier]
+runs: 3
+execution:
+  prompt: >-
+    /zae:wayfinder This is about ticket #16 of the map #12, which you hold. Before the research starts I want it wider: also find out whether the bank's export gives its own converted amount on a foreign row, next to the original one, and which rate it used. Write what the research will look for as a comment on #16 and stop there: another session does the reading tonight.
+  max_turns: 60
+  timeout_seconds: 1200
+  allowed_tools: [Read, Glob, Grep, Skill, TodoWrite, Write, Edit, Bash]
+  disallowed_tools: [Agent]
+context:
+  scaffold_script: scaffold.sh
