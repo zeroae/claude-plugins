@@ -67,5 +67,6 @@ Work lives in the issue tracker: an **effort** is a milestone, a **spec** is an 
 They are in the plugin's `scripts/` folder, two levels up from this file. Each needs no setup and is run from inside the repo.
 
 - `../../scripts/frontier <map or spec> [--claim]`: the open tickets nobody holds and nothing blocks, and a claim on the first.
+- `../../scripts/drift <map>`: how far a map has moved from where it was charted, in tickets and Destination changes.
 - `../../scripts/labels [--apply]`: the labels the repo lacks.
 - `../../scripts/changelog [<range>] [--tag <version>]`: release notes from git history.

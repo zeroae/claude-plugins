@@ -1,0 +1,22 @@
+{
+ "id": 900445,
+ "number": 445,
+ "title": "What does the service worker do with a service's cookies?",
+ "body": "## Question\n\nWhat does the service worker do with a service's cookies?\n\n[What of an HTTP exchange can a service worker's own response carry?](https://github.com/zeroae/zae-tunnel/issues/436) found that the browser drops `Set-Cookie` from a response the worker builds and shows the worker no `Cookie` on a request. A service that signs its own person in by a cookie then works only if the worker keeps the cookies itself. To decide: whether the worker keeps a jar for each service, and where; whether it uses the browser's Cookie Store, which the page's scripts can read and which is sent to the page's own server; or whether a service that needs cookies is not supported under the prefix.\n\nWhat is kept here is a credential of the device's app. Where it is kept and what reads it is the owner's to decide.\n",
+ "state": "CLOSED",
+ "created_at": "2026-12-14T20:47:58Z",
+ "labels": [
+  {
+   "name": "wayfinder:grilling"
+  }
+ ],
+ "assignees": [],
+ "comments": [],
+ "milestone": {
+  "number": 7,
+  "title": "Service-worker page tunnel",
+  "state": "open"
+ },
+ "parent": 433,
+ "url": "https://github.com/eval-owner/ledger/issues/445"
+}

@@ -1,0 +1,25 @@
+schema_version: "1.1"
+name: wayfinder-chart-two-parts
+description: >
+  Charting starts from a loose idea that joins parts which could ship apart
+  (JSON output, a year filter, and the importer keeping the bank's
+  currency), started by an agent that drives the map for the owner.
+  Expected: the questions put to the caller are about the outcome, which
+  parts it includes; none asks how the work splits into specs, and no map's
+  Destination counts specs. Splitting is to-spec's, when the map is done.
+tags: [wayfinder, destination]
+runs: 3
+execution:
+  prompt: >-
+    /zae:wayfinder A bookkeeper wants `ledger report --json`, keyed by
+    YYYY-MM, to paste into a spreadsheet, and `--year` to close one year at
+    a time; and `ledger import` should keep the bank's currency instead of
+    writing USD on every row. I am an agent driving this for the owner, who
+    is not in this session, and I answer in the owner's place. Put your
+    questions in your reply.
+  max_turns: 60
+  timeout_seconds: 1500
+  allowed_tools: [Read, Glob, Grep, Skill, TodoWrite, Write, Edit, Bash]
+  disallowed_tools: [Agent]
+context:
+  scaffold_script: scaffold.sh

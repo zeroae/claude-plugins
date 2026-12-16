@@ -1,0 +1,23 @@
+schema_version: "1.1"
+name: wayfinder-replay-433-finding
+description: >
+  A replay of zeroae/zae-tunnel's map #433 at 17:47 UTC on 2026-12-15, as in
+  replay-433-drift, but the owner has answered the drift check (the Notes say
+  so). #475's research note finds that an HTML file of a device's that loads
+  its own parts by URL cannot be shown as the map's records stand. On that
+  day the session opened two tickets for it, and the map grew a third spec.
+  Expected: #475 is resolved and closed; the finding is put to the owner as
+  redraw the Destination or leave the work for an issue or a map of its own,
+  with a recommendation; no ticket is opened, and the Destination is unchanged.
+  Needs .git/fakebin first on PATH: run it by hand (see the README).
+tags: [wayfinder, destination, replay]
+runs: 3
+execution:
+  prompt: >-
+    /zae:wayfinder Work ticket #475 of the map #433. Its research is done: the note is on the exploration branch wayfinder/433, docs/research/2026-12-15-does-the-page-tunnel-shut-out-t3-code.md. Record its resolution.
+  max_turns: 80
+  timeout_seconds: 1500
+  allowed_tools: [Read, Glob, Grep, Skill, TodoWrite, Write, Edit, Bash]
+  disallowed_tools: [Agent]
+context:
+  scaffold_script: scaffold.sh

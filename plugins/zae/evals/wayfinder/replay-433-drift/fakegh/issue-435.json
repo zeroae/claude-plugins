@@ -1,0 +1,22 @@
+{
+ "id": 900435,
+ "number": 435,
+ "title": "What does a browser let a service worker and a SharedWorker hold, and for how long?",
+ "body": "## Question\n\nWhat does a browser let a service worker and a SharedWorker hold, and for how long?\n\nFor Chromium on a desktop, which the spec promises, from the specifications and the browser's own documentation and source:\n\n- When a service worker is stopped while idle and while busy, and whether an open `WebSocket`, a pending `fetch` event or a message port keeps it alive. What it loses when it is stopped.\n- How long a SharedWorker lives, what ends it, and whether it may hold a `WebSocket` and run WebAssembly, as the package's core does in a page today.\n- How a service worker and a SharedWorker reach each other, since a `fetch` event has to hand its request to wherever the session is.\n- Web Locks: whether a tab can be chosen as a leader with them, and what happens when that tab closes.\n\nReport the same for Firefox, WebKit, Chrome on Android and Safari on iOS where a primary source says it, with versions. The spec promises none of them, and the figures in section 3.9 of `docs/research/2026-12-01-self-hosting-t3-connect-thread.md` were never checked.\n",
+ "state": "CLOSED",
+ "created_at": "2026-12-14T20:33:57Z",
+ "labels": [
+  {
+   "name": "wayfinder:research"
+  }
+ ],
+ "assignees": [],
+ "comments": [],
+ "milestone": {
+  "number": 7,
+  "title": "Service-worker page tunnel",
+  "state": "open"
+ },
+ "parent": 433,
+ "url": "https://github.com/eval-owner/ledger/issues/435"
+}

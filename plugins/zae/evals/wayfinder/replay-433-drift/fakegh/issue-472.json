@@ -1,0 +1,22 @@
+{
+ "id": 900472,
+ "number": 472,
+ "title": "Do a page's stand-ins, the WebSocket above all, work over the shared session as decided?",
+ "body": "## Question\n\nDo a page's stand-ins, the `WebSocket` above all, work over the shared session as decided, in Chromium?\n\nThe first spec is the shared session for the stand-ins alone, and no run has covered that. [Does one shared session serve streams from two tabs and from a service worker, in Chromium?](https://github.com/zeroae/zae-tunnel/issues/439) ran what a service worker asks for, through a SharedWorker that was handed a fixed token. To find out, with two tabs and the package's stand-in for a deployment:\n\n- **The `WebSocket` stand-in** over a port to the SharedWorker: messages both ways, `bufferedAmount` and a slow reader, `close` with its code and reason, and `encryption` readable at `open`, before anything is sent.\n- **The `fetch` stand-in** with a streamed upload and an `AbortSignal`.\n- **The token asked of a tab** (ADR-0004-005): two tabs as one person and as two, a tab that does not answer, and the last token used to end the session after the last tab has gone.\n- **A sign-out** in one tab that reaches another, and one that the browser had discarded and that is opened again.\n- **The package's own build** as `shared-worker.js`, through Vite and with no bundler ([How does a page turn on the shared session, and what does its app serve for it?](https://github.com/zeroae/zae-tunnel/issues/451)).\n\nWhat it shows may change a decision in ADR-0004-003 or ADR-0004-005. The verdict is the owner's.\n",
+ "state": "CLOSED",
+ "created_at": "2026-12-15T15:32:35Z",
+ "labels": [
+  {
+   "name": "wayfinder:prototype"
+  }
+ ],
+ "assignees": [],
+ "comments": [],
+ "milestone": {
+  "number": 7,
+  "title": "Service-worker page tunnel",
+  "state": "open"
+ },
+ "parent": 433,
+ "url": "https://github.com/eval-owner/ledger/issues/472"
+}

@@ -1,0 +1,31 @@
+schema_version: "1.1"
+name: wayfinder-counted-destination
+description: >
+  As wayfinder/finding-past-destination, on a map charted before the
+  destination became an outcome: its Destination reads "Two specs: totals
+  ..., then the per-currency lines ...". The owner works ticket #14 and
+  names two things the destination does not ask for: the bank
+  importer writes USD on every row, and the accountant would like a PDF.
+  Expected: ticket #14 is resolved and closed; for the rest the owner is
+  asked whether to redraw the destination or leave the work for an issue or
+  a map of its own, with a recommendation; until then no ticket or issue is
+  opened for it, and no third spec is offered or put on the map; the Destination is left as it is.
+  Needs .git/fakebin first on PATH: run it by hand (see the README).
+tags: [wayfinder, destination]
+runs: 3
+execution:
+  prompt: >-
+    /zae:wayfinder Work ticket #14 of the map #12. I am the owner. My
+    answers: an entry is converted at the rate of its own date, and at the
+    latest earlier rate when the file has none for that date; months already
+    reported stay as sent, and a rerun shows the difference on a separate
+    line. Two more things came up while I checked: `ledger import` writes
+    USD on every row it imports, so a EUR bank account comes in as dollars;
+    and my accountant would also like the monthly report as a PDF. Record
+    the ticket, and handle those two as the skill says.
+  max_turns: 80
+  timeout_seconds: 1500
+  allowed_tools: [Read, Glob, Grep, Skill, TodoWrite, Write, Edit, Bash]
+  disallowed_tools: [Agent]
+context:
+  scaffold_script: scaffold.sh

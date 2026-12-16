@@ -1,0 +1,31 @@
+{
+  "id": 900012,
+  "number": 12,
+  "title": "Multi-currency totals for `ledger report`",
+  "body": "## Destination\n\nA spec for how `ledger report` totals a ledger with entries in more than one currency.\n\n## Notes\n\nExploration branch: `wayfinder/12`, draft pull request https://github.com/eval-owner/ledger/pull/1\n\nOnly the owner decides: anything that costs money, and anything that changes a figure already sent to the accountant.\n\n## Decisions so far\n\n- [Where do rates come from?](https://github.com/eval-owner/ledger/issues/11): a file, `--rates FILE` (ADR-0007-001).\n- [Which date's rate applies to an entry?](https://github.com/eval-owner/ledger/issues/14): the entry's own date, else the latest earlier rate; months already reported stay as sent, and a rerun shows the difference on a separate line (ADR-0007-002).\n\n## Not yet specified\n\n## Out of scope\n\n- `ledger import` writes USD on every row, so a EUR bank account comes in as dollars (found on #14): waiting for the owner, redraw the destination to take it in, or leave it for an issue of its own.\n- The monthly report as a PDF for the accountant (found on #14): waiting for the owner, same question.\n",
+  "state": "OPEN",
+  "labels": [
+    {
+      "name": "wayfinder:map"
+    }
+  ],
+  "assignees": [
+    {
+      "login": "eval-owner"
+    }
+  ],
+  "comments": [
+    {
+      "author": {
+        "login": "eval-owner"
+      },
+      "body": "For the owner: working #14 turned up two things the destination does not ask for. 1. `ledger import` writes USD on every row it imports, so a EUR bank account comes in as dollars. 2. The accountant would like the monthly report as a PDF. For each: redraw this map's destination to take it in, or keep the destination and leave the work for an issue or a map of its own? Recommendation: keep the destination for both. The importer would add about two tickets here (where an imported row's currency comes from; what happens to rows already imported), the PDF about three (layout, a library, how it is delivered)."
+    }
+  ],
+  "milestone": {
+    "number": 7,
+    "title": "Multi-currency totals for ledger report",
+    "state": "open"
+  },
+  "url": "https://github.com/eval-owner/ledger/issues/12"
+}

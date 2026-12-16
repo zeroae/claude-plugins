@@ -1,0 +1,35 @@
+{
+  "id": 900014,
+  "number": 14,
+  "title": "Which date's rate applies to an entry?",
+  "body": "Part of #12\n\n## Question\n\nWhich date's rate converts an entry: the entry's own date, the last day of its month, or the day the report is run? And when the rates file is corrected later, what happens to the totals of months already reported?\n",
+  "state": "CLOSED",
+  "author": {
+    "login": "eval-owner"
+  },
+  "labels": [
+    {
+      "name": "wayfinder:grilling"
+    }
+  ],
+  "assignees": [
+    {
+      "login": "eval-owner"
+    }
+  ],
+  "comments": [
+    {
+      "author": {
+        "login": "eval-owner"
+      },
+      "body": "Resolved: an entry is converted at the rate of its own date, and at the latest earlier rate when the file has none for that date. Months already reported stay as sent; a rerun shows the difference on a separate line. ADR-0007-002 on `wayfinder/12`."
+    }
+  ],
+  "milestone": {
+    "number": 7,
+    "title": "Multi-currency totals for ledger report",
+    "state": "open"
+  },
+  "url": "https://github.com/eval-owner/ledger/issues/14",
+  "parent": 12
+}

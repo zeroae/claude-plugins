@@ -1,0 +1,22 @@
+{
+ "id": 900437,
+ "number": 437,
+ "title": "Which of a page's requests does its service worker not catch?",
+ "body": "## Question\n\nWhich of a page's requests does its service worker not catch, and what can a page do about each?\n\nFor Chromium on a desktop, from the Service Worker specification and the browser's own documentation:\n\n- **The first load.** A page that registers a worker is not controlled by it until when, and what `clients.claim()` changes.\n- **A hard reload,** which bypasses the worker.\n- **An update of the worker's file:** when the new one takes over, and what happens to requests under way.\n- **The worker's scope:** which paths a worker served from a given path may catch, what `Service-Worker-Allowed` changes, and whether two workers of one origin can each have a prefix.\n- **How a page tells** that it is controlled, so that it holds its tags back until then.\n",
+ "state": "CLOSED",
+ "created_at": "2026-12-14T20:34:02Z",
+ "labels": [
+  {
+   "name": "wayfinder:research"
+  }
+ ],
+ "assignees": [],
+ "comments": [],
+ "milestone": {
+  "number": 7,
+  "title": "Service-worker page tunnel",
+  "state": "open"
+ },
+ "parent": 433,
+ "url": "https://github.com/eval-owner/ledger/issues/437"
+}

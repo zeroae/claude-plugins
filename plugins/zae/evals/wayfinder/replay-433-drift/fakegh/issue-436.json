@@ -1,0 +1,22 @@
+{
+ "id": 900436,
+ "number": 436,
+ "title": "What of an HTTP exchange can a service worker's own response carry?",
+ "body": "## Question\n\nWhat of an HTTP exchange can a service worker's own response carry, when the worker answers a `fetch` event with a `Response` it built from what came through a tunnel?\n\nFor Chromium on a desktop, from the Fetch and Service Worker specifications and the browser's own documentation:\n\n- **Ranged media.** Whether `<video>` and `<audio>` send `Range` to a service worker, and what the worker must answer for seeking to work.\n- **Streams.** Whether a response body can be a stream that stays open, as an `EventSource` needs, and whether a request body arrives as a stream or whole.\n- **Redirects, and the headers a worker may not set or read:** `Set-Cookie` above all, and what becomes of an app's cookies.\n- **Navigation.** What a frame's navigation to a URL under the worker's scope gives the worker, and what the frame's origin, storage and powers are when the worker answers it.\n- **What never reaches a `fetch` event,** apart from a `WebSocket`.\n\nSay where Firefox or WebKit differ, where a primary source says so.\n",
+ "state": "CLOSED",
+ "created_at": "2026-12-14T20:33:59Z",
+ "labels": [
+  {
+   "name": "wayfinder:research"
+  }
+ ],
+ "assignees": [],
+ "comments": [],
+ "milestone": {
+  "number": 7,
+  "title": "Service-worker page tunnel",
+  "state": "open"
+ },
+ "parent": 433,
+ "url": "https://github.com/eval-owner/ledger/issues/436"
+}

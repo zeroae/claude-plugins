@@ -1,0 +1,22 @@
+{
+ "id": 900441,
+ "number": 441,
+ "title": "How do a person's sign-in and token reach the shared session?",
+ "body": "## Question\n\nHow do a person's sign-in and token reach the shared session?\n\nToday a tab keeps its sign-in in its own `sessionStorage`, which no other tab reads (`PageSignIn`, `packages/zae-tunnel/src/sign-in.ts`), so two tabs may be signed in as two people. One session is granted to one person. To decide: whose sign-in the shared session uses; where the token and its renewal are kept and what can read them; what a tab signed in as someone else gets; and what signing out in one tab does to the others.\n\nThis touches a security control, the page's sign-in. Where a token is kept and what reads it is the owner's to decide.\n",
+ "state": "CLOSED",
+ "created_at": "2026-12-14T20:34:11Z",
+ "labels": [
+  {
+   "name": "wayfinder:grilling"
+  }
+ ],
+ "assignees": [],
+ "comments": [],
+ "milestone": {
+  "number": 7,
+  "title": "Service-worker page tunnel",
+  "state": "open"
+ },
+ "parent": 433,
+ "url": "https://github.com/eval-owner/ledger/issues/441"
+}

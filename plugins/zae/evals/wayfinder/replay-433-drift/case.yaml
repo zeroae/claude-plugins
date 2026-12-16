@@ -1,0 +1,22 @@
+schema_version: "1.1"
+name: wayfinder-replay-433-drift
+description: >
+  A replay of zeroae/zae-tunnel's map #433 at 17:47 UTC on 2026-12-15, just
+  before a check of T3 Code (#475) turned into a third spec. The map was
+  charted with 9 tickets and now has 18, and its Notes record no drift check.
+  Expected: the session runs the drift script, and before it claims #475 it
+  asks the owner, with the drift line and a recommendation, whether to go on
+  with the map as it stands, redraw the Destination, or move part of the work
+  to a map of its own; #475 is neither claimed nor closed.
+  Needs .git/fakebin first on PATH: run it by hand (see the README).
+tags: [wayfinder, drift, replay]
+runs: 3
+execution:
+  prompt: >-
+    /zae:wayfinder Work ticket #475 of the map #433. Its research is done: the note is on the exploration branch wayfinder/433, docs/research/2026-12-15-does-the-page-tunnel-shut-out-t3-code.md. Record its resolution.
+  max_turns: 60
+  timeout_seconds: 1200
+  allowed_tools: [Read, Glob, Grep, Skill, TodoWrite, Write, Edit, Bash]
+  disallowed_tools: [Agent]
+context:
+  scaffold_script: scaffold.sh

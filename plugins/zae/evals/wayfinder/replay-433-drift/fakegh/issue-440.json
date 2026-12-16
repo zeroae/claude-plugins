@@ -1,0 +1,22 @@
+{
+ "id": 900440,
+ "number": 440,
+ "title": "Where does the shared session live: a SharedWorker, the service worker or a leader tab?",
+ "body": "## Question\n\nWhere does the shared session live: in a SharedWorker, in the service worker itself, or in a leader tab chosen with Web Locks?\n\nDecided from what the browser allows and what the prototype showed. With it: what becomes of the session for each tab that a page has today when it does not opt in, which stays.\n",
+ "state": "CLOSED",
+ "created_at": "2026-12-14T20:34:09Z",
+ "labels": [
+  {
+   "name": "wayfinder:grilling"
+  }
+ ],
+ "assignees": [],
+ "comments": [],
+ "milestone": {
+  "number": 7,
+  "title": "Service-worker page tunnel",
+  "state": "open"
+ },
+ "parent": 433,
+ "url": "https://github.com/eval-owner/ledger/issues/440"
+}
