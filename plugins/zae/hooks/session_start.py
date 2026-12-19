@@ -81,8 +81,7 @@ STAGES = (
         ("unslop", "cut AI tells from any writing"),
     )),
     ("Languages", (
-        ("rattle", "write and prove Rattle programs (.rt); needs a checkout of anthropics/rattle"),
-        ("antt", "write and check AnTT definitions and proofs (.antt); needs the same checkout"),
+        ("antt", "write and check AnTT definitions and proofs (.antt); needs a checkout of anthropics/rattle"),
     )),
 )
 CLAUDE_RULE = (

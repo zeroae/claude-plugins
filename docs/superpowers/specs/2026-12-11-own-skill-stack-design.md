@@ -118,8 +118,7 @@ Every skill starts as a pinned copy of its upstream, and becomes a fork when it 
 | Helper | `handoff` | Matt | Names skills the next session can use on either host | |
 | Helper | `wizard` | Matt | none planned | |
 | Helper | `writing-for-agents` | Matt | The line that makes what the agent writes for people plain | |
-| Language | `rattle` | anthropics/rattle | none planned | |
-| Language | `antt` | anthropics/rattle | none planned | |
+| Language | `antt` | anthropics/rattle | Nothing about Rattle crates, since the `rattle` skill is not taken; to come: AnTT found without a checkout of the Rattle repository | |
 
 Every skill that writes for people also gets the plain-language line below when it becomes a fork.
 

@@ -64,10 +64,7 @@ Work lives in the issue tracker: an **effort** is a milestone, a **spec** is an 
 
 ## Languages
 
-Both read documents and sources from a checkout of [anthropics/rattle](https://github.com/anthropics/rattle), so they are of use only where one exists.
-
-- `zae:rattle`: write and prove Rattle programs (`.rt` files, with contracts and proofs in AnTT).
-- `zae:antt`: write and check definitions and proofs in AnTT (`.antt` files).
+- `zae:antt`: write and check definitions and proofs in AnTT (`.antt` files). It reads documents and sources from a checkout of [anthropics/rattle](https://github.com/anthropics/rattle), so it is of use only where one exists.
 
 ## Scripts
 

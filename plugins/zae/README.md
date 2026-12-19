@@ -71,8 +71,7 @@ Every skill is pinned, unchanged, unless the table says it is a fork.
 | Helper | `wizard` | A script for steps only a human can take | [mattpocock/skills](https://github.com/mattpocock/skills) |
 | Helper | `writing-for-agents` | Writing skills and agent documents; a document that has the agent write for people tells it to write in plain language | [mattpocock/skills](https://github.com/mattpocock/skills), forked |
 | Helper | `unslop` | Cut AI tells from any writing | [pstack-claude](https://github.com/michael-denyer/pstack-claude/tree/main/plugins/pstack/skills/unslop) |
-| Language | `rattle` | Write, prove and speed up Rattle programs (`.rt`). It reads the guide, examples and library sources from a checkout of the Rattle repository, which the project's `MODULE.bazel` names | [anthropics/rattle](https://github.com/anthropics/rattle/tree/main/skills/rattle) |
-| Language | `antt` | Write, check and fix AnTT definitions and proofs (`.antt`). It reads the primer and library sources from the same checkout | [anthropics/rattle](https://github.com/anthropics/rattle/tree/main/skills/antt) |
+| Language | `antt` | Write, check and fix AnTT definitions and proofs (`.antt`). It reads the primer and library sources from a checkout of the Rattle repository, which the project's `antt-project.json` names | [anthropics/rattle](https://github.com/anthropics/rattle/tree/main/skills/antt), forked |
 
 ## The SessionStart hook
 
