@@ -1,12 +1,14 @@
 #!/usr/bin/env python3
-"""The pieces of the zae plugin that were picked from other people's plugins.
+"""The pieces of a plugin that were picked from other people's plugins.
 
 A component is one skill folder, or one agent, command or output-style file,
-copied into plugins/zae/ from an upstream git repository at a pinned commit.
-plugins/zae/vendored.json records where each came from and a hash of what was copied.
-A pinned component we change becomes a fork: plugins/zae/forked.json records
+copied into plugins/<plugin>/ from an upstream git repository at a pinned commit.
+plugins/<plugin>/vendored.json records where each came from and a hash of what was copied.
+A pinned component we change becomes a fork: plugins/<plugin>/forked.json records
 the upstream commit it started from, and we edit it freely. Anything under
-plugins/zae/ that neither file lists is our own and this script leaves it alone.
+plugins/<plugin>/ that neither file lists is our own and this script leaves it alone.
+
+  --plugin <name>  the plugin to work on, before the command (default: zae)
 
   add <upstream> [<path>] [--as <dest>] [--ref <commit>]
                    pick a component. <upstream> is owner/repo, a git URL, or a
@@ -22,11 +24,12 @@ plugins/zae/ that neither file lists is our own and this script leaves it alone.
   status           each component's pin against upstream HEAD, and each fork's
                    upstream commits not yet merged (network; exit 2 = an
                    update is available)
-  check            the copied files equal what vendored.json records
+  check            the copied files equal what vendored.json records; without
+                   --plugin, for every plugin that has such records
   install          add the zeroae.com marketplace from GitHub (zeroae/skills)
                    and install zae@zeroae.com (once per machine)
 
-<dest> is the component's path inside plugins/zae, e.g. skills/unslop.
+<dest> is the component's path inside the plugin, e.g. skills/unslop.
 """
 
 from __future__ import annotations
@@ -67,8 +70,27 @@ def die(msg: str) -> None:
     sys.exit(1)
 
 
+def use_plugin(name: str) -> None:
+    """Work on plugins/<name> from here on."""
+    global PLUGIN, LICENSES, LOCK, FORKS
+    PLUGIN = ROOT / "plugins" / name
+    if not PLUGIN.is_dir():
+        die(f"plugins/{name} is no plugin of this repo")
+    LICENSES, LOCK, FORKS = PLUGIN / "licenses", PLUGIN / "vendored.json", PLUGIN / "forked.json"
+
+
+def here() -> str:
+    """The plugin's folder, as messages name it."""
+    return f"plugins/{PLUGIN.name}"
+
+
+def cli() -> str:
+    """This script's call for the plugin at hand, as hints give it."""
+    return "scripts/zae-vendor.py" if PLUGIN.name == "zae" else f"scripts/zae-vendor.py --plugin {PLUGIN.name}"
+
+
 def load_lock() -> dict:
-    return json.loads(LOCK.read_text())
+    return json.loads(LOCK.read_text()) if LOCK.is_file() else {"components": {}}
 
 
 def save_lock(lock: dict) -> None:
@@ -245,7 +267,7 @@ def license_slug(url: str, license_dir: str) -> str:
 
 
 def vendor(dest: str, rec: dict, ref: str | None, *, allow_unlicensed: bool = False) -> bool:
-    """Copy the component at ref (default HEAD) into plugins/zae/<dest>. True if it changed."""
+    """Copy the component at ref (default HEAD) into the plugin, at <dest>. True if it changed."""
     target = PLUGIN / dest
     with tempfile.TemporaryDirectory() as tmp:
         clone = Path(tmp) / "src"
@@ -332,12 +354,12 @@ def add(upstream: str, path: str | None, dest: str | None, ref: str | None, allo
     if dest in lock["components"]:
         die(f"{dest} is already vendored; use `update {dest}`")
     if (PLUGIN / dest).exists():
-        die(f"plugins/zae/{dest} exists and is our own; pick another name with --as")
+        die(f"{here()}/{dest} exists and is our own; pick another name with --as")
     rec = {"upstream": url, "path": path}
     vendor(dest, rec, ref, allow_unlicensed=allow_unlicensed)
     lock["components"][dest] = rec
     save_lock(lock)
-    print(f"Call it as /zae:{Path(dest).name.removesuffix('.md')} in a new session (or after /reload-plugins).")
+    print(f"Call it as /{PLUGIN.name}:{Path(dest).name.removesuffix('.md')} in a new session (or after /reload-plugins).")
     return 0
 
 
@@ -484,31 +506,31 @@ def check() -> int:
     for dest, rec in lock.items():
         target = PLUGIN / dest
         if not target.exists():
-            problems.append(f"{dest}: plugins/zae/{dest} is missing")
+            problems.append(f"{dest}: {here()}/{dest} is missing")
         elif symlinks(target):
             problems.append(f"{dest}: symlinks are refused: {symlinks(target)}")
         elif content_hash(target) != rec["content_sha256"]:
             problems.append(
                 f"{dest}: its files differ from what vendored.json records. Either restore it with "
-                f"`scripts/zae-vendor.py update {dest} --ref {rec['ref']}`, or make it our own with "
-                f"`scripts/zae-vendor.py remove {dest}` and write it back by hand"
+                f"`{cli()} update {dest} --ref {rec['ref']}`, or make it our own with "
+                f"`{cli()} remove {dest}` and write it back by hand"
             )
         for key in LICENSE_KEYS:
             if rec.get(key) and not (PLUGIN / rec[key]).is_file():
-                problems.append(f"{dest}: plugins/zae/{rec[key]} is missing")
+                problems.append(f"{dest}: {here()}/{rec[key]} is missing")
     forks = load_forks()["components"]
     for dest, rec in forks.items():
         if not (PLUGIN / dest).exists():
-            problems.append(f"{dest}: plugins/zae/{dest} is missing (a fork)")
+            problems.append(f"{dest}: {here()}/{dest} is missing (a fork)")
         for key in LICENSE_KEYS:
             if rec.get(key) and not (PLUGIN / rec[key]).is_file():
-                problems.append(f"{dest}: plugins/zae/{rec[key]} is missing")
+                problems.append(f"{dest}: {here()}/{rec[key]} is missing")
     for kind in KINDS:
         for entry in sorted((PLUGIN / kind).glob("*")) if (PLUGIN / kind).is_dir() else []:
             if entry.is_symlink():
                 problems.append(f"{kind}/{entry.name}: symlinks are refused")
     for p in problems:
-        print(f"FAIL {p}")
+        print(f"FAIL {PLUGIN.name}: {p}")
     own = [
         f"{k}/{e.name}"
         for k in KINDS
@@ -517,7 +539,7 @@ def check() -> int:
         if f"{k}/{e.name}" not in lock and f"{k}/{e.name}" not in forks and e.name != ".gitkeep"
     ]
     if not problems:
-        print(f"ok: {len(lock)} vendored components match vendored.json; {len(forks)} forked; {len(own)} of our own")
+        print(f"{PLUGIN.name}: ok: {len(lock)} vendored components match vendored.json; {len(forks)} forked; {len(own)} of our own")
     return 1 if problems else 0
 
 
@@ -580,6 +602,7 @@ def install() -> int:
 
 def main() -> int:
     ap = argparse.ArgumentParser(description=__doc__, formatter_class=argparse.RawDescriptionHelpFormatter)
+    ap.add_argument("--plugin")
     sub = ap.add_subparsers(dest="cmd", required=True)
     a = sub.add_parser("add")
     a.add_argument("upstream")
@@ -601,6 +624,15 @@ def main() -> int:
     sub.add_parser("check")
     sub.add_parser("install")
     args = ap.parse_args()
+    if args.cmd == "check" and args.plugin is None:
+        # Every plugin with records, so that a new plugin is checked without anyone asking.
+        names = sorted(d.name for d in (ROOT / "plugins").iterdir() if (d / "vendored.json").is_file() or (d / "forked.json").is_file())
+        results = []
+        for name in names:
+            use_plugin(name)
+            results.append(check())
+        return max(results, default=0)
+    use_plugin(args.plugin or "zae")
     if args.cmd == "add":
         return add(args.upstream, args.path, args.dest, args.ref, args.allow_unlicensed)
     if args.cmd == "update":
