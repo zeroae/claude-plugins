@@ -56,6 +56,10 @@ SKIP = {".git", "node_modules", ".github", ".DS_Store"}
 # Frontmatter keys that change what Claude may run or reach: review them on every update.
 REVIEW_KEYS = ("hooks", "allowed-tools", "tools", "mcpServers", "permissionMode", "model")
 LICENSE_NAMES = ("LICENSE", "LICENSE.md", "LICENSE.txt", "LICENCE", "COPYING")
+# Apache-2.0 says a copy has to carry the NOTICE that stands beside the license.
+NOTICE_NAMES = ("NOTICE", "NOTICE.md", "NOTICE.txt")
+# The record keys that name a file under licenses/.
+LICENSE_KEYS = ("license_file", "notice_file")
 
 
 def die(msg: str) -> None:
@@ -269,12 +273,16 @@ def vendor(dest: str, rec: dict, ref: str | None, *, allow_unlicensed: bool = Fa
             shutil.copytree(source, target, ignore=lambda _, names: {n for n in names if n in SKIP})
         else:
             shutil.copy2(source, target)
-        license_file = ""
+        license_file = notice_file = ""
         if found is not None:
             license_file = license_slug(rec["upstream"], found.parent.relative_to(clone).as_posix().strip("."))
             LICENSES.mkdir(parents=True, exist_ok=True)
             shutil.copy2(found, LICENSES / license_file)
             spdx = spdx_guess(found.read_text(errors="replace"))
+            notice = next((found.parent / n for n in NOTICE_NAMES if (found.parent / n).is_file()), None)
+            if notice is not None:
+                notice_file = f"{license_file.removesuffix('.txt')}.NOTICE.txt"
+                shutil.copy2(notice, LICENSES / notice_file)
         else:
             spdx = "none"
     after = needs_review(target)
@@ -288,7 +296,11 @@ def vendor(dest: str, rec: dict, ref: str | None, *, allow_unlicensed: bool = Fa
         content_sha256=content_hash(target),
         needs_review=after,
     )
-    print(f"{dest}: {old[:12] or 'new'} -> {commit[:12]} (license {spdx})")
+    if notice_file:
+        rec["notice_file"] = f"licenses/{notice_file}"
+    else:
+        rec.pop("notice_file", None)
+    print(f"{dest}: {old[:12] or 'new'} -> {commit[:12]} (license {spdx}{', with its NOTICE' if notice_file else ''})")
     md = target / "SKILL.md" if target.is_dir() else target
     name = frontmatter(md)[0] if md.is_file() else ""
     stem = Path(dest).name.removesuffix(".md")
@@ -329,11 +341,13 @@ def add(upstream: str, path: str | None, dest: str | None, ref: str | None, allo
     return 0
 
 
-def drop_unused_license(lock: dict, license_file: str) -> None:
-    """Delete licenses/<file> once no pinned component or fork names it."""
-    used = {r.get("license_file") for r in (*lock["components"].values(), *load_forks()["components"].values())}
-    if license_file and license_file not in used:
-        (PLUGIN / license_file).unlink(missing_ok=True)
+def drop_unused_license(lock: dict, *files: str) -> None:
+    """Delete each licenses/<file> (a license or a NOTICE) once no pinned component or fork names it."""
+    records = (*lock["components"].values(), *load_forks()["components"].values())
+    used = {r.get(key) for r in records for key in LICENSE_KEYS}
+    for file in files:
+        if file and file not in used:
+            (PLUGIN / file).unlink(missing_ok=True)
 
 
 def update(dest: str | None, ref: str | None, every: bool) -> int:
@@ -347,10 +361,9 @@ def update(dest: str | None, ref: str | None, every: bool) -> int:
         if d not in lock["components"]:
             die(f"{d} is not vendored; `add` it first")
         rec = lock["components"][d]
-        old_license = rec.get("license_file", "")
+        old = [rec.get(key, "") for key in LICENSE_KEYS]
         vendor(d, rec, ref, allow_unlicensed=rec.get("license") == "none")
-        if old_license != rec.get("license_file", ""):
-            drop_unused_license(lock, old_license)
+        drop_unused_license(lock, *old)
         save_lock(lock)
     return 0
 
@@ -370,6 +383,7 @@ def fork(dest: str) -> int:
         "ref": rec["ref"],
         "license": rec.get("license", ""),
         "license_file": rec.get("license_file", ""),
+        **({"notice_file": rec["notice_file"]} if rec.get("notice_file") else {}),
         "forked_on": datetime.date.today().isoformat(),
     }
     save_forks(forks)
@@ -458,7 +472,7 @@ def remove(dest: str) -> int:
         shutil.rmtree(target)
     elif target.exists():
         target.unlink()
-    drop_unused_license(lock, rec.get("license_file", ""))
+    drop_unused_license(lock, *(rec.get(key, "") for key in LICENSE_KEYS))
     save_lock(lock)
     print(f"{dest}: removed")
     return 0
@@ -479,14 +493,16 @@ def check() -> int:
                 f"`scripts/zae-vendor.py update {dest} --ref {rec['ref']}`, or make it our own with "
                 f"`scripts/zae-vendor.py remove {dest}` and write it back by hand"
             )
-        if rec.get("license_file") and not (PLUGIN / rec["license_file"]).is_file():
-            problems.append(f"{dest}: plugins/zae/{rec['license_file']} is missing")
+        for key in LICENSE_KEYS:
+            if rec.get(key) and not (PLUGIN / rec[key]).is_file():
+                problems.append(f"{dest}: plugins/zae/{rec[key]} is missing")
     forks = load_forks()["components"]
     for dest, rec in forks.items():
         if not (PLUGIN / dest).exists():
             problems.append(f"{dest}: plugins/zae/{dest} is missing (a fork)")
-        if rec.get("license_file") and not (PLUGIN / rec["license_file"]).is_file():
-            problems.append(f"{dest}: plugins/zae/{rec['license_file']} is missing")
+        for key in LICENSE_KEYS:
+            if rec.get(key) and not (PLUGIN / rec[key]).is_file():
+                problems.append(f"{dest}: plugins/zae/{rec[key]} is missing")
     for kind in KINDS:
         for entry in sorted((PLUGIN / kind).glob("*")) if (PLUGIN / kind).is_dir() else []:
             if entry.is_symlink():
