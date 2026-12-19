@@ -118,6 +118,8 @@ Every skill starts as a pinned copy of its upstream, and becomes a fork when it 
 | Helper | `handoff` | Matt | Names skills the next session can use on either host | |
 | Helper | `wizard` | Matt | none planned | |
 | Helper | `writing-for-agents` | Matt | The line that makes what the agent writes for people plain | |
+| Language | `rattle` | anthropics/rattle | none planned | |
+| Language | `antt` | anthropics/rattle | none planned | |
 
 Every skill that writes for people also gets the plain-language line below when it becomes a fork.
 
@@ -279,6 +281,7 @@ In `zae`:
 - `status` lists, per fork, the upstream commits since its recorded commit that touched its path, with links.
 - `merge <skill>` brings upstream's changes in with a three-way merge per file: the recorded commit is the base, upstream's HEAD is theirs, our file is ours (`git merge-file`). A clean merge is written as is; a conflict is written with markers for a person or agent to settle. The recorded commit then moves to upstream's HEAD. Nothing is committed for you.
 - `check` keeps hashing pinned copies, and does not hash forks, since we edit them.
+- `add` and `update` copy a `NOTICE` that stands beside the upstream's license into `licenses/`, and the record names it (`notice_file`). Apache-2.0 says a copy has to carry it; `anthropics/rattle` is the first such upstream.
 
 ### The order of work
 

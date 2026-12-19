@@ -1,5 +1,17 @@
 {
   "components": {
+    "skills/antt": {
+      "upstream": "https://github.com/anthropics/rattle.git",
+      "path": "skills/antt",
+      "ref": "3237c1496bb7566637d2bacf51c67d8c984d4e56",
+      "object": "d050367be0de32984e58525fd3725eef6f116687",
+      "license": "Apache-2.0",
+      "license_file": "licenses/anthropics__rattle.txt",
+      "vendored_on": "2026-12-18",
+      "content_sha256": "9232399683fffed8982fb6ef23621b7f5ceb9290deef9120ecbbf6943e7c9583",
+      "needs_review": [],
+      "notice_file": "licenses/anthropics__rattle.NOTICE.txt"
+    },
     "skills/codebase-design": {
       "upstream": "https://github.com/mattpocock/skills.git",
       "path": "skills/engineering/codebase-design",
@@ -43,6 +55,18 @@
       "vendored_on": "2026-12-12",
       "content_sha256": "8562ce7ea824d1d26de5fc5e7ef603c47f799a001cecb76c4a69fa2e6458a523",
       "needs_review": []
+    },
+    "skills/rattle": {
+      "upstream": "https://github.com/anthropics/rattle.git",
+      "path": "skills/rattle",
+      "ref": "3237c1496bb7566637d2bacf51c67d8c984d4e56",
+      "object": "7c05f12ef7c45059eb64df86a023668ea39f900e",
+      "license": "Apache-2.0",
+      "license_file": "licenses/anthropics__rattle.txt",
+      "vendored_on": "2026-12-18",
+      "content_sha256": "4216a6e167da3f8e6626f605abb9f622405319b3ad95d088586d0118116f9687",
+      "needs_review": [],
+      "notice_file": "licenses/anthropics__rattle.NOTICE.txt"
     },
     "skills/research": {
       "upstream": "https://github.com/mattpocock/skills.git",

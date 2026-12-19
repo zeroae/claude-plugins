@@ -71,6 +71,8 @@ Every skill is pinned, unchanged, unless the table says it is a fork.
 | Helper | `wizard` | A script for steps only a human can take | [mattpocock/skills](https://github.com/mattpocock/skills) |
 | Helper | `writing-for-agents` | Writing skills and agent documents; a document that has the agent write for people tells it to write in plain language | [mattpocock/skills](https://github.com/mattpocock/skills), forked |
 | Helper | `unslop` | Cut AI tells from any writing | [pstack-claude](https://github.com/michael-denyer/pstack-claude/tree/main/plugins/pstack/skills/unslop) |
+| Language | `rattle` | Write, prove and speed up Rattle programs (`.rt`). It reads the guide, examples and library sources from a checkout of the Rattle repository, which the project's `MODULE.bazel` names | [anthropics/rattle](https://github.com/anthropics/rattle/tree/main/skills/rattle) |
+| Language | `antt` | Write, check and fix AnTT definitions and proofs (`.antt`). It reads the primer and library sources from the same checkout | [anthropics/rattle](https://github.com/anthropics/rattle/tree/main/skills/antt) |
 
 ## The SessionStart hook
 
@@ -165,7 +167,8 @@ settle any conflict markers (the lint fails on them) and read the diff
 first.
 
 `add` and `update` refuse upstreams with no LICENSE near the component, and
-symlinks. They copy that license to `licenses/`. They print a REVIEW block
+symlinks. They copy that license to `licenses/`, and a `NOTICE` that stands
+beside it, which Apache-2.0 says a copy has to carry. They print a REVIEW block
 when what the component can run or widen changes: frontmatter `hooks`,
 `allowed-tools`, `tools`, `mcpServers`, `permissionMode` or `model`, and
 executable files. Read the diff before you commit, like any third-party code.
@@ -238,4 +241,4 @@ and its ADR accepted.
 ## License
 
 Our own content: MIT. Each picked component keeps its upstream license, copied
-to [`licenses/`](licenses/) and named in `vendored.json`.
+to [`licenses/`](licenses/) with its `NOTICE` if it has one, and named in `vendored.json`.
