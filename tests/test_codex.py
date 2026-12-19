@@ -32,3 +32,19 @@ def test_codex_installs_zae_and_keeps_user_only_skills_out_of_the_prompt(tmp_pat
             expected.add(skill.parent.name)
     prompt = codex("debug", "prompt-input")
     assert set(re.findall(r"zae:([a-z0-9-]+)", prompt)) == expected
+
+
+@pytest.mark.skipif(not shutil.which("codex"), reason="requires the Codex CLI")
+def test_codex_installs_antt_and_offers_its_skill(tmp_path):
+    home = tmp_path / "codex"
+    home.mkdir()
+
+    def codex(*args):
+        return subprocess.check_output(
+            ["codex", *args], cwd=tmp_path, env={**os.environ, "CODEX_HOME": str(home)}, text=True,
+        )
+
+    codex("plugin", "marketplace", "add", str(REPO))
+    installed = json.loads(codex("plugin", "add", "antt@zeroae", "--json"))
+    assert (Path(installed["installedPath"]) / "skills/antt/SKILL.md").is_file()
+    assert "antt:antt" in codex("debug", "prompt-input")

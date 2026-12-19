@@ -279,6 +279,8 @@ In `zae`:
 - `status` lists, per fork, the upstream commits since its recorded commit that touched its path, with links.
 - `merge <skill>` brings upstream's changes in with a three-way merge per file: the recorded commit is the base, upstream's HEAD is theirs, our file is ours (`git merge-file`). A clean merge is written as is; a conflict is written with markers for a person or agent to settle. The recorded commit then moves to upstream's HEAD. Nothing is committed for you.
 - `check` keeps hashing pinned copies, and does not hash forks, since we edit them.
+- `add` and `update` copy a `NOTICE` that stands beside the upstream's license into `licenses/`, and the record names it (`notice_file`). Apache-2.0 says a copy has to carry it; `anthropics/rattle` is the first such upstream.
+- `--plugin <name>` picks the plugin the script works on, so that a plugin beside `zae` can pin and fork too; `check` with no plugin named covers every plugin that has records. The `antt` plugin is the first: its skill is a fork from `anthropics/rattle`.
 
 ### The order of work
 

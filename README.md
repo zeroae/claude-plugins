@@ -13,6 +13,7 @@ A collection of Claude Code plugins for ZeroAE development standards and workflo
 | [`dynamodb`](plugins/dynamodb/) | DynamoDB single-table design patterns, schema design and audits, based on Rick Houlihan's re:Invent talks |
 | [`vidref`](plugins/vidref/) | Extract transcripts and screenshots from videos for skill reference material |
 | [`zae`](plugins/zae/) | Hand-picked skills from other plugins, pinned to an upstream commit, plus our own |
+| [`antt`](plugins/antt/) | Write and check [AnTT](https://github.com/anthropics/rattle/tree/main/antt) proofs: a skill, a language server and the checker from npm |
 
 ## Installation
 

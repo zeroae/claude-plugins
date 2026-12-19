@@ -155,6 +155,9 @@ scripts/zae-vendor.py remove skills/unslop
 scripts/zae-vendor.py fork skills/tdd        # its record moves to forked.json, with the commit it started from
 scripts/zae-vendor.py status                 # also lists, per fork, the upstream commits it has not taken
 scripts/zae-vendor.py merge skills/tdd       # three-way merge of those commits; conflicts get markers (exit 1)
+
+# Another plugin of this repo: name it before the command (check without it covers them all)
+scripts/zae-vendor.py --plugin antt status
 ```
 
 `forked.json` records a fork's upstream repo, path, license and the upstream commit our copy is based
@@ -165,7 +168,8 @@ settle any conflict markers (the lint fails on them) and read the diff
 first.
 
 `add` and `update` refuse upstreams with no LICENSE near the component, and
-symlinks. They copy that license to `licenses/`. They print a REVIEW block
+symlinks. They copy that license to `licenses/`, and a `NOTICE` that stands
+beside it, which Apache-2.0 says a copy has to carry. They print a REVIEW block
 when what the component can run or widen changes: frontmatter `hooks`,
 `allowed-tools`, `tools`, `mcpServers`, `permissionMode` or `model`, and
 executable files. Read the diff before you commit, like any third-party code.
@@ -238,4 +242,4 @@ and its ADR accepted.
 ## License
 
 Our own content: MIT. Each picked component keeps its upstream license, copied
-to [`licenses/`](licenses/) and named in `vendored.json`.
+to [`licenses/`](licenses/) with its `NOTICE` if it has one, and named in `vendored.json`.
