@@ -80,9 +80,6 @@ STAGES = (
         ("writing-for-agents", "writing skills and agent documents"),
         ("unslop", "cut AI tells from any writing"),
     )),
-    ("Languages", (
-        ("antt", "write and check AnTT definitions and proofs (.antt); needs a checkout of anthropics/rattle"),
-    )),
 )
 CLAUDE_RULE = (
     "Before you act on a request (a reply, a question back, a file read), check whether a skill below fits it. "

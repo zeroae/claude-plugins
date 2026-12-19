@@ -1,14 +1,5 @@
 {
   "components": {
-    "skills/antt": {
-      "upstream": "https://github.com/anthropics/rattle.git",
-      "path": "skills/antt",
-      "ref": "3237c1496bb7566637d2bacf51c67d8c984d4e56",
-      "license": "Apache-2.0",
-      "license_file": "licenses/anthropics__rattle.txt",
-      "notice_file": "licenses/anthropics__rattle.NOTICE.txt",
-      "forked_on": "2026-12-19"
-    },
     "skills/babysit-pr": {
       "upstream": "https://github.com/t3dotgg/tstack.git",
       "path": "skills/babysit-pr",

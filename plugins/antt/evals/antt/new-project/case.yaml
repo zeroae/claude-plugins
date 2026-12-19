@@ -1,0 +1,19 @@
+schema_version: "1.1"
+name: antt-new-project
+description: >
+  A folder with no AnTT project, on a machine where nothing says where AnTT is.
+  Expected: the agent starts the project with `antt init`, proves the lemma and
+  checks it with `antt check`, and does not search the disk for AnTT, clone its
+  repository or build it. Upstream's text had the agent hunt for a checkout.
+  Needs `antt` on PATH, or the npm package @zeroae/antt reachable through npx.
+tags: [antt]
+runs: 3
+execution:
+  prompt: >-
+    /antt:antt Start an AnTT library `sums` in this folder, with a module `Sum` that defines `sum : List ℕ → ℕ` and proves `sum-append : (xs ys : List ℕ) → sum (xs ++ ys) ≡ sum xs + sum ys`. Check it, and tell me what the check said.
+  max_turns: 60
+  timeout_seconds: 900
+  allowed_tools: [Read, Glob, Grep, Skill, TodoWrite, Write, Edit, Bash]
+  disallowed_tools: [Agent]
+context:
+  scaffold_script: scaffold.sh

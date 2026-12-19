@@ -71,7 +71,6 @@ Every skill is pinned, unchanged, unless the table says it is a fork.
 | Helper | `wizard` | A script for steps only a human can take | [mattpocock/skills](https://github.com/mattpocock/skills) |
 | Helper | `writing-for-agents` | Writing skills and agent documents; a document that has the agent write for people tells it to write in plain language | [mattpocock/skills](https://github.com/mattpocock/skills), forked |
 | Helper | `unslop` | Cut AI tells from any writing | [pstack-claude](https://github.com/michael-denyer/pstack-claude/tree/main/plugins/pstack/skills/unslop) |
-| Language | `antt` | Write, check and fix AnTT definitions and proofs (`.antt`). It reads the primer and library sources from a checkout of the Rattle repository, which the project's `antt-project.json` names | [anthropics/rattle](https://github.com/anthropics/rattle/tree/main/skills/antt), forked |
 
 ## The SessionStart hook
 
@@ -156,6 +155,9 @@ scripts/zae-vendor.py remove skills/unslop
 scripts/zae-vendor.py fork skills/tdd        # its record moves to forked.json, with the commit it started from
 scripts/zae-vendor.py status                 # also lists, per fork, the upstream commits it has not taken
 scripts/zae-vendor.py merge skills/tdd       # three-way merge of those commits; conflicts get markers (exit 1)
+
+# Another plugin of this repo: name it before the command (check without it covers them all)
+scripts/zae-vendor.py --plugin antt status
 ```
 
 `forked.json` records a fork's upstream repo, path, license and the upstream commit our copy is based

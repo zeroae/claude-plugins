@@ -62,10 +62,6 @@ Work lives in the issue tracker: an **effort** is a milestone, a **spec** is an 
 - `zae:unslop`: cut AI tells from any writing.
 - `zae:what-now`: this map.
 
-## Languages
-
-- `zae:antt`: write and check definitions and proofs in AnTT (`.antt` files). It reads documents and sources from a checkout of [anthropics/rattle](https://github.com/anthropics/rattle), so it is of use only where one exists.
-
 ## Scripts
 
 They are in the plugin's `scripts/` folder, two levels up from this file. Each needs no setup and is run from inside the repo.

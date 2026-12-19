@@ -1,0 +1,7 @@
+{
+  "antt": {
+    "command": "${CLAUDE_PLUGIN_ROOT}/bin/antt",
+    "args": ["lsp", "--stdio"],
+    "extensionToLanguage": { ".antt": "antt" }
+  }
+}

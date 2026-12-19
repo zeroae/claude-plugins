@@ -6,17 +6,19 @@ license: Apache-2.0
 
 # AnTT
 
-AnTT is a proof checker: dependent types, Agda-like syntax, a cubical core. A proof is a term. There are no tactic scripts: `rw`, `simp`, `omega` and `grind` are terms that stand where a proof is expected. Lean and Agda habits give wrong text often, so read the tables below before writing. Paths here are relative to the AnTT folder, written `ANTT`. Build the checker there with `cargo build --release -p antt`.
+AnTT is a proof checker: dependent types, Agda-like syntax, a cubical core. A proof is a term. There are no tactic scripts: `rw`, `simp`, `omega` and `grind` are terms that stand where a proof is expected. Lean and Agda habits give wrong text often, so read the tables below before writing. Paths here are relative to the AnTT folder, written `ANTT`: `antt home` prints it.
+
+The checker, its library and its docs come in one npm package. If the shell has no `antt`, write `npx -y @zeroae/antt` in its place. Don't search the disk for AnTT, clone its repository or build it.
 
 ## Project and loop
 
-`antt-project.json`, beside a folder `src/` whose root module is `src/Lib.antt`:
+`antt init demo` starts a library `demo` in the current folder: `antt-project.json`, beside a folder `src/` whose root module is `src/Lib.antt`. In the file, `ANTT` is written out:
 
 ```json
 {"name": "demo", "mounts": {"std": "ANTT/lib", "native": "ANTT/lib/native"}, "native-extensions": ["nat"]}
 ```
 
-A file is a module only if its parent names it: `pub mod Foo` in `src/Lib.antt` makes `src/Foo.antt` the module `demo.Foo`. A sibling is imported through the library's name, `from demo.Foo use f`, and sees only what is `pub`. `omega` and `grind` need the extension `nat`.
+A file is a module only if its parent names it: `pub mod Foo` in `src/Lib.antt` makes `src/Foo.antt` the module `demo.Foo`. A sibling is imported through the library's name, `from demo.Foo use f`, and sees only what is `pub`. `omega` and `grind` need the extension `nat`. If a check says `cannot mount`, the library has moved: `antt init` sets the two mounts again and keeps the rest of the file.
 
 ```
 antt check --allow-holes src/Foo.antt   # while working: goals and errors of one file
@@ -204,7 +206,7 @@ rg -L -n '^\s*((instance|unfoldable|abbrev|pub) )*\S*append\S*( \{[^}]*\})? :' A
 antt type src/Foo.antt std.List.length-append
 ```
 
-Names follow Lean's, respelled: snake case, and a dash between two names. So `add_comm` and `le_refl`, but `zero-add`, `length-append`, `to_list`. Writing a guess is cheap: a `Scope` error offers `use` lines or a near name; pick the module of your type. A lemma that states `A ↔ B` is a pair: `.0` is `A → B`. `lib/README.md` lists the modules. For Mathlib, mount it as `mathlib/GUIDE.md` says and use `mathlib/tools/find.py`.
+Names follow Lean's, respelled: snake case, and a dash between two names. So `add_comm` and `le_refl`, but `zero-add`, `length-append`, `to_list`. Writing a guess is cheap: a `Scope` error offers `use` lines or a near name; pick the module of your type. A lemma that states `A ↔ B` is a pair: `.0` is `A → B`. `lib/README.md` lists the modules. The package has no Mathlib.
 
 ## Common errors
 
@@ -241,7 +243,7 @@ A `where` helper needs a signature, takes no `unfolding` line or `abbrev`, and c
 
 ## Where to read more
 
-Search by heading, `rg -n '^#' docs/primer*.md`, and read only that section.
+Search by heading, `grep -n '^#' ANTT/docs/primer*.md`, and read only that section.
 
 | for | open |
 |---|---|
